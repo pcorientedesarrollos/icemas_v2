@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Equipos\EquipoSucursalController;
+use App\Http\Controllers\Servicios\TipoServicioController;
+use App\Http\Controllers\Tecnicos\TecnicoController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Clientes\ClienteController;
 use App\Http\Controllers\Clientes\SucursalController;
@@ -36,3 +39,11 @@ Route::resource('marcas', MarcaController::class);
 // Rutas para el modelo Servicios
 Route::resource('servicios', ServicioController::class);
 
+//Rutas para el modelo EquipoSucursal
+Route::resource('equipos-sucursales', EquipoSucursalController::class);
+
+//Rutas para el modelo Tecnicos
+Route::resource('tecnicos', TecnicoController::class);
+
+//Rutas para el modelo TipoServicio
+Route::resource('tipos-servicio', TipoServicioController::class);

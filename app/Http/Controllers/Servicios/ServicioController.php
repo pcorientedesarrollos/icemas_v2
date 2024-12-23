@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers\Servicios;
 
+use App\Models\Equipos\EquipoSucursal;
 use App\Models\Servicios\Servicio;
 use App\Http\Controllers\Controller;
+use App\Models\Servicios\TipoServicio;
+use App\Models\Tecnicos\Tecnico;
 use Illuminate\Http\Request;
 
 class ServicioController extends Controller
@@ -14,6 +17,15 @@ class ServicioController extends Controller
 
         return view('servicios.index', compact('servicios'));
     }
+
+    public function create()
+{
+    $equipos_sucursal = EquipoSucursal::all();
+    $tecnicos = Tecnico::all();
+    $tipos_servicio = TipoServicio::all();
+
+    return view('servicios.create', compact('equipos_sucursal', 'tecnicos', 'tipos_servicio'));
+}
 
     public function store(Request $request)
     {
