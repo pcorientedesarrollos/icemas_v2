@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Http\Controllers\Equipos;
+
+use App\Models\Equipos\TipoEquipo;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+
+class TipoEquipoController extends Controller
+{
+    public function index()
+    {
+        $tiposEquipo = TipoEquipo::all();
+        return view('equipos.tipos-equipo.index', compact('tiposEquipo'));
+    }
+
+    public function create()
+    {
+        return view('equipos.tipos-equipo.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'nombre' => 'required|string|max:255',
+            'descripcion' => 'nullable|string',
+        ]);
+
+        TipoEquipo::create($request->all());
+        return redirect()->route('tipos-equipo.index')->with('success', 'Tipo de equipo creado exitosamente.');
+    }
+
+    public function show(TipoEquipo $tipo)
+    {
+        return view('tipos.show', compact('tipo'));
+    }
+
+    public function edit($tiposEquipo)
+    {
+        $tipoEquipo = TipoEquipo::find($tiposEquipo);
+        //dd($tipoEquipo);
+        return view('equipos.tipos-equipo.edit', compact('tipoEquipo'));
+    }
+
+    public function update(Request $request, TipoEquipo $tipo)
+    {
+        //dd($request->all());
+        $request->validate([
+            'nombre' => 'required|string|max:255',
+            'descripcion' => 'nullable|string',
+        ]);
+
+        $tipo->update($request->all());
+        return redirect()->route('tipos-equipo.index')->with('success', 'Tipo de equipo actualizado exitosamente.');
+    }
+
+    public function destroy(TipoEquipo $tipo)
+    {
+        $tipo->delete();
+        return redirect()->route('tipos-equipo.index')->with('success', 'Tipo de equipo eliminado exitosamente.');
+    }
+}
