@@ -6,8 +6,7 @@ use App\Http\Controllers\Clientes\SucursalController;
 use App\Http\Controllers\Equipos\EquipoController;
 use App\Http\Controllers\Equipos\TipoEquipoController;
 use App\Http\Controllers\Equipos\MarcaController;
-
-
+use App\Http\Controllers\Servicios\ServicioController;
 
 Auth::routes();
 
@@ -33,4 +32,7 @@ Route::resource('tipos-equipo', TipoEquipoController::class);
 
 // Rutas para el modelo Marca
 Route::resource('marcas', MarcaController::class);
+
+// Rutas para el modelo Servicios
+Route::resource('servicios', ServicioController::class);
 
