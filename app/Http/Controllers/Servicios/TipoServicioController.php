@@ -11,7 +11,7 @@ class TipoServicioController extends Controller
     public function index()
     {
         $tiposServicio = TipoServicio::all();
-        return view('tipos-servicio.index', compact('tiposServicio'));
+        return view('servicios.tipos-servicio.index', compact('tiposServicio'));
     }
 
     public function create()
@@ -32,7 +32,7 @@ class TipoServicioController extends Controller
 
     public function show(TipoServicio $tipoServicio)
     {
-        return view('tipos-servicio.show', compact('tipoServicio'));
+        return view('servicios.tipos-servicio.show', compact('tipoServicio'));
     }
 
     public function edit(TipoServicio $tipoServicio)

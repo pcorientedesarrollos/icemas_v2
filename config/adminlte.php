@@ -347,14 +347,9 @@ return [
                 ], 
             ],
         ],
-        
-    
-        
-        
-
         [
             'text' => 'Técnicos',
-            'url' => '#',
+            'url' => 'tecnicos',
             'icon' => 'fas fa-solid fa-wrench',
         ],
     ],
