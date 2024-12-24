@@ -339,11 +339,11 @@ return [
             'submenu' => [
                 [
                     'text' => 'Servicios',
-                    'url' => '#',
+                    'url' => 'servicios',
                 ],
                 [
                     'text' => 'Tipos de Servcios',
-                    'url' => '#',
+                    'url' => 'tipos-servicio',
                 ], 
             ],
         ],
