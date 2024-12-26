@@ -19,10 +19,10 @@
                 <label for="telefono">Telefono</label>
                 <input type="text" name="telefono" id="telefono" class="form-control" required>
             </div>
-            <button type="submit" class="btn btn-primary">Create</button>
+            <button type="submit" class="btn btn-primary">Agregar</button>
         </form>
-        <a href="{{ route('clientes.index') }}" class="btn btn-secondary">Back to List</a>
+        <a href="{{ route('clientes.index') }}" class="btn btn-secondary">Regresar</a>
     </div>
 
- 
+
  @endsection

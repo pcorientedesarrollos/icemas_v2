@@ -10,7 +10,7 @@
     <form action="{{ route('clientes.update', $cliente->id_cliente) }}" method="POST">
         @csrf
         @method('PUT')
-        
+
         <div class="form-group">
             <label for="nombre">Nombre</label>
             <input type="text" class="form-control" id="nombre" name="nombre" value="{{ $cliente->nombre }}" required>
@@ -26,8 +26,8 @@
             <input type="text" class="form-control" id="telefono" name="telefono" value="{{ $cliente->telefono }}" required>
         </div>
 
-        <button type="submit" class="btn btn-primary">Update</button>
-        <a href="{{ route('clientes.index') }}" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Actualizar</button>
+        <a href="{{ route('clientes.index') }}" class="btn btn-secondary">Cancelar</a>
     </form>
 </div>
 @endsection
