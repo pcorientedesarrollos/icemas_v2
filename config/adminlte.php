@@ -325,7 +325,11 @@ return [
                 [
                     'text' => 'Tipos de Equipos',
                     'url' => 'tipos-equipo',
+                ],[
+                    'text' => 'Por Sucursal',
+                    'url' => 'equipos-sucursales',
                 ],
+
                 [
                     'text' => 'Marcas',
                     'url' => 'marcas',

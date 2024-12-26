@@ -13,7 +13,7 @@ class EquipoSucursalController extends Controller
     public function index()
     {
         $equiposSucursales = EquipoSucursal::with(['equipo', 'sucursal'])->get();
-        return view('equipos-sucursales.index', compact('equiposSucursales'));
+        return view('equipos.equipo-sucursal.index', compact('equiposSucursales'));
     }
 
     public function create()
