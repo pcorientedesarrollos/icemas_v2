@@ -2,6 +2,8 @@
 
 namespace App\Models\Equipos;
 
+use App\Models\Clientes\Cliente;
+use App\Models\Clientes\Sucursal;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -15,10 +17,12 @@ class Equipo extends Model
 
     protected $fillable = [
         'nombre',
-        'id_marca',
-        'id_tipo',
         'modelo',
         'descripcion',
+        'id_marca',
+        'id_tipo',
+        'id_cliente',
+        'id_sucursal',
     ];
 
     public function tipoEquipo()
@@ -29,5 +33,15 @@ class Equipo extends Model
     public function marca()
     {
         return $this->belongsTo(Marca::class, 'id_marca');
+    }
+
+    public function cliente()
+    {
+        return $this->belongsTo(Cliente::class, 'id_cliente');
+    }
+
+    public function sucursal()
+    {
+        return $this->belongsTo(Sucursal::class, 'id_sucursal');
     }
 }

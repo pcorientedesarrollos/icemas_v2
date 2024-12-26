@@ -3,7 +3,7 @@
  @section('main-content')
 
  <h1>Equipos</h1>
-<a href="{{ route('equipos.create') }}" class="btn btn-primary">Crear Equipo</a>
+<a href="{{ route('equipos.create') }}" class="btn btn-primary">Agregar Equipo</a>
 <table class="table table-striped">
     <thead>
         <tr>
@@ -25,13 +25,24 @@
                 <td>{{ $equipo->tipoEquipo->nombre }}</td>
                 <td>{{ $equipo->modelo }}</td>
                 <td>{{ $equipo->descripcion }}</td>
+                <td>{{ $equipo->cliente->nombre  }}</td>
+                <td>{{ $equipo->sucursal->nombre   }}</td>
                 <td>
-                    <a href="{{ route('equipos.edit', $equipo->id_equipo) }}" class="btn btn-warning">Editar</a>
-                    <form action="{{ route('equipos.destroy', $equipo->id_equipo) }}" method="POST" style="display:inline;">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-danger">Eliminar</button>
-                    </form>
+                    <div class="btn-group">
+                        <a href="{{ route('equipos.show', $equipo->id_equipo) }}" class="btn btn-sm btn-info">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="{{ route('equipos.edit', $equipo->id_equipo) }}" class="btn btn-sm btn-warning">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <form action="{{ route('equipos.destroy', $equipo->id_equipo) }}" method="POST" style="display:inline;"
+                            onsubmit="return confirm('¿Está seguro de que desea eliminar este equipo?');">
+                            @csrf
+                            @method('DELETE')
+                            <button class="btn btn-sm btn-danger">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
                 </td>
             </tr>
         @endforeach

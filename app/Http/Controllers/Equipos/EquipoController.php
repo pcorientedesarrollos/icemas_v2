@@ -7,12 +7,15 @@ use App\Models\Equipos\Marca;
 use App\Models\Equipos\TipoEquipo;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\Clientes\Cliente;
+use App\Models\Clientes\Sucursal;
 
 class EquipoController extends Controller
 {
     public function index()
     {
-        $equipos = Equipo::all();
+        $equipos = Equipo::with('cliente','sucursal','tipoEquipo','marca')->orderBy('id_equipo', 'desc')->get();
+      //  dd($equipos);
         return view('equipos.equipos.index', compact('equipos'));
     }
 
@@ -20,17 +23,22 @@ class EquipoController extends Controller
     {
         $marcas = Marca::all();
         $tipos = TipoEquipo::all();
-        return view('equipos.equipos.create', compact('marcas', 'tipos'));
+        $clientes = Cliente::all();
+        $sucursales = Sucursal::all();
+        return view('equipos.equipos.create', compact('marcas', 'tipos','clientes','sucursales'));
     }
 
     public function store(Request $request)
     {
+       // dd($request->all());
         $request->validate([
             'nombre' => 'required|string|max:255',
             'id_marca' => 'required|integer',
             'id_tipo' => 'required|integer',
             'modelo' => 'required|string|max:255',
             'descripcion' => 'nullable|string',
+            'id_cliente' => 'required|integer',
+            'id_sucursal' => 'required|integer',
         ]);
 
         Equipo::create($request->all());
@@ -40,6 +48,7 @@ class EquipoController extends Controller
     public function show($id)
     {
         $equipo = Equipo::findOrFail($id);
+       // dd($equipo);
         return view('equipos.equipos.show', compact('equipo'));
     }
 
@@ -48,7 +57,9 @@ class EquipoController extends Controller
         $equipo = Equipo::findOrFail($id);
         $marcas = Marca::all();
         $tipos = TipoEquipo::all();
-        return view('equipos.equipos.edit', compact('equipo','marcas', 'tipos'));
+        $clientes = Cliente::all();
+        $sucursales = Sucursal::all();
+        return view('equipos.equipos.edit', compact('equipo','marcas', 'tipos','clientes','sucursales'));
     }
 
     public function update(Request $request, $id)
@@ -59,6 +70,8 @@ class EquipoController extends Controller
             'id_tipo' => 'required|integer',
             'modelo' => 'required|string|max:255',
             'descripcion' => 'nullable|string',
+            'id_cliente' => 'required|integer',
+            'id_sucursal' => 'required|integer',
         ]);
 
         $equipo = Equipo::findOrFail($id);
