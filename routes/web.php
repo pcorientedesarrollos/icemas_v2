@@ -20,11 +20,13 @@ Auth::routes();
 /* Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
  */
 // Cliente routes
+Route::get('clientes/{cliente}/branch', action: [ClienteController::class, 'getSucursales'])->name('clientes.branch');
 Route::resource('clientes', ClienteController::class);
 
 // Sucursal routes
 Route::get('clientes/{cliente}/sucursales', [SucursalController::class, 'showByCliente'])->name('clientes.sucursales');
 Route::get('clientes/{cliente}/sucursales/create', [SucursalController::class, 'create'])->name('clientes.sucursales.create');
+Route::get('sucursales/{sucursal}/equipos', [SucursalController::class, 'getEquipos'])->name('sucursales.equipos');
 Route::resource('sucursales', SucursalController::class);
 
 // Rutas para el modelo Equipo

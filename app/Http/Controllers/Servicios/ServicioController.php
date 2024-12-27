@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Servicios;
 use App\Models\Equipos\EquipoSucursal;
 use App\Models\Servicios\Servicio;
 use App\Http\Controllers\Controller;
+use App\Models\Clientes\Cliente;
+use App\Models\Clientes\Sucursal;
+use App\Models\Equipos\Equipo;
 use App\Models\Servicios\TipoServicio;
 use App\Models\Tecnicos\Tecnico;
 use Illuminate\Http\Request;
@@ -23,38 +26,62 @@ class ServicioController extends Controller
     $equipos_sucursal = EquipoSucursal::all();
     $tecnicos = Tecnico::all();
     $tipos_servicio = TipoServicio::all();
+    $clientes = Cliente::orderBy('nombre')->get();
 
-    return view('servicios.create', compact('equipos_sucursal', 'tecnicos', 'tipos_servicio'));
+    return view('servicios.create', compact('equipos_sucursal', 'tecnicos', 'tipos_servicio','clientes'));
 }
 
     public function store(Request $request)
     {
+        //dd($request->all());
         $request->validate([
-            'id_equipo_sucursal' => 'required',
             'id_tecnico' => 'required',
             'id_tipo_servicio' => 'required',
+            'id_cliente' => 'required',
+            'id_sucursal' => 'required',
+            'id_equipo' => 'required',
             'fecha_servicio' => 'required|date',
             'tipo' => 'required|string',
             'descripcion' => 'required|string',
             'detalle_trabajo' => 'nullable|string',
             'total' => 'required|numeric',
             'estado' => 'required|string',
+
         ]);
 
-        return Servicio::create($request->all());
+        Servicio::create($request->all());
+        return redirect()->route(route: 'servicios.index')->with('success', 'Servicio agregado correctamente');
+
     }
 
-    public function show($id)
+    public function show($servicio)
     {
-        return Servicio::findOrFail($id);
+        $servicio = Servicio::where('id_servicio', $servicio)->first();
+        return view('servicios.show', compact('servicio'));
     }
+
+    public function edit($servicio)
+{
+    $servicio = Servicio::where('id_servicio', $servicio)->first();
+    $tecnicos = Tecnico::all();
+    $tipos_servicio = TipoServicio::all();
+    $clientes = Cliente::orderBy('nombre')->get();
+    $sucursales = Sucursal::where('id_cliente', $servicio->id_cliente)->get();
+    $equipos = Equipo::where('id_sucursal', $servicio->id_sucursal)->get();
+
+    return view('servicios.edit', compact('servicio',  'tecnicos', 'tipos_servicio', 'clientes', 'sucursales', 'equipos'));
+}
 
     public function update(Request $request, $id)
     {
+       // dd($request->all());
+
         $request->validate([
-            'id_equipo_sucursal' => 'required',
             'id_tecnico' => 'required',
             'id_tipo_servicio' => 'required',
+            'id_cliente' => 'required',
+            'id_sucursal' => 'required',
+            'id_equipo' => 'required',
             'fecha_servicio' => 'required|date',
             'tipo' => 'required|string',
             'descripcion' => 'required|string',
@@ -63,16 +90,19 @@ class ServicioController extends Controller
             'estado' => 'required|string',
         ]);
 
-        $servicio = Servicio::findOrFail($id);
+        //dd($servicio);
+        $servicio = Servicio::where('id_servicio', $id)->first();
         $servicio->update($request->all());
-
-        return $servicio;
+        return redirect()->route(route: 'servicios.index')
+        ->with('success', 'Servicio agregado correctamente');
     }
 
     public function destroy($id)
     {
-        $servicio = Servicio::findOrFail($id);
+        //dd($id);
+        $servicio = Servicio::where('id_servicio', $id)->first();
         $servicio->delete();
+         
 
         return response()->noContent();
     }

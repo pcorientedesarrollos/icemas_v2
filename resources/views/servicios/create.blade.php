@@ -2,13 +2,6 @@
 
  @section('main-content')
 
- @extends('adminlte::page')
-
-@section('title', 'Crear Servicio')
-
-@section('content_header')
-    <h1>Crear Nuevo Servicio</h1>
-@stop
 
 @section('content')
 <div class="card">
@@ -17,24 +10,34 @@
             @csrf
 
             <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-8">
                     <div class="form-group">
-                        <label for="id_equipo_sucursal">Equipo Sucursal</label>
-                        <select name="id_equipo_sucursal" class="form-control @error('id_equipo_sucursal') is-invalid @enderror">
-                            <option value="">Seleccione un equipo</option>
-                            @foreach($equipos_sucursal as $equipo)
-                                <option value="{{ $equipo->id_equipo_sucursal }}">
-                                    {{ $equipo->equipo->nombre }} - {{ $equipo->sucursal->nombre }}
-                                </option>
+                        <label for="id_cliente">Cliente</label>
+                        <select name="id_cliente" id="id_cliente" class="form-control @error('id_cliente') is-invalid @enderror">
+                            <option value="">Seleccione un cliente</option>
+                            @foreach($clientes as $cliente)
+                                <option value="{{ $cliente->id_cliente }}">{{ $cliente->nombre }}</option>
+
                             @endforeach
                         </select>
-                        @error('id_equipo_sucursal')
+                        @error('id_cliente')
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
                     </div>
-                </div>
+                    <div class="form-group">
+                        <label for="id_sucursal" class="col-form-label"><strong>Sucursal</strong></label>
+                        <select name="id_sucursal" id="id_sucursal" class="form-control">
 
-                <div class="col-md-6">
+                        </select>
+                    </div>
+                    <div class="form-group">
+
+                        <label for="id_equipo" class="col-form-label"><strong>Equipo</strong></label>
+                        <select name="id_equipo" id="id_equipo" class="form-control">
+
+                        </select>
+                    </div>
+
                     <div class="form-group">
                         <label for="id_tecnico">Técnico</label>
                         <select name="id_tecnico" class="form-control @error('id_tecnico') is-invalid @enderror">
@@ -47,9 +50,7 @@
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
                     </div>
-                </div>
 
-                <div class="col-md-6">
                     <div class="form-group">
                         <label for="id_tipo_servicio">Tipo de Servicio</label>
                         <select name="id_tipo_servicio" class="form-control @error('id_tipo_servicio') is-invalid @enderror">
@@ -62,9 +63,7 @@
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
                     </div>
-                </div>
 
-                <div class="col-md-6">
                     <div class="form-group">
                         <label for="fecha_servicio">Fecha de Servicio</label>
                         <input type="date" name="fecha_servicio" class="form-control @error('fecha_servicio') is-invalid @enderror">
@@ -72,9 +71,7 @@
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
                     </div>
-                </div>
 
-                <div class="col-md-6">
                     <div class="form-group">
                         <label for="tipo">Tipo</label>
                         <input type="text" name="tipo" class="form-control @error('tipo') is-invalid @enderror">
@@ -82,9 +79,7 @@
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
                     </div>
-                </div>
 
-                <div class="col-md-12">
                     <div class="form-group">
                         <label for="descripcion">Descripción</label>
                         <textarea name="descripcion" class="form-control @error('descripcion') is-invalid @enderror" rows="3"></textarea>
@@ -92,9 +87,7 @@
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
                     </div>
-                </div>
 
-                <div class="col-md-12">
                     <div class="form-group">
                         <label for="detalle_trabajo">Detalle del Trabajo</label>
                         <textarea name="detalle_trabajo" class="form-control @error('detalle_trabajo') is-invalid @enderror" rows="3"></textarea>
@@ -102,9 +95,8 @@
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
                     </div>
-                </div>
 
-                <div class="col-md-6">
+
                     <div class="form-group">
                         <label for="total">Total</label>
                         <input type="number" step="0.01" name="total" class="form-control @error('total') is-invalid @enderror">
@@ -112,14 +104,14 @@
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
                     </div>
-                </div>
 
-                <div class="col-md-6">
                     <div class="form-group">
                         <label for="estado">Estado</label>
                         <select name="estado" class="form-control @error('estado') is-invalid @enderror">
-                            <option value="Activo">Activo</option>
-                            <option value="Inactivo">Inactivo</option>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="En Proceso">En Proceso</option>
+                            <option value="Completado">Completado</option>
+                            <option value="Cancelado">Cancelado</option>
                         </select>
                         @error('estado')
                             <span class="invalid-feedback">{{ $message }}</span>
@@ -137,16 +129,10 @@
         </form>
     </div>
 </div>
+
+<script src="{{ asset('js/sucursales.js') }}" defer></script>
+
 @stop
 
-@section('css')
-    <link rel="stylesheet" href="/css/admin_custom.css">
-@stop
-
-@section('js')
-    <script>
-        console.log('Hi!');
-    </script>
-@stop
 
  @endsection

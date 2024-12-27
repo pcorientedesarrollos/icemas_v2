@@ -34,7 +34,7 @@
                 @foreach($servicios as $servicio)
                     <tr>
                         <td>{{ $servicio->id_servicio }}</td>
-                        <td>{{ $servicio->equipoSucursal->equipo->nombre ?? 'N/A' }}</td>
+                        <td>{{ $servicio->equipo->nombre ?? 'N/A' }}</td>
                         <td>{{ $servicio->tecnico->nombre ?? 'N/A' }}</td>
                         <td>{{ $servicio->tipoServicio->nombre ?? 'N/A' }}</td>
                         <td>{{ $servicio->fecha_servicio }}</td>
@@ -42,19 +42,19 @@
                         <td>{{ $servicio->descripcion }}</td>
                         <td>${{ number_format($servicio->total, 2) }}</td>
                         <td>
-                            <span class="badge badge-{{ $servicio->estado == 'Activo' ? 'success' : 'danger' }}">
+                            <span class="badge badge-{{ $servicio->estado == 'Completado' ? 'success' : 'danger' }}">
                                 {{ $servicio->estado }}
                             </span>
                         </td>
                         <td>
                             <div class="btn-group">
-                                <a href="{{ route('servicios.show', $servicio) }}" class="btn btn-sm btn-info">
+                                <a href="{{ route('servicios.show', $servicio->id_servicio) }}" class="btn btn-sm btn-info">
                                     <i class="fas fa-eye"></i>
                                 </a>
-                                <a href="{{ route('servicios.edit', $servicio) }}" class="btn btn-sm btn-warning">
+                                <a href="{{ route('servicios.edit', $servicio->id_servicio) }}" class="btn btn-sm btn-warning">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <form action="{{ route('servicios.destroy', $servicio) }}" method="POST" class="d-inline">
+                                <form action="{{ route('servicios.destroy', $servicio->id_servicio) }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-sm btn-danger"

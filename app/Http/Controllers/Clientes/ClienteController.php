@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Clientes\Cliente;
 use Illuminate\Http\Request;
 use App\Http\Requests\Clientes\StoreClienteRequest;
+use App\Models\Equipos\Equipo;
 
 class ClienteController extends Controller
 {
@@ -25,7 +26,7 @@ class ClienteController extends Controller
     public function store(StoreClienteRequest $request)
     {
         $cliente = Cliente::create($request->validated());
-        return redirect()->route('clientes.index')->with('success', 'Cliente created successfully.');
+        return redirect()->route(route: 'clientes.index')->with('success', 'Cliente created successfully.');
     }
 
     public function show(Cliente $cliente)
@@ -49,4 +50,12 @@ class ClienteController extends Controller
         $cliente->delete();
         return redirect()->route('clientes.index')->with('success', 'Cliente deleted successfully.');
     }
+    public function getSucursales(Cliente $cliente)
+{
+    $sucursales = $cliente->sucursales;
+    return response()->json($sucursales);
+}
+
+
+
 }

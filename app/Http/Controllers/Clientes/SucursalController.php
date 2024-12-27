@@ -61,4 +61,10 @@ public function store(StoreSucursalRequest $request)
         $sucursal->delete();
         return redirect()->route('sucursales.index')->with('success', 'Sucursal deleted successfully.');
     }
+
+    public function getEquipos(Sucursal $sucursal)
+{
+    $equipos = $sucursal->equipos;
+    return response()->json($equipos);
+}
 }
