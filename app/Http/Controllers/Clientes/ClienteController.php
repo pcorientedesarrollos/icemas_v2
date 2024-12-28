@@ -56,6 +56,12 @@ class ClienteController extends Controller
     return response()->json($sucursales);
 }
 
+    public function checkNombre(Request $request)
+    {
+        $exists = Cliente::where('nombre', $request->nombre)->exists();
+        return response()->json(['exists' => $exists]);
+    }
+
 
 
 }

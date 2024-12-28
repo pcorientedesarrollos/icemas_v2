@@ -13,6 +13,8 @@
             <th>Tipo</th>
             <th>Modelo</th>
             <th>Descripción</th>
+            <th>Cliente</th>
+            <th>Sucursal</th>
             <th>Acciones</th>
         </tr>
     </thead>
