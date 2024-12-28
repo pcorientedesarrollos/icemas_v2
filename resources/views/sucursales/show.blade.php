@@ -21,7 +21,7 @@
                 @method('DELETE')
                 <button type="submit" class="btn btn-danger">Eliminar</button>
             </form>
-            <a href="{{ route('sucursales.index', ) }}" class="btn btn-secondary">Volver</a>
+            <a href="{{ route('clientes.show', $sucursal->id_cliente) }}" class="btn btn-secondary">Volver</a>
         </div>
     </div>
 </div>

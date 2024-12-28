@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Clientes;
 use App\Http\Controllers\Controller;
 use App\Models\Clientes\Sucursal;
 use App\Http\Requests\Clientes\StoreSucursalRequest;
+use App\Models\Clientes\Cliente;
 use Illuminate\Http\Request;
 
 class SucursalController extends Controller
@@ -45,14 +46,17 @@ public function store(StoreSucursalRequest $request)
         return view('sucursales.index', compact('sucursales'));
     }
 
-    public function edit(Sucursal $sucursal)
+    public function edit(Sucursal $sucursale)
     {
-        return view('sucursales.edit', compact('sucursal'));
+        $clientes = Cliente::all();
+        return view('sucursales.edit', compact('sucursale','clientes'));
     }
 
-    public function update(StoreSucursalRequest $request, Sucursal $sucursal)
+    public function update(StoreSucursalRequest $request, Sucursal $sucursale)
     {
-        $sucursal->update($request->validated());
+        dd($request);
+        dd($sucursale);
+        $sucursale->update($request->validated());
         return redirect()->route('sucursales.index')->with('success', 'Sucursal updated successfully.');
     }
 

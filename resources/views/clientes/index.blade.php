@@ -38,14 +38,14 @@
                                 <a href="{{ route('clientes.edit', $cliente->id_cliente) }}" class="btn btn-sm btn-warning">
                                     <i class="fas fa-edit"></i>
                                 </a>
-                                <form action="{{ route('clientes.destroy', $cliente->id_cliente) }}" method="POST" style="display:inline;"
+                                {{-- <form action="{{ route('clientes.destroy', $cliente->id_cliente) }}" method="POST" style="display:inline;"
                                     onsubmit="return confirm('¿Está seguro de que desea eliminar este equipo?');">
                                     @csrf
                                     @method('DELETE')
                                     <button class="btn btn-sm btn-danger">
                                         <i class="fas fa-trash"></i>
                                     </button>
-                                </form>
+                                </form> --}}
                             </div>
                         </td>
                     </tr>
