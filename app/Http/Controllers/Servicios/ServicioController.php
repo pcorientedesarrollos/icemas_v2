@@ -72,9 +72,11 @@ class ServicioController extends Controller
     return view('servicios.edit', compact('servicio',  'tecnicos', 'tipos_servicio', 'clientes', 'sucursales', 'equipos'));
 }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, $servicio)
     {
-       // dd($request->all());
+       // dd($servicio);
+       try {
+        $servicio = Servicio::where('id_servicio', $servicio)->firstOrFail();
 
         $request->validate([
             'id_tecnico' => 'required',
@@ -90,19 +92,25 @@ class ServicioController extends Controller
             'estado' => 'required|string',
         ]);
 
-        //dd($servicio);
-        $servicio = Servicio::where('id_servicio', $id)->first();
+
         $servicio->update($request->all());
-        return redirect()->route(route: 'servicios.index')
-        ->with('success', 'Servicio agregado correctamente');
+
+        return redirect()->route('servicios.index')
+            ->with('success', 'Servicio actualizado correctamente');
+
+    } catch (\Exception $e) {
+        return redirect()->back()
+            ->withInput()
+            ->with('error', 'Error al actualizar el servicio: ' . $e->getMessage());
     }
+}
 
     public function destroy($id)
     {
         //dd($id);
         $servicio = Servicio::where('id_servicio', $id)->first();
         $servicio->delete();
-         
+
 
         return response()->noContent();
     }

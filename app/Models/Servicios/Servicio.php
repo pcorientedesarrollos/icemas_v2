@@ -12,6 +12,8 @@ use App\Models\Equipos\Equipo;
 class Servicio extends Model
 {
     protected $table = 'servicios';
+    protected $primaryKey = 'id_servicio';
+
 
     protected $fillable = [
         'id_servicio',

@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @section('main-content')
     <div class="container">
         <div class="row mb-3">
@@ -150,6 +149,7 @@
                     </div>
                 </div>
             </div>
+
 
             <div class="row mt-3">
                 <div class="col-12">
