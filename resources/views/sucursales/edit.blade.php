@@ -33,10 +33,21 @@
             </select>
         </div>
 
-        <button type="submit" class="btn btn-primary">Actualizar</button>
-        <a href="{{ route('clientes.show', $sucursale->id_cliente) }}" class="btn btn-secondary">
-        <i class="fas fa-times"></i> Cancelar
-</a>
+        <div class="form-group">
+            <label for="nombre">Contacto</label>
+            <input type="text" class="form-control" id="contacto" name="contacto" value="{{ $sucursale->contacto }}" required>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Actualizar
+                </button>
+                <a href="{{ route('clientes.show', $sucursale->id_cliente) }}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancelar
+                </a>
+            </div>
+        </div>
     </form>
 </div>
 @endsection

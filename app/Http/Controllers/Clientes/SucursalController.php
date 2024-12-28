@@ -54,10 +54,9 @@ public function store(StoreSucursalRequest $request)
 
     public function update(StoreSucursalRequest $request, Sucursal $sucursale)
     {
-        dd($request);
-        dd($sucursale);
+       // dd($request->validated());
         $sucursale->update($request->validated());
-        return redirect()->route('sucursales.index')->with('success', 'Sucursal updated successfully.');
+        return redirect()->route('clientes.show', $sucursale->id_cliente)->with('success', 'Sucursal updated successfully.');
     }
 
     public function destroy(Sucursal $sucursal)
