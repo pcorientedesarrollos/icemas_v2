@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="container">
-    <h1>Edit Cliente</h1>
+    <h1>Editar Datos del Cliente</h1>
     <form action="{{ route('clientes.update', $cliente->id_cliente) }}" method="POST">
         @csrf
         @method('PUT')
