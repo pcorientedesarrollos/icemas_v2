@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Servicios;
 
 use App\Http\Controllers\Controller;
@@ -16,44 +15,43 @@ class TipoServicioController extends Controller
 
     public function create()
     {
-        return view('tipos-servicio.create');
+        return view('servicios.tipos-servicio.create');
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'nombre' => 'required',
-            'descripcion' => 'required'
+            'nombre' => 'required|string|max:255',
+            'descripcion' => 'required|string'
         ]);
 
         TipoServicio::create($request->all());
-        return redirect()->route('tipos-servicio.index');
+        return redirect()->route('tipos-servicio.index')->with('success', 'Tipo de servicio creado exitosamente');
     }
 
-    public function show(TipoServicio $tipoServicio)
+    public function edit($id)
     {
-        return view('servicios.tipos-servicio.show', compact('tipoServicio'));
+        $tipoServicio = TipoServicio::findOrFail($id);
+        return view('servicios.tipos-servicio.edit', compact('tipoServicio'));
     }
 
-    public function edit(TipoServicio $tipoServicio)
+    public function update(Request $request, $id)
     {
-        return view('tipos-servicio.edit', compact('tipoServicio'));
-    }
+        $tipoServicio = TipoServicio::findOrFail($id);
 
-    public function update(Request $request, TipoServicio $tipoServicio)
-    {
         $request->validate([
-            'nombre' => 'required',
-            'descripcion' => 'required'
+            'nombre' => 'required|string|max:255',
+            'descripcion' => 'required|string'
         ]);
 
         $tipoServicio->update($request->all());
-        return redirect()->route('tipos-servicio.index');
+        return redirect()->route('tipos-servicio.index')->with('success', 'Tipo de servicio actualizado exitosamente');
     }
 
-    public function destroy(TipoServicio $tipoServicio)
+    public function destroy($id)
     {
+        $tipoServicio = TipoServicio::findOrFail($id);
         $tipoServicio->delete();
-        return redirect()->route('tipos-servicio.index');
+        return redirect()->route('tipos-servicio.index')->with('success', 'Tipo de servicio eliminado exitosamente');
     }
 }
