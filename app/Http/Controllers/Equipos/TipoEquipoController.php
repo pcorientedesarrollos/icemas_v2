@@ -30,9 +30,9 @@ class TipoEquipoController extends Controller
         return redirect()->route('tipos-equipo.index')->with('success', 'Tipo de equipo creado exitosamente.');
     }
 
-    public function show(TipoEquipo $tipo)
+    public function show(TipoEquipo $tipos_equipo)
     {
-        return view('tipos.show', compact('tipo'));
+        return view('equipos.tipos-equipo.show', compact('tipos_equipo'));
     }
 
     public function edit($tiposEquipo)
