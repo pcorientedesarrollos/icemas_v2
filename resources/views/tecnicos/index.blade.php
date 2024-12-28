@@ -1,29 +1,66 @@
 @extends('layouts.app')
 
- @section('main-content')
+@section('main-content')
+    <div class="container">
+        <div class="row mb-3">
+            <div class="col-12">
+                <h1>Técnicos</h1>
+                <a href="{{ route('tecnicos.create') }}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Agregar Técnico
+                </a>
+            </div>
+        </div>
 
- <div class="container">
-    <div class="row justify-content-center mt-5">
-        <div class="col-md-8">
-            <div class="card bg-warning shadow-lg border-0 rounded-lg">
-                <div class="card-body text-center p-5">
-                    <div class="mb-4">
-                        <i class="fas fa-tools fa-5x fa-spin text-dark"></i>
-                    </div>
-                    <h1 class="display-4 font-weight-bold text-dark mb-4">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        PÁGINA EN MANTENIMIENTO
-                    </h1>
-                    <p class="lead text-dark mb-4">
-                        Estamos trabajando para mejorar nuestros servicios.
-                        Por favor, vuelva más tarde.
-                    </p>
-                    <a href="{{ route('home') }}" class="btn btn-dark btn-lg">
-                        <i class="fas fa-home"></i> Volver al Inicio
-                    </a>
-                </div>
+        <div class="card">
+            <div class="card-body">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Teléfono</th>
+                            <th>Email</th>
+                            <th>Especialidad</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($tecnicos as $tecnico)
+                            <tr>
+                                <td>{{ $tecnico->id_tecnico }}</td>
+                                <td>{{ $tecnico->nombre }}</td>
+                                <td>{{ $tecnico->telefono }}</td>
+                                <td>{{ $tecnico->email }}</td>
+                                <td>{{ $tecnico->especialidad }}</td>
+                                <td>
+                                    <span class="badge badge-{{ $tecnico->activo ? 'success' : 'danger' }}">
+                                        {{ $tecnico->activo ? 'Activo' : 'Inactivo' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group">
+                                        <a href="{{ route('tecnicos.show', $tecnico->id_tecnico) }}" class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <a href="{{ route('tecnicos.edit', $tecnico->id_tecnico) }}" class="btn btn-sm btn-warning">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form action="{{ route('tecnicos.destroy', $tecnico->id_tecnico) }}" method="POST" style="display:inline"
+                                            onsubmit="return confirm('¿Está seguro de eliminar este técnico?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button class="btn btn-sm btn-danger">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
-</div>
- @endsection
+@endsection

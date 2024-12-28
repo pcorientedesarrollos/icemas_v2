@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers\Tecnicos;
 
 use App\Http\Controllers\Controller;
@@ -30,11 +29,15 @@ class TecnicoController extends Controller
         ]);
 
         Tecnico::create($request->all());
-        return redirect()->route('tecnicos.index');
+        return redirect()->route('tecnicos.index')->with('success', 'Técnico creado exitosamente');
     }
 
     public function show(Tecnico $tecnico)
     {
+        $tecnico->load(['servicios' => function($query) {
+            $query->orderBy('fecha_servicio', 'desc');
+        }]);
+
         return view('tecnicos.show', compact('tecnico'));
     }
 
@@ -54,12 +57,12 @@ class TecnicoController extends Controller
         ]);
 
         $tecnico->update($request->all());
-        return redirect()->route('tecnicos.index');
+        return redirect()->route('tecnicos.index')->with('success', 'Técnico actualizado exitosamente');
     }
 
     public function destroy(Tecnico $tecnico)
     {
         $tecnico->delete();
-        return redirect()->route('tecnicos.index');
+        return redirect()->route('tecnicos.index')->with('success', 'Técnico eliminado exitosamente');
     }
 }

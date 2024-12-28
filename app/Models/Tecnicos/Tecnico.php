@@ -2,6 +2,7 @@
 
 namespace App\Models\Tecnicos;
 
+use App\Models\Servicios\Servicio;
 use Illuminate\Database\Eloquent\Model;
 
 class Tecnico extends Model
@@ -16,4 +17,8 @@ class Tecnico extends Model
         'especialidad',
         'activo'
     ];
+    public function servicios()
+    {
+        return $this->hasMany(Servicio::class, 'id_tecnico');
+    }
 }
