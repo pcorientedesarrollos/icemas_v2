@@ -347,7 +347,7 @@ return [
                     'url' => 'servicios',
                 ],
                 [
-                    'text' => 'Tipos de Servcios',
+                    'text' => 'Tipos de Servicios',
                     'url' => 'tipos-servicio',
                 ],
             ],

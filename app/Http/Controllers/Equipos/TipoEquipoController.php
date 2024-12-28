@@ -42,21 +42,21 @@ class TipoEquipoController extends Controller
         return view('equipos.tipos-equipo.edit', compact('tipoEquipo'));
     }
 
-    public function update(Request $request, TipoEquipo $tipo)
+    public function update(Request $request, TipoEquipo $tipos_equipo)
     {
-        //dd($request->all());
+       // dd($tipos_equipo);
         $request->validate([
             'nombre' => 'required|string|max:255',
             'descripcion' => 'nullable|string',
         ]);
 
-        $tipo->update($request->all());
+        $tipos_equipo->update($request->all());
         return redirect()->route('tipos-equipo.index')->with('success', 'Tipo de equipo actualizado exitosamente.');
     }
 
-    public function destroy(TipoEquipo $tipo)
+    public function destroy(TipoEquipo $tipos_equipo)
     {
-        $tipo->delete();
+        $tipos_equipo->delete();
         return redirect()->route('tipos-equipo.index')->with('success', 'Tipo de equipo eliminado exitosamente.');
     }
 }

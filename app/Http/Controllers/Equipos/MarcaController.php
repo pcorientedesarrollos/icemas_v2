@@ -6,17 +6,18 @@ use App\Models\Equipos\Marca;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
+
 class MarcaController extends Controller
 {
     public function index()
     {
         $marcas = Marca::all();
-        return response()->json($marcas);
+        return view('equipos.marcas.index', compact('marcas'));
     }
 
     public function create()
     {
-        // Return view to create a new Marca
+        return view('equipos.marcas.create');
     }
 
     public function store(Request $request)
@@ -26,37 +27,33 @@ class MarcaController extends Controller
             'descripcion' => 'nullable|string',
         ]);
 
-        $marca = Marca::create($request->all());
-        return response()->json($marca, 201);
-    }
-
-    public function show($id)
-    {
-        $marca = Marca::findOrFail($id);
-        return response()->json($marca);
+        Marca::create($request->all());
+        return redirect()->route('marcas.index')->with('success', 'Marca creada correctamente');
     }
 
     public function edit($id)
     {
-        // Return view to edit the Marca
+        $marca = Marca::findOrFail($id);
+        return view('equipos.marcas.edit', compact('marca'));
     }
 
     public function update(Request $request, $id)
     {
+        $marca = Marca::findOrFail($id);
+
         $request->validate([
             'nombre' => 'required|string|max:255',
             'descripcion' => 'nullable|string',
         ]);
 
-        $marca = Marca::findOrFail($id);
         $marca->update($request->all());
-        return response()->json($marca);
+        return redirect()->route('marcas.index')->with('success', 'Marca actualizada correctamente');
     }
 
     public function destroy($id)
     {
         $marca = Marca::findOrFail($id);
         $marca->delete();
-        return response()->json(null, 204);
+        return redirect()->route('marcas.index')->with('success', 'Marca eliminada correctamente');
     }
 }
