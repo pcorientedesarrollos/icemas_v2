@@ -68,6 +68,42 @@
                 @endforeach
             </tbody>
         </table>
+        
+
+        <div class="card-footer">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center mb-0">
+                    {{-- Previous Page Link --}}
+                    @if ($servicios->onFirstPage())
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;</span>
+                        </li>
+                    @else
+                        <li class="page-item">
+                            <a class="page-link" href="{{ $servicios->previousPageUrl() }}">&laquo;</a>
+                        </li>
+                    @endif
+
+                    {{-- Pagination Elements --}}
+                    @foreach ($servicios->getUrlRange(1, $servicios->lastPage()) as $page => $url)
+                        <li class="page-item {{ $page == $servicios->currentPage() ? 'active' : '' }}">
+                            <a class="page-link" href="{{ $url }}">{{ $page }}</a>
+                        </li>
+                    @endforeach
+
+                    {{-- Next Page Link --}}
+                    @if ($servicios->hasMorePages())
+                        <li class="page-item">
+                            <a class="page-link" href="{{ $servicios->nextPageUrl() }}">&raquo;</a>
+                        </li>
+                    @else
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;</span>
+                        </li>
+                    @endif
+                </ul>
+            </nav>
+        </div>
     </div>
 </div>
 @stop

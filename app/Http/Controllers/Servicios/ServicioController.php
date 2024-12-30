@@ -16,7 +16,7 @@ class ServicioController extends Controller
 {
     public function index()
     {
-        $servicios =  Servicio::all();
+        $servicios =  Servicio::orderBy('id_servicio', 'desc')->paginate(50);
 
         return view('servicios.index', compact('servicios'));
     }
