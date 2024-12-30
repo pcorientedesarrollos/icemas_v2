@@ -50,4 +50,4 @@ Route::resource('tecnicos', TecnicoController::class);
 //Rutas para el modelo TipoServicio
 Route::resource('tipos-servicio', TipoServicioController::class);
 
-Route::post('/check-cliente', [ClienteController::class, 'checkNombre'])->name('clientes.check');
+Route::post('/clientes/check', [App\Http\Controllers\Clientes\ClienteController::class, 'checkNombre'])->name('clientes.check');
