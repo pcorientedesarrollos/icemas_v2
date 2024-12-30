@@ -66,8 +66,8 @@ public function store(StoreSucursalRequest $request)
     }
 
     public function getEquipos(Sucursal $sucursal)
-{
-    $equipos = $sucursal->equipos;
-    return response()->json($equipos);
-}
+        {
+            $equipos = $sucursal->equipos()->where('estado', 1)->get();
+            return response()->json($equipos);
+        }
 }

@@ -39,6 +39,7 @@ class EquipoController extends Controller
             'descripcion' => 'nullable|string',
             'id_cliente' => 'required|integer',
             'id_sucursal' => 'required|integer',
+            'estado' => 'required|integer',
         ]);
 
         Equipo::create($request->all());
@@ -72,6 +73,7 @@ class EquipoController extends Controller
             'descripcion' => 'nullable|string',
             'id_cliente' => 'required|integer',
             'id_sucursal' => 'required|integer',
+            'estado' => 'required|integer',
         ]);
 
         $equipo = Equipo::findOrFail($id);

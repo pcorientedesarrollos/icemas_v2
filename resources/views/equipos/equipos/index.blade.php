@@ -15,6 +15,7 @@
             <th>Descripción</th>
             <th>Cliente</th>
             <th>Sucursal</th>
+            <th>Estado</th>
             <th>Acciones</th>
         </tr>
     </thead>
@@ -29,6 +30,11 @@
                 <td>{{ $equipo->descripcion }}</td>
                 <td>{{ $equipo->cliente->nombre  }}</td>
                 <td>{{ $equipo->sucursal->nombre   }}</td>
+                <td>
+                    <span class="badge badge-{{ $equipo->estado ? 'success' : 'danger' }}">
+                        {{ $equipo->estado ? 'Activo' : 'Inactivo' }}
+                    </span>
+                </td>
                 <td>
                     <div class="btn-group">
                         <a href="{{ route('equipos.show', $equipo->id_equipo) }}" class="btn btn-sm btn-info">

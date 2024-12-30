@@ -23,6 +23,7 @@ class Equipo extends Model
         'id_tipo',
         'id_cliente',
         'id_sucursal',
+        'estado',
     ];
 
     public function tipoEquipo()

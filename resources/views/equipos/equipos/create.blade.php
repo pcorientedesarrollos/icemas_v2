@@ -107,6 +107,7 @@
                         <span class="invalid-feedback">{{ $message }}</span>
                     @enderror
                 </div>
+                
             </div>
         </div>
 
@@ -122,4 +123,6 @@
         </div>
     </form>
 </div>
+<script src="{{ asset('js/sucursales.js') }}" defer></script>
+
  @endsection
