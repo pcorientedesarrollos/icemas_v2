@@ -19,13 +19,13 @@
             <thead>
                 <tr>
                     <th>ID</th>
+                    <th>Folio</th>
                     <th>Equipo</th>
                     <th>Técnico</th>
                     <th>Tipo Servicio</th>
                     <th>Fecha</th>
                     <th>Tipo</th>
-                    <th>Descripción</th>
-                    <th>Total</th>
+                    <th>Reporte de Usuario</th>
                     <th>Estado</th>
                     <th>Acciones</th>
                 </tr>
@@ -34,13 +34,13 @@
                 @foreach($servicios as $servicio)
                     <tr>
                         <td>{{ $servicio->id_servicio }}</td>
+                        <td>{{ $servicio->folio }}</td>
                         <td>{{ $servicio->equipo->nombre ?? 'N/A' }}</td>
                         <td>{{ $servicio->tecnico->nombre ?? 'N/A' }}</td>
                         <td>{{ $servicio->tipoServicio->nombre ?? 'N/A' }}</td>
                         <td>{{ $servicio->fecha_servicio }}</td>
                         <td>{{ $servicio->tipo }}</td>
                         <td>{{ $servicio->descripcion }}</td>
-                        <td>${{ number_format($servicio->total, 2) }}</td>
                         <td>
                             <span class="badge badge-{{ $servicio->estado == 'Completado' ? 'success' : 'danger' }}">
                                 {{ $servicio->estado }}

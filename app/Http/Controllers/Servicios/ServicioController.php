@@ -35,16 +35,16 @@ class ServicioController extends Controller
     {
         //dd($request->all());
         $request->validate([
-            'id_tecnico' => 'required',
-            'id_tipo_servicio' => 'required',
+           /*  'id_tecnico' => 'required',
+            'id_tipo_servicio' => 'required', */
             'id_cliente' => 'required',
             'id_sucursal' => 'required',
             'id_equipo' => 'required',
-            'fecha_servicio' => 'required|date',
+            /* 'fecha_servicio' => 'required|date',
             'tipo' => 'required|string',
             'descripcion' => 'required|string',
-            'detalle_trabajo' => 'nullable|string',
-            'total' => 'required|numeric',
+            'detalle_trabajo' => 'nullable|string', */
+            'folio' => 'required|numeric',
             'estado' => 'required|string',
 
         ]);
@@ -79,16 +79,16 @@ class ServicioController extends Controller
         $servicio = Servicio::where('id_servicio', $servicio)->firstOrFail();
 
         $request->validate([
-            'id_tecnico' => 'required',
-            'id_tipo_servicio' => 'required',
+            /* 'id_tecnico' => 'required',
+            'id_tipo_servicio' => 'required', */
             'id_cliente' => 'required',
             'id_sucursal' => 'required',
             'id_equipo' => 'required',
-            'fecha_servicio' => 'required|date',
+           /*  'fecha_servicio' => 'required|date',
             'tipo' => 'required|string',
             'descripcion' => 'required|string',
-            'detalle_trabajo' => 'nullable|string',
-            'total' => 'required|numeric',
+            'detalle_trabajo' => 'nullable|string', */
+            'folio' => 'required|numeric',
             'estado' => 'required|string',
         ]);
 

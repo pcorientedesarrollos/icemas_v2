@@ -11,6 +11,10 @@
         <div class="row">
             <!-- Columna Izquierda -->
             <div class="col-md-6">
+            <div class="form-group mb-3">
+                    <label><strong>Folio:</strong></label>
+                    <p>{{ $servicio->folio }}</p>
+                </div>
                 <div class="form-group mb-3">
                     <label><strong>Cliente:</strong></label>
                     <p>{{ $servicio->cliente->nombre }}</p>
@@ -26,14 +30,14 @@
                     <p>{{ $servicio->equipo->nombre }}</p>
                 </div>
 
-                <div class="form-group mb-3">
-                    <label><strong>Técnico:</strong></label>
-                    <p>{{ $servicio->tecnico->nombre }}</p>
+                <div class="form-group">
+                    <label>Técnico:</label>
+                     <p>{{ $servicio->tecnico ? $servicio->tecnico->nombre : 'N/A' }}</p>
                 </div>
 
                 <div class="form-group mb-3">
                     <label><strong>Tipo de Servicio:</strong></label>
-                    <p>{{ $servicio->tipoServicio->nombre }}</p>
+                    <p>{{ $servicio->tipoServicio ? $servicio->tipoServicio->nombre : 'N/A' }}</p>
                 </div>
             </div>
 
@@ -59,10 +63,6 @@
                     <p>{{ $servicio->detalle_trabajo }}</p>
                 </div>
 
-                <div class="form-group mb-3">
-                    <label><strong>Total:</strong></label>
-                    <p>${{ number_format($servicio->total, 2) }}</p>
-                </div>
 
                 <div class="form-group mb-3">
                     <label><strong>Estado:</strong></label>

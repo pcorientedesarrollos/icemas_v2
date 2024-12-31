@@ -11,6 +11,13 @@
 
             <div class="row">
                 <div class="col-md-8">
+                <div class="form-group">
+                        <label for="fecha_servicio">Folio:</label>
+                        <input type="number" name="folio" class="form-control @error('folio') is-invalid @enderror">
+                        @error('folio')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
                     <div class="form-group">
                         <label for="id_cliente">Cliente</label>
                         <select name="id_cliente" id="id_cliente" class="form-control @error('id_cliente') is-invalid @enderror">
@@ -65,15 +72,15 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="fecha_servicio">Fecha de Servicio</label>
-                        <input type="date" name="fecha_servicio" class="form-control @error('fecha_servicio') is-invalid @enderror">
-                        @error('fecha_servicio')
-                            <span class="invalid-feedback">{{ $message }}</span>
-                        @enderror
+                     <label for="fecha_servicio">Fecha de Servicio</label>
+                         <input type="date" name="fecha_servicio" class="form-control @error('fecha_servicio') is-invalid @enderror" value="{{ date('Y-m-d') }}">
+                             @error('fecha_servicio')
+                              <span class="invalid-feedback">{{ $message }}</span>
+                            @enderror
                     </div>
 
                     <div class="form-group">
-                        <label for="tipo">Tipo</label>
+                        <label for="tipo">Reporte</label>
                         <input type="text" name="tipo" class="form-control @error('tipo') is-invalid @enderror">
                         @error('tipo')
                             <span class="invalid-feedback">{{ $message }}</span>
@@ -96,14 +103,6 @@
                         @enderror
                     </div>
 
-
-                    <div class="form-group">
-                        <label for="total">Total</label>
-                        <input type="number" step="0.01" name="total" class="form-control @error('total') is-invalid @enderror">
-                        @error('total')
-                            <span class="invalid-feedback">{{ $message }}</span>
-                        @enderror
-                    </div>
 
                     <div class="form-group">
                         <label for="estado">Estado</label>

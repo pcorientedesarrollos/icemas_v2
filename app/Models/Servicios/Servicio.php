@@ -26,7 +26,7 @@ class Servicio extends Model
         'tipo',
         'descripcion',
         'detalle_trabajo',
-        'total',
+        'folio',
         'estado',
 
     ];

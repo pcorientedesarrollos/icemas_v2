@@ -13,6 +13,14 @@
             <div class="row">
                 <!-- Columna Izquierda -->
                 <div class="col-md-6">
+                <div class="form-group mb-3">
+                        <label for="folio">Folio</label>
+                        <input type="text" name="folio" id="folio" class="form-control @error('tipo') is-invalid @enderror"
+                            value="{{ old('folio', $servicio->folio) }}">
+                        @error('tipo')
+                            <span class="invalid-feedback">{{ $message }}</span>
+                        @enderror
+                    </div>
                     <div class="form-group mb-3">
                         <label for="id_cliente">Cliente</label>
                         <select name="id_cliente" id="id_cliente" class="form-control @error('id_cliente') is-invalid @enderror">
@@ -100,7 +108,7 @@
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="tipo">Tipo</label>
+                        <label for="tipo">Reporte</label>
                         <input type="text" name="tipo" id="tipo" class="form-control @error('tipo') is-invalid @enderror"
                             value="{{ old('tipo', $servicio->tipo) }}">
                         @error('tipo')
@@ -109,7 +117,7 @@
                     </div>
 
                     <div class="form-group mb-3">
-                        <label for="descripcion">Descripción</label>
+                        <label for="descripcion">Reporte de Usuario</label>
                         <textarea name="descripcion" id="descripcion" class="form-control @error('descripcion') is-invalid @enderror"
                             rows="3">{{ old('descripcion', $servicio->descripcion) }}</textarea>
                         @error('descripcion')
@@ -126,14 +134,7 @@
                         @enderror
                     </div>
 
-                    <div class="form-group mb-3">
-                        <label for="total">Total</label>
-                        <input type="number" step="0.01" name="total" id="total" class="form-control @error('total') is-invalid @enderror"
-                            value="{{ old('total', $servicio->total) }}">
-                        @error('total')
-                            <span class="invalid-feedback">{{ $message }}</span>
-                        @enderror
-                    </div>
+                   
 
                     <div class="form-group mb-3">
                         <label for="estado">Estado</label>
