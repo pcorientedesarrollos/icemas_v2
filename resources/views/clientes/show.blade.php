@@ -49,6 +49,9 @@
                                         <a href="{{ route('sucursales.edit', $sucursal->id_sucursal) }}" class="btn btn-sm btn-warning">
                                             <i class="fas fa-edit"></i>
                                         </a>
+                                        <a href="{{ route('sucursales.servicios', $sucursal->id_sucursal) }}" 
+                                        class="btn btn-sm btn-success"><i class="fa-solid fa-screwdriver-wrench"></i></a>
+
                                     </div>
                                 </td>
                             </tr>

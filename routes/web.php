@@ -27,6 +27,7 @@ Route::resource('clientes', ClienteController::class);
 // Sucursal routes
 Route::get('clientes/{cliente}/sucursales', [SucursalController::class, 'showByCliente'])->name('clientes.sucursales');
 Route::get('clientes/{cliente}/sucursales/create', [SucursalController::class, 'create'])->name('clientes.sucursales.create');
+Route::get('sucursales/{sucursal}/servicios', [SucursalController::class, 'servicios'])->name('sucursales.servicios');
 Route::get('sucursales/{sucursal}/equipos', [SucursalController::class, 'getEquipos'])->name('sucursales.equipos');
 Route::resource('sucursales', SucursalController::class);
 

@@ -70,4 +70,11 @@ public function store(StoreSucursalRequest $request)
             $equipos = $sucursal->equipos()->where('estado', 1)->get();
             return response()->json($equipos);
         }
+
+    public function servicios($id)
+        {
+            $sucursal = Sucursal::findOrFail($id);
+            $servicios = $sucursal->servicios;
+            return view('sucursales.servicios', compact('sucursal', 'servicios'));
+        }
 }
