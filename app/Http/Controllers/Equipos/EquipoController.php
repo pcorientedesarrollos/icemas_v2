@@ -88,4 +88,11 @@ class EquipoController extends Controller
         $equipo->delete();
         return redirect()->route('equipos.index')->with('success', 'Equipo eliminado con éxito.');
     }
+
+    public function servicios($id)
+    {
+        $equipo = Equipo::findOrFail($id);
+        $servicios = $equipo->servicios;
+        return view('equipos.servicios.index', compact('equipo', 'servicios'));
+    }
 }

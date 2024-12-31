@@ -3,6 +3,7 @@
 namespace App\Models\Equipos;
 
 use App\Models\Clientes\Cliente;
+use App\Models\Servicios\Servicio;
 use App\Models\Clientes\Sucursal;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -46,4 +47,9 @@ class Equipo extends Model
     {
         return $this->belongsTo(Sucursal::class, 'id_sucursal');
     }
+
+    public function servicios()
+{
+    return $this->hasMany(Servicio::class, 'id_equipo');
+}
 }

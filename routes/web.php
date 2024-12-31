@@ -31,6 +31,7 @@ Route::get('sucursales/{sucursal}/equipos', [SucursalController::class, 'getEqui
 Route::resource('sucursales', SucursalController::class);
 
 // Rutas para el modelo Equipo
+Route::get('equipos/{equipo}/servicios', [EquipoController::class, 'servicios'])->name('equipos.servicios');
 Route::resource('equipos', EquipoController::class);
 
 // Rutas para el modelo TipoEquipo
