@@ -67,34 +67,8 @@ class ClienteController extends Controller
 
 public function checkNombre(Request $request)
 {
-    try {
-        \Log::info('Recibida petición de verificación de nombre', [
-            'nombre' => $request->query('nombre'),
-            'method' => $request->method(),
-            'headers' => $request->headers->all()
-        ]);
-
-        $nombre = $request->query('nombre');
-        $exists = Cliente::where('nombre', $nombre)->exists();
-
-        \Log::info('Resultado de la verificación', [
-            'nombre' => $nombre,
-            'exists' => $exists
-        ]);
-
-        return response()->json([
-            'exists' => $exists,
-            'checked_name' => $nombre
-        ]);
-    } catch (\Exception $e) {
-        \Log::error('Error en checkNombre', [
-            'error' => $e->getMessage(),
-            'trace' => $e->getTraceAsString()
-        ]);
-
-        return response()->json([
-            'error' => 'Error al verificar el nombre'
-        ], 500);
-    }
+    $nombre = $request->query('nombre');
+    $exists = Cliente::where('nombre', $nombre)->exists();
+    return response()->json(['exists' => $exists]);
 }
 }

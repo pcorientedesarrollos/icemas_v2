@@ -1,7 +1,8 @@
+
 @extends('layouts.app')
 
 @section('main-content')
-<meta name="csrf-token" content="{{ csrf_token() }}">
+
 <div class="container">
     <h1>Nuevo Cliente</h1>
     <form action="{{ route('clientes.store') }}" method="POST" id="clienteForm">
@@ -19,51 +20,30 @@
             <label for="telefono">Telefono</label>
             <input type="text" name="telefono" id="telefono" class="form-control" required>
         </div>
-        <button type="submit" class="btn btn-primary">Agregar</button>
+        <button type="submit" class="btn btn-primary" id="submitButton">Agregar</button>
         <a href="{{ route('clientes.index') }}" class="btn btn-secondary">Regresar</a>
     </form>
 </div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function() {
     const nombreInput = document.getElementById('nombre');
-    const empresaInput = document.getElementById('empresa');
-    const telefonoInput = document.getElementById('telefono');
     const nombreFeedback = document.getElementById('nombreFeedback');
+    const submitButton = document.getElementById('submitButton');
 
     // Convertir a mayúsculas
     nombreInput.addEventListener('input', function() {
         nombreInput.value = nombreInput.value.toUpperCase();
     });
 
-    empresaInput.addEventListener('input', function() {
-        empresaInput.value = empresaInput.value.toUpperCase();
-    });
-
-    telefonoInput.addEventListener('input', function() {
-        telefonoInput.value = telefonoInput.value.toUpperCase();
-    });
-
     // Verificar si el nombre ya existe
     nombreInput.addEventListener('blur', async function() {
-        const nombre = nombreInput.value.trim();
-        
+        const nombre = nombreInput.value;
         if (nombre) {
-            console.log('Iniciando verificación para:', nombre);
             try {
-                const url = `/clientes/check-nombre?nombre=${encodeURIComponent(nombre)}`;
-                console.log('URL de la petición:', url);
-
-                const response = await fetch(url, {
-                    method: 'GET',
-                    headers: {
-                        'Accept': 'application/json',
-                        'X-Requested-With': 'XMLHttpRequest'
-                    }
-                });
-
+                const response = await fetch(`/clientes/check-nombre?nombre=${nombre}`);
                 console.log('Status de la respuesta:', response.status);
-                
+
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
@@ -74,14 +54,16 @@
                 if (data.exists) {
                     nombreInput.classList.add('is-invalid');
                     nombreFeedback.textContent = 'El nombre del cliente ya existe.';
+                    submitButton.disabled = true;
                 } else {
                     nombreInput.classList.remove('is-invalid');
                     nombreFeedback.textContent = '';
+                    submitButton.disabled = false;
                 }
             } catch (error) {
                 console.error('Error completo:', error);
                 nombreFeedback.textContent = 'Error al verificar el nombre';
-                nombreInput.classList.add('is-invalid');
+                submitButton.disabled = true;
             }
         }
     });

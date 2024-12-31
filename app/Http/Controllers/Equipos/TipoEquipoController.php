@@ -59,4 +59,11 @@ class TipoEquipoController extends Controller
         $tipos_equipo->delete();
         return redirect()->route('tipos-equipo.index')->with('success', 'Tipo de equipo eliminado exitosamente.');
     }
+
+    public function checkNombre(Request $request)
+    {
+        $nombre = $request->query('nombre');
+        $exists = TipoEquipo::where('nombre', $nombre)->exists();
+        return response()->json(['exists' => $exists]);
+    }
 }

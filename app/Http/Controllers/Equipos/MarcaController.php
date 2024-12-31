@@ -56,4 +56,11 @@ class MarcaController extends Controller
         $marca->delete();
         return redirect()->route('marcas.index')->with('success', 'Marca eliminada correctamente');
     }
+
+    public function checkNombre(Request $request)
+    {
+        $nombre = $request->query('nombre');
+        $exists = Marca::where('nombre', $nombre)->exists();
+        return response()->json(['exists' => $exists]);
+    }
 }
