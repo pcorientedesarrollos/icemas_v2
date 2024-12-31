@@ -24,10 +24,19 @@ class ClienteController extends Controller
     }
 
     public function store(StoreClienteRequest $request)
-    {
-        $cliente = Cliente::create($request->validated());
-        return redirect()->route(route: 'clientes.index')->with('success', 'Cliente created successfully.');
+{
+    // Verificar si el nombre ya existe
+    $existingCliente = Cliente::where('nombre', $request->nombre)->first();
+    if ($existingCliente) {
+        return redirect()->route('clientes.create')
+            ->withInput($request->all())
+            ->withErrors(['nombre' => 'El nombre del cliente ya existe.']);
     }
+
+    // Crear el cliente si el nombre no está duplicado
+    $cliente = Cliente::create($request->validated());
+    return redirect()->route('clientes.index')->with('success', 'Cliente creado exitosamente.');
+}
 
     public function show(Cliente $cliente)
     {
@@ -58,10 +67,34 @@ class ClienteController extends Controller
 
 public function checkNombre(Request $request)
 {
-    dd("sdfsdfsd");
-    $exists = Cliente::where('nombre', 'LIKE', '%' . $request->nombre . '%')->exists();
-    return response()->json(['exists' => $exists]);
+    try {
+        \Log::info('Recibida petición de verificación de nombre', [
+            'nombre' => $request->query('nombre'),
+            'method' => $request->method(),
+            'headers' => $request->headers->all()
+        ]);
+
+        $nombre = $request->query('nombre');
+        $exists = Cliente::where('nombre', $nombre)->exists();
+
+        \Log::info('Resultado de la verificación', [
+            'nombre' => $nombre,
+            'exists' => $exists
+        ]);
+
+        return response()->json([
+            'exists' => $exists,
+            'checked_name' => $nombre
+        ]);
+    } catch (\Exception $e) {
+        \Log::error('Error en checkNombre', [
+            'error' => $e->getMessage(),
+            'trace' => $e->getTraceAsString()
+        ]);
+
+        return response()->json([
+            'error' => 'Error al verificar el nombre'
+        ], 500);
+    }
 }
-
-
 }

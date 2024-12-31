@@ -21,6 +21,7 @@ Auth::routes();
  */
 // Cliente routes
 Route::get('clientes/{cliente}/branch', action: [ClienteController::class, 'getSucursales'])->name('clientes.branch');
+Route::get('/clientes/check-nombre', [ClienteController::class, 'checkNombre']);
 Route::resource('clientes', ClienteController::class);
 
 // Sucursal routes
@@ -50,4 +51,3 @@ Route::resource('tecnicos', TecnicoController::class);
 //Rutas para el modelo TipoServicio
 Route::resource('tipos-servicio', TipoServicioController::class);
 
-Route::post('/clientes/check', [App\Http\Controllers\Clientes\ClienteController::class, 'checkNombre'])->name('clientes.check');
