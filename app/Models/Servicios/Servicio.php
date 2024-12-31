@@ -8,6 +8,7 @@ use App\Models\Tecnicos\Tecnico;
 use App\Models\Servicios\TipoServicio;
 use App\Models\Clientes\Sucursal;
 use App\Models\Equipos\Equipo;
+use App\Models\Servicios\FotoServicio;
 
 class Servicio extends Model
 {
@@ -54,6 +55,11 @@ class Servicio extends Model
     public function equipo()
     {
         return $this->belongsTo(Equipo::class, 'id_equipo');
+    }
+
+    public function fotos()
+    {
+        return $this->hasMany(FotoServicio::class, 'id_servicio');
     }
 
     public $timestamps = false;

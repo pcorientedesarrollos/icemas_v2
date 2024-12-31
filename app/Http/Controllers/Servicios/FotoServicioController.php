@@ -1,0 +1,49 @@
+<?php
+namespace App\Http\Controllers\Servicios;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use App\Models\Servicios\FotoServicio;
+use App\Models\Servicios\Servicio;
+
+class FotoServicioController extends Controller
+{
+    public function index($id)
+    {
+        $servicio = Servicio::findOrFail($id);
+        $fotos = $servicio->fotos;
+        return view('servicios.fotos.index', compact('servicio', 'fotos'));
+    }
+
+    public function create($id)
+    {
+        $servicio = Servicio::findOrFail($id);
+        return view('servicios.fotos.create', compact('servicio'));
+    }
+
+    public function store(Request $request, $id)
+    {
+        $request->validate([
+            'imagen' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        $path = $request->file('imagen')->store('public/fotos_servicio');
+
+        FotoServicio::create([
+            'id_servicio' => $id,
+            'imagen' => $path,
+        ]);
+
+        return redirect()->route('fotos_servicio.index', $id)->with('success', 'Foto subida exitosamente.');
+    }
+
+    public function destroy($id)
+    {
+        $foto = FotoServicio::findOrFail($id);
+        Storage::delete($foto->imagen);
+        $foto->delete();
+
+        return redirect()->back()->with('success', 'Foto eliminada exitosamente.');
+    }
+}

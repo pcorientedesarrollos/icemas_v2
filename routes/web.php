@@ -10,6 +10,7 @@ use App\Http\Controllers\Equipos\EquipoController;
 use App\Http\Controllers\Equipos\TipoEquipoController;
 use App\Http\Controllers\Equipos\MarcaController;
 use App\Http\Controllers\Servicios\ServicioController;
+use App\Http\Controllers\Servicios\FotoServicioController;
 
 Auth::routes();
 
@@ -55,3 +56,9 @@ Route::resource('tecnicos', TecnicoController::class);
 //Rutas para el modelo TipoServicio
 Route::resource('tipos-servicio', TipoServicioController::class);
 
+
+// Rutas para el modelo FotoServicio
+Route::get('servicios/{servicio}/fotos', [FotoServicioController::class, 'index'])->name('fotos_servicio.index');
+Route::get('servicios/{servicio}/fotos/create', [FotoServicioController::class, 'create'])->name('fotos_servicio.create');
+Route::post('servicios/{servicio}/fotos', [FotoServicioController::class, 'store'])->name('fotos_servicio.store');
+Route::delete('fotos_servicio/{foto}', [FotoServicioController::class, 'destroy'])->name('fotos_servicio.destroy');
