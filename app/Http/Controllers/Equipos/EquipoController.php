@@ -74,6 +74,7 @@ class EquipoController extends Controller
             'id_cliente' => 'required|integer',
             'id_sucursal' => 'required|integer',
             'estado' => 'required|integer',
+            'serie' => 'required|string|max:100',
         ]);
 
         $equipo = Equipo::findOrFail($id);

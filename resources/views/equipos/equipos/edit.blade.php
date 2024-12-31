@@ -107,6 +107,11 @@
                         @enderror
                     </div>
 
+                    <div class="form-group">
+                     <label for="serie">Número de Serie:</label>
+                        <input type="text" name="serie" id="serie" class="form-control" value="{{ $equipo->serie }}" required>
+                    </div>
+
                     <div class="form-group mb-3">
                         <label for="estado">Estado</label>
                         <select name="estado" class="form-control @error('estado') is-invalid @enderror">

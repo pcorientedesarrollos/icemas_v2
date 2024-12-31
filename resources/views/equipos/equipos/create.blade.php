@@ -69,6 +69,10 @@
                     @enderror
                 </div>
                 <div class="form-group mb-3">
+                    <label for="serie">Número de Serie:</label>
+                      <input type="text" name="serie" id="serie" class="form-control" required>
+                </div>
+                <div class="form-group mb-3">
                     <label for="estado">Estado</label>
                     <select name="estado" class="form-control @error('estado') is-invalid @enderror">
                         <option value="1" {{ old('estado') == '1' ? 'selected' : '' }}>Activo</option>
