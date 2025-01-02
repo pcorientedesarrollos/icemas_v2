@@ -66,6 +66,31 @@
             padding: 5px;
             vertical-align: top;
         }
+
+    .page-break {
+        page-break-before: always;
+    }
+
+    .photos-section {
+        padding: 20px;
+    }
+
+    .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .photo-item {
+        text-align: center;
+    }
+
+    .photo-item img {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #ddd;
+    }
         p {
             margin: 5px 0;
         }
@@ -99,9 +124,9 @@
                     <td width="50%">
                         <p><strong>Cliente:</strong> {{ $servicio->cliente->nombre }}</p>
                         <p><strong>Sucursal:</strong> {{ $servicio->sucursal->nombre }}</p>
-                        <p><strong>Domicilio:</strong> {{ $servicio->cliente->domicilio }}</p>
-                        <p><strong>Reporte:</strong> {{ $servicio->reporte }}</p>
-                        <p><strong>Puesto:</strong> {{ $servicio->cliente->puesto }}</p>
+                        <p><strong>Domicilio:</strong> {{ $servicio->sucursal->direccion }}</p>
+                        <p><strong>Reporte:</strong> </p>
+                        <p><strong>Puesto:</strong> </p>
                     </td>
                     <td width="50%">
                         <p><strong>Concluido:</strong></p>
@@ -133,10 +158,10 @@
                     <td><strong>Marca:</strong> {{ $servicio->equipo->marca->nombre }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Modelo:</strong> {{ $servicio->equipo->modelo }}</td>
+                    <td><strong>Modelo:</strong> {{ $servicio->equipo ? $servicio->equipo->modelo : "No asignado" }}</td>
                 </tr>
                 <tr>
-                    <td><strong>Serie:</strong> {{ $servicio->equipo->serie }}</td>
+                    <td><strong>Serie:</strong> {{ $servicio->equipo ? $servicio->equipo->serie : "S/N" }}</td>
                 </tr>
             </table>
         </div>
@@ -163,12 +188,15 @@
                 </tr>
             </table>
         </div>
-        <div class="card">
+        <div class="card" align="center">
             <table>
                 <tr>
-                    <td><strong>Técnico Responsable:</strong>
-                    <p>_________________________</p>
-                    <p><strong>Nombre:</strong> {{ $servicio->tecnico->nombre }}</p>
+                    <td>
+                        <div align="center">
+                        <strong>Técnico Responsable:</strong>
+                        <p>_________________________</p>
+                        <p><strong>{{ $servicio->tecnico->nombre }}</strong> </p>
+                        </div>
                 </td>
                 </tr>
             </table>
@@ -178,13 +206,15 @@
     <div class="page-break"></div>
 
     <div class="photos-section">
-        <h3 class="text-center">Evidencia Fotográfica</h3>
+        <h3 class="text-center">SOPORTE FOTOGRÁFICO</h3>
 
         <div class="photo-grid">
             @if($servicio->fotos->count() > 0)
                 @foreach($servicio->fotos as $foto)
                     <div class="photo-item">
-                        <img src="{{ Storage::url($foto->imagen) }}" alt="Foto del servicio" style="width: 300px; margin: 10px;">
+                        <img src="{{ public_path('storage/'.str_replace('public/', '', $foto->imagen)) }}" width="400" alt="Foto">
+
+
                     </div>
                 @endforeach
             @else
@@ -196,31 +226,3 @@
 </body>
 </html>
 
-<style>
-    // ...existing code...
-
-    .page-break {
-        page-break-before: always;
-    }
-
-    .photos-section {
-        padding: 20px;
-    }
-
-    .photo-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-        padding: 20px;
-    }
-
-    .photo-item {
-        text-align: center;
-    }
-
-    .photo-item img {
-        max-width: 100%;
-        height: auto;
-        border: 1px solid #ddd;
-    }
-</style>
