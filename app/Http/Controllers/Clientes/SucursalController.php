@@ -29,7 +29,7 @@ public function store(StoreSucursalRequest $request)
     $id = $request->id_cliente;
 
 
-    return redirect()->route('clientes.sucursales', $id)->with('success', 'Sucursal created successfully.');
+    return redirect()->route('clientes.show', $id)->with('success', 'Sucursal creada satifactoriamente.');
 }
 
     public function show($sucursale)
