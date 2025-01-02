@@ -21,15 +21,37 @@ class MarcaController extends Controller
     }
 
     public function store(Request $request)
-    {
+{
+    try {
         $request->validate([
-            'nombre' => 'required|string|max:255',
-            'descripcion' => 'nullable|string',
+            'nombre' => 'required|string|max:255|unique:marcas,nombre',
         ]);
 
-        Marca::create($request->all());
-        return redirect()->route('marcas.index')->with('success', 'Marca creada correctamente');
+        $marca = Marca::create([
+            'nombre' => $request->nombre
+        ]);
+
+        if($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'marca' => $marca,
+                'message' => 'Marca creada exitosamente'
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Marca creada exitosamente');
+    } catch (\Exception $e) {
+        if($request->ajax()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Error al crear la marca: ' . $e->getMessage()
+            ], 422);
+        }
+        return redirect()->back()->with('error', 'Error al crear la marca');
     }
+}
+
+      
 
     public function edit($id)
     {

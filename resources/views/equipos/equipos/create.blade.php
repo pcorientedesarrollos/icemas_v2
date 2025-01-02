@@ -23,14 +23,21 @@
 
                 <div class="form-group mb-3">
                     <label for="id_marca">Marca</label>
-                    <select name="id_marca" class="form-control @error('id_marca') is-invalid @enderror">
-                        <option value="">Seleccione una marca</option>
-                        @foreach($marcas as $marca)
-                            <option value="{{ $marca->id_marca }}" {{ old('id_marca') == $marca->id_marca ? 'selected' : '' }}>
-                                {{ $marca->nombre }}
-                            </option>
-                        @endforeach
-                    </select>
+                    <div class="input-group">
+                        <select name="id_marca" id="id_marca" class="form-control @error('id_marca') is-invalid @enderror">
+                            <option value="">Seleccione una marca</option>
+                            @foreach($marcas as $marca)
+                                <option value="{{ $marca->id_marca }}" {{ old('id_marca') == $marca->id_marca ? 'selected' : '' }}>
+                                    {{ $marca->nombre }}
+                                </option>
+                            @endforeach
+                        </select>
+                        <div class="input-group-append">
+                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#nuevaMarcaModal">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
                     @error('id_marca')
                         <span class="invalid-feedback">{{ $message }}</span>
                     @enderror
@@ -111,7 +118,7 @@
                         <span class="invalid-feedback">{{ $message }}</span>
                     @enderror
                 </div>
-                
+
             </div>
         </div>
 
@@ -127,6 +134,77 @@
         </div>
     </form>
 </div>
-<script src="{{ asset('js/sucursales.js') }}" defer></script>
 
+<!-- Modal Nueva Marca -->
+<div class="modal fade" id="nuevaMarcaModal" tabindex="-1" role="dialog" aria-labelledby="nuevaMarcaModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="nuevaMarcaModalLabel">Nueva Marca</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="formNuevaMarca">
+                    @csrf
+                    <div class="form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" class="form-control" id="nombreMarca" name="nombre" required>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="guardarMarca">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="{{ asset('js/sucursales.js') }}" defer></script>
+@push('scripts')
+<script>
+    console.log('dsdasda');
+$(document).ready(function() {
+    console.log('dsdasda');
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        }
+    });
+
+    $('#guardarMarca').click(function(e) {
+        e.preventDefault();
+        console.log('sdsds');
+
+        let nombre = $('#nombreMarca').val();
+        if (!nombre) {
+            alert('El nombre es requerido');
+            return;
+        }
+
+        $.ajax({
+            url: "{{ route('marcas.store') }}",
+            type: "POST",
+            data: {
+                nombre: nombre,
+                _token: $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                if(response.success) {
+                    $('#id_marca').append(new Option(response.marca.nombre, response.marca.id_marca, true, true));
+                    $('#nuevaMarcaModal').modal('hide');
+                    $('#nombreMarca').val('');
+                    alert(response.message);
+                }
+            },
+            error: function(xhr) {
+                alert(xhr.responseJSON?.message || 'Error al crear la marca');
+            }
+        });
+    });
+});
+</script>
+@endpush
  @endsection

@@ -21,50 +21,93 @@ Auth::routes();
 /* Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
  */
 // Cliente routes
-Route::get('clientes/{cliente}/branch', action: [ClienteController::class, 'getSucursales'])->name('clientes.branch');
+Route::get('clientes/{cliente}/branch', action: [ClienteController::class, 'getSucursales'])
+->middleware('auth')
+->name('clientes.branch');
 Route::get('/clientes/check-nombre', [ClienteController::class, 'checkNombre']);
-Route::resource('clientes', ClienteController::class);
+Route::resource('clientes', ClienteController::class)
+->middleware('auth');
 
 // Sucursal routes
-Route::get('clientes/{cliente}/sucursales', [SucursalController::class, 'showByCliente'])->name('clientes.sucursales');
-Route::get('clientes/{cliente}/sucursales/create', [SucursalController::class, 'create'])->name('clientes.sucursales.create');
-Route::get('sucursales/{sucursal}/servicios', [SucursalController::class, 'servicios'])->name('sucursales.servicios');
-Route::get('sucursales/{sucursal}/equipos', [SucursalController::class, 'getEquipos'])->name('sucursales.equipos');
-Route::resource('sucursales', SucursalController::class);
+Route::get('clientes/{cliente}/sucursales', [SucursalController::class, 'showByCliente'])
+->middleware('auth')
+->name('clientes.sucursales');
+Route::get('clientes/{cliente}/sucursales/create', [SucursalController::class, 'create'])
+->middleware('auth')
+->name('clientes.sucursales.create');
+Route::get('sucursales/{sucursal}/servicios', [SucursalController::class, 'servicios'])
+->middleware('auth')
+->name('sucursales.servicios');
+Route::get('sucursales/{sucursal}/equipos', [SucursalController::class, 'getEquipos'])
+->middleware('auth')
+->name('sucursales.equipos');
+Route::resource('sucursales', SucursalController::class)
+->middleware('auth');
 
 // Rutas para el modelo Equipo
-Route::get('equipos/{equipo}/servicios', [EquipoController::class, 'servicios'])->name('equipos.servicios');
-Route::resource('equipos', EquipoController::class);
+Route::get('equipos/{equipo}/servicios', [EquipoController::class, 'servicios'])
+->middleware('auth')
+->name('equipos.servicios');
+Route::resource('equipos', EquipoController::class)
+->middleware('auth');
 
 // Rutas para el modelo TipoEquipo
 Route::get('tipos-equipo/check-nombre', [TipoEquipoController::class, 'checkNombre'])->name('tipos-equipo.checkNombre');
-Route::resource('tipos-equipo', TipoEquipoController::class);
+Route::resource('tipos-equipo', TipoEquipoController::class)
+->middleware('auth');
 
 // Rutas para el modelo Marca
-Route::get('marcas/check-nombre', [MarcaController::class, 'checkNombre'])->name('marcas.checkNombre');
-Route::resource('marcas', MarcaController::class);
+Route::post('/marcas', [MarcaController::class, 'store'])
+->middleware('auth')
+->name('marcas.store');
+Route::get('marcas/check-nombre', [MarcaController::class, 'checkNombre'])
+->middleware('auth')->name('marcas.checkNombre');
+Route::resource('marcas', MarcaController::class)
+->middleware('auth');
 
 // Rutas para el modelo FotoServicio
-Route::get('servicios/{servicio}/fotos', [FotoServicioController::class, 'index'])->name('fotos_servicio.index');
-Route::get('servicios/{servicio}/fotos/create', [FotoServicioController::class, 'create'])->name('fotos_servicio.create');
-Route::post('servicios/{servicio}/fotos', [FotoServicioController::class, 'store'])->name('fotos_servicio.store');
-Route::delete('fotos_servicio/{foto}', [FotoServicioController::class, 'destroy'])->name('fotos_servicio.destroy');
+Route::get('servicios/{servicio}/fotos', [FotoServicioController::class, 'index'])
+->middleware('auth')
+->name('fotos_servicio.index');
+Route::get('servicios/{servicio}/fotos/create', [FotoServicioController::class, 'create'])
+->middleware('auth')
+->name('fotos_servicio.create');
+Route::post('servicios/{servicio}/fotos', [FotoServicioController::class, 'store'])
+->middleware('auth')
+->name('fotos_servicio.store');
+Route::delete('fotos_servicio/{foto}', [FotoServicioController::class, 'destroy'])
+->middleware('auth')
+->name('fotos_servicio.destroy');
 
 // Rutas para el modelo Servicios
-Route::get('/servicios/pendientes', [ServicioController::class, 'pendientes'])->name('servicios.pendientes');
-Route::get('/servicios/completados', [ServicioController::class, 'completados'])->name('servicios.completados');
-Route::get('/servicios/cancelados', [ServicioController::class, 'cancelados'])->name('servicios.cancelados');
-Route::get('/servicios/en-proceso', [ServicioController::class, 'enProceso'])->name('servicios.en-proceso');
-Route::get('servicios/{servicio}/pdf', [ServicioController::class, 'generatePDF'])->name('servicios.pdf');
-Route::resource('servicios', ServicioController::class);
+Route::get('/servicios/pendientes', [ServicioController::class, 'pendientes'])
+->middleware('auth')
+->name('servicios.pendientes');
+Route::get('/servicios/completados', [ServicioController::class, 'completados'])
+->middleware('auth')
+->name('servicios.completados');
+Route::get('/servicios/cancelados', [ServicioController::class, 'cancelados'])
+->middleware('auth')
+->name('servicios.cancelados');
+Route::get('/servicios/en-proceso', [ServicioController::class, 'enProceso'])
+->middleware('auth')
+->name('servicios.en-proceso');
+Route::get('servicios/{servicio}/pdf', [ServicioController::class, 'generatePDF'])
+->middleware('auth')
+->name('servicios.pdf');
+Route::resource('servicios', ServicioController::class)
+->middleware('auth');
 
 //Rutas para el modelo EquipoSucursal
-Route::resource('equipos-sucursales', EquipoSucursalController::class);
+Route::resource('equipos-sucursales', EquipoSucursalController::class)
+->middleware('auth');
 
 //Rutas para el modelo Tecnicos
-Route::resource('tecnicos', TecnicoController::class);
+Route::resource('tecnicos', TecnicoController::class)
+->middleware('auth');
 
 //Rutas para el modelo TipoServicio
-Route::resource('tipos-servicio', TipoServicioController::class);
+Route::resource('tipos-servicio', TipoServicioController::class)
+->middleware('auth');
 
 
