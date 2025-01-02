@@ -44,7 +44,14 @@ Route::resource('tipos-equipo', TipoEquipoController::class);
 Route::get('marcas/check-nombre', [MarcaController::class, 'checkNombre'])->name('marcas.checkNombre');
 Route::resource('marcas', MarcaController::class);
 
+// Rutas para el modelo FotoServicio
+Route::get('servicios/{servicio}/fotos', [FotoServicioController::class, 'index'])->name('fotos_servicio.index');
+Route::get('servicios/{servicio}/fotos/create', [FotoServicioController::class, 'create'])->name('fotos_servicio.create');
+Route::post('servicios/{servicio}/fotos', [FotoServicioController::class, 'store'])->name('fotos_servicio.store');
+Route::delete('fotos_servicio/{foto}', [FotoServicioController::class, 'destroy'])->name('fotos_servicio.destroy');
+
 // Rutas para el modelo Servicios
+Route::get('servicios/{servicio}/pdf', [ServicioController::class, 'generatePDF'])->name('servicios.pdf');
 Route::resource('servicios', ServicioController::class);
 
 //Rutas para el modelo EquipoSucursal
@@ -57,8 +64,3 @@ Route::resource('tecnicos', TecnicoController::class);
 Route::resource('tipos-servicio', TipoServicioController::class);
 
 
-// Rutas para el modelo FotoServicio
-Route::get('servicios/{servicio}/fotos', [FotoServicioController::class, 'index'])->name('fotos_servicio.index');
-Route::get('servicios/{servicio}/fotos/create', [FotoServicioController::class, 'create'])->name('fotos_servicio.create');
-Route::post('servicios/{servicio}/fotos', [FotoServicioController::class, 'store'])->name('fotos_servicio.store');
-Route::delete('fotos_servicio/{foto}', [FotoServicioController::class, 'destroy'])->name('fotos_servicio.destroy');

@@ -35,6 +35,9 @@
                                 <a href="{{ route('servicios.show', $servicio->id_servicio) }}" class="btn btn-sm btn-info">
                                     <i class="fas fa-eye"></i>
                                 </a>
+                                <a href="{{ route('fotos_servicio.index', $servicio->id_servicio) }}" class="btn btn-sm btn-default">
+                                    <i class="fas fa-camera"></i> 
+                                </a>
                             </div>
                 </td>
             </tr>

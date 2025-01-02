@@ -31,7 +31,7 @@
                             <a href="{{ route('sucursales.show', $sucursal->id_sucursal) }}" class="btn btn-info">Ver</a>
                             <a href="{{ route('sucursales.edit', $sucursal->id_sucursal) }}" class="btn btn-warning">Editar</a>
                             <a href="{{ route('sucursales.servicios', $sucursal->id_sucursal) }}" class="btn btn-info">Ver Servicios</a>
-
+                            
                             <form action="{{ route('sucursales.destroy', $sucursal->id_sucursal) }}" method="POST" style="display:inline;">
                                 @csrf
                                 @method('DELETE')

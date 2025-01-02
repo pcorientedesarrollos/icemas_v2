@@ -57,6 +57,10 @@
                                 <a href="{{ route('fotos_servicio.index', $servicio->id_servicio) }}" class="btn btn-sm btn-default">
                                     <i class="fas fa-camera"></i> 
                                 </a>
+                                <a href="{{ route('servicios.pdf', $servicio->id_servicio) }}" 
+                                    class="btn btn-sm btn-danger">
+                                    <i class="fas fa-file-pdf"></i>
+                                </a>
                                 {{-- <form action="{{ route('servicios.destroy', $servicio->id_servicio) }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('DELETE')

@@ -11,6 +11,7 @@ use App\Models\Equipos\Equipo;
 use App\Models\Servicios\TipoServicio;
 use App\Models\Tecnicos\Tecnico;
 use Illuminate\Http\Request;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ServicioController extends Controller
 {
@@ -114,4 +115,13 @@ class ServicioController extends Controller
 
         return response()->noContent();
     }
+
+    public function generatePDF($id)
+    {
+        $servicio = Servicio::findOrFail($id);
+        $pdf = PDF::loadView('servicios.pdf', compact('servicio'));
+        return $pdf->download('servicio_' . $servicio->id_servicio . '.pdf');
+        //return view('servicios.pdf', compact('servicio'));
+    }
+
 }
