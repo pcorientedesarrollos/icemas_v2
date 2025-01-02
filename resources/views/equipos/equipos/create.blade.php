@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
  @section('main-content')
+
  <div class="container">
     <div class="row mb-3">
         <div class="col-12">
@@ -164,6 +165,9 @@
 </div>
 <script src="{{ asset('js/sucursales.js') }}" defer></script>
 @push('scripts')
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
     console.log('dsdasda');
 $(document).ready(function() {

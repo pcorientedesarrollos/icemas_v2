@@ -170,16 +170,57 @@
                     <p>_________________________</p>
                     <p><strong>Nombre:</strong> {{ $servicio->tecnico->nombre }}</p>
                 </td>
-                <td><strong>Técnico Responsable:</strong>
-                    <p>_________________________</p>
-                    <p>Nombre y Firma de la Persona que Responde</p>
                 </tr>
             </table>
         </div>
-<!--
-        <div class="footer">
-            <p>Generado el {{ date('d/m/Y') }}</p>
-        </div> -->
     </div>
+    <!-- Nueva página para fotos -->
+    <div class="page-break"></div>
+
+    <div class="photos-section">
+        <h3 class="text-center">Evidencia Fotográfica</h3>
+
+        <div class="photo-grid">
+            @if($servicio->fotos->count() > 0)
+                @foreach($servicio->fotos as $foto)
+                    <div class="photo-item">
+                        <img src="{{ Storage::url($foto->imagen) }}" alt="Foto del servicio" style="width: 300px; margin: 10px;">
+                    </div>
+                @endforeach
+            @else
+                <p class="text-center">No hay fotos disponibles para este servicio.</p>
+            @endif
+        </div>
+    </div>
+</div>
 </body>
 </html>
+
+<style>
+    // ...existing code...
+
+    .page-break {
+        page-break-before: always;
+    }
+
+    .photos-section {
+        padding: 20px;
+    }
+
+    .photo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .photo-item {
+        text-align: center;
+    }
+
+    .photo-item img {
+        max-width: 100%;
+        height: auto;
+        border: 1px solid #ddd;
+    }
+</style>

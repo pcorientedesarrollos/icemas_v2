@@ -143,6 +143,7 @@ class ServicioController extends Controller
     public function generatePDF($id)
     {
         $servicio = Servicio::findOrFail($id);
+      //  dd($servicio);
         $pdf = PDF::loadView('servicios.pdf', compact('servicio'));
         return $pdf->download('servicio_' . $servicio->id_servicio . '.pdf');
         //return view('servicios.pdf', compact('servicio'));
