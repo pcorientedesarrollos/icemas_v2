@@ -140,6 +140,15 @@ class ServicioController extends Controller
         return view('servicios.estados.en-proceso', compact('servicios'));
 }
 
+    public function createFromEquipo($id)
+    {
+        $equipo = Equipo::with(['cliente', 'sucursal'])->findOrFail($id);
+        $tecnicos = Tecnico::all();
+        $tiposServicio = TipoServicio::all();
+
+        return view('equipos.servicios.create', compact('equipo', 'tecnicos', 'tiposServicio'));
+}
+
     public function generatePDF($id)
     {
         $servicio = Servicio::findOrFail($id);

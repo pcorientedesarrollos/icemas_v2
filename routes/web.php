@@ -48,6 +48,9 @@ Route::resource('sucursales', SucursalController::class)
 Route::get('equipos/{equipo}/servicios', [EquipoController::class, 'servicios'])
 ->middleware('auth')
 ->name('equipos.servicios');
+Route::get('equipos/{equipo}/servicios/create', [ServicioController::class, 'createFromEquipo'])
+->middleware('auth')
+->name('equipos.servicios.create');
 Route::resource('equipos', EquipoController::class)
 ->middleware('auth');
 

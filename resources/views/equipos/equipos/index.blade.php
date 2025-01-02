@@ -37,16 +37,19 @@
                 </td>
                 <td>
                     <div class="btn-group">
-                        <a href="{{ route('equipos.show', $equipo->id_equipo) }}" 
+                        <a href="{{ route('equipos.show', $equipo->id_equipo) }}"
                         class="btn btn-sm btn-info">
                             <i class="fas fa-eye"></i>
                         </a>
-                        <a href="{{ route('equipos.edit', $equipo->id_equipo) }}" 
+                        <a href="{{ route('equipos.edit', $equipo->id_equipo) }}"
                         class="btn btn-sm btn-warning">
                             <i class="fas fa-edit"></i>
                         </a>
-                        <a href="{{ route('equipos.servicios', $equipo->id_equipo) }}" 
+                        <a href="{{ route('equipos.servicios', $equipo->id_equipo) }}"
                         class="btn btn-sm btn-success"><i class="fa-solid fa-screwdriver-wrench"></i></a>
+                        <a href="{{ route('equipos.servicios.create', $equipo->id_equipo) }}" class="btn btn-sm btn-secondary">
+                            <i class="fa-solid fa-business-time"></i>
+                        </a>
 
                         <!-- <form action="{{ route('equipos.destroy', $equipo->id_equipo) }}" method="POST" style="display:inline;"
                             onsubmit="return confirm('¿Está seguro de que desea eliminar este equipo?');">
