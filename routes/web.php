@@ -51,6 +51,10 @@ Route::post('servicios/{servicio}/fotos', [FotoServicioController::class, 'store
 Route::delete('fotos_servicio/{foto}', [FotoServicioController::class, 'destroy'])->name('fotos_servicio.destroy');
 
 // Rutas para el modelo Servicios
+Route::get('/servicios/pendientes', [ServicioController::class, 'pendientes'])->name('servicios.pendientes');
+Route::get('/servicios/completados', [ServicioController::class, 'completados'])->name('servicios.completados');
+Route::get('/servicios/cancelados', [ServicioController::class, 'cancelados'])->name('servicios.cancelados');
+Route::get('/servicios/en-proceso', [ServicioController::class, 'enProceso'])->name('servicios.en-proceso');
 Route::get('servicios/{servicio}/pdf', [ServicioController::class, 'generatePDF'])->name('servicios.pdf');
 Route::resource('servicios', ServicioController::class);
 

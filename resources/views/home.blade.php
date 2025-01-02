@@ -23,6 +23,7 @@
                     <div class="row mb-4">
                         <!-- Card Servicios Pendientes -->
                         <div class="col-xl-3 col-md-6 mb-4">
+                            <a href="{{ route('servicios.pendientes') }}" class="text-decoration-none">
                             <div class="card border-left-warning shadow h-100 py-2">
                                 <div class="card-body">
                                     <div class="row no-gutters align-items-center">
@@ -39,10 +40,12 @@
                                     </div>
                                 </div>
                             </div>
+                            </a>
                         </div>
 
-                        <!-- Card Servicios En Proceso -->
-                        <div class="col-xl-3 col-md-6 mb-4">
+                         <!-- Card Servicios En Proceso -->
+                         <div class="col-xl-3 col-md-6 mb-4">
+                            <a href="{{ route('servicios.en-proceso') }}" class="text-decoration-none">
                             <div class="card border-left-info shadow h-100 py-2">
                                 <div class="card-body">
                                     <div class="row no-gutters align-items-center">
@@ -59,10 +62,12 @@
                                     </div>
                                 </div>
                             </div>
+                        </a>
                         </div>
 
                         <!-- Card Servicios Completados -->
                         <div class="col-xl-3 col-md-6 mb-4">
+                            <a href="{{ route('servicios.completados') }}" class="text-decoration-none">
                             <div class="card border-left-success shadow h-100 py-2">
                                 <div class="card-body">
                                     <div class="row no-gutters align-items-center">
@@ -79,10 +84,12 @@
                                     </div>
                                 </div>
                             </div>
+                            </a>
                         </div>
 
                         <!-- Card Servicios Cancelados -->
                         <div class="col-xl-3 col-md-6 mb-4">
+                            <a href="{{ route('servicios.cancelados') }}" class="text-decoration-none">
                             <div class="card border-left-danger shadow h-100 py-2">
                                 <div class="card-body">
                                     <div class="row no-gutters align-items-center">
@@ -100,6 +107,7 @@
                                 </div>
                             </div>
                         </div>
+                        </a>
                     </div>
 
                     <!-- Tabla existente de servicios -->

@@ -116,6 +116,30 @@ class ServicioController extends Controller
         return response()->noContent();
     }
 
+        public function pendientes()
+    {
+        $servicios = Servicio::where('estado', 'Pendiente')->get();
+        return view('servicios.estados.pendientes', compact('servicios'));
+    }
+
+    public function completados()
+    {
+        $servicios = Servicio::where('estado', 'Completado')->get();
+        return view('servicios.estados.completados', compact('servicios'));
+    }
+
+    public function cancelados()
+    {
+        $servicios = Servicio::where('estado', 'Cancelado')->get();
+        return view('servicios.estados.cancelados', compact('servicios'));
+    }
+
+    public function enProceso()
+    {
+        $servicios = Servicio::where('estado', 'En Proceso')->get();
+        return view('servicios.estados.en-proceso', compact('servicios'));
+}
+
     public function generatePDF($id)
     {
         $servicio = Servicio::findOrFail($id);
@@ -123,5 +147,6 @@ class ServicioController extends Controller
         return $pdf->download('servicio_' . $servicio->id_servicio . '.pdf');
         //return view('servicios.pdf', compact('servicio'));
     }
+
 
 }
