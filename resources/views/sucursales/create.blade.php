@@ -16,19 +16,19 @@
             </div>
             <div class="form-group">
                 <label for="direccion">Direccion</label>
-                <input type="text" name="direccion" id="direccion" class="form-control" required>
+                <input type="text" name="direccion" id="direccion" class="form-control" >
             </div>
             <div class="form-group">
                 <label for="telefono">Telefono</label>
-                <input type="text" name="telefono" id="telefono" class="form-control" required>
+                <input type="text" name="telefono" id="telefono" class="form-control" >
             </div>
             <div class="form-group">
                 <label for="nombre">Nombre del Contacto</label>
-                <input type="text" name="contacto" id="contacto" class="form-control" required>
+                <input type="text" name="contacto" id="contacto" class="form-control" >
             </div>
             <button type="submit" class="btn btn-primary">Guardar</button>
         </form>
-        <a href="{{ route('clientes.index') }}" class="btn btn-secondary">Back to List</a>
+        <a href="{{ route('clientes.index') }}" class="btn btn-secondary">Regresar</a>
 
     </div>
 

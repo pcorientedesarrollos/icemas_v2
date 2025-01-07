@@ -321,22 +321,8 @@ return [
         ],
         [
             'text' => 'Servicios',
+            'url' => 'servicios',
             'icon' => 'fas fa-solid fa-truck',
-            'submenu' => [
-                [
-                    'text' => 'Servicios',
-                    'url' => 'servicios',
-                ],
-                [
-                    'text' => 'Tipos de Servicios',
-                    'url' => 'tipos-servicio',
-                ],
-            ],
-        ],
-        [
-            'text' => 'Técnicos',
-            'url' => 'tecnicos',
-            'icon' => 'fas fa-solid fa-wrench',
         ],
         [
             'text' => 'Catálogos',
@@ -349,6 +335,14 @@ return [
                 [
                     'text' => 'Marcas',
                     'url' => 'marcas',
+                ],
+                [
+                    'text' => 'Tipos de Servicios',
+                    'url' => 'tipos-servicio',
+                ],
+                [
+                    'text' => 'Técnicos',
+                    'url' => 'tecnicos',
                 ],
 
             ],

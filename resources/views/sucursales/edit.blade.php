@@ -14,12 +14,12 @@
 
         <div class="form-group">
             <label for="direccion">Direccion</label>
-            <input type="text" class="form-control" id="direccion" name="direccion" value="{{ $sucursale->direccion }}" required>
+            <input type="text" class="form-control" id="direccion" name="direccion" value="{{ $sucursale->direccion }}" >
         </div>
 
         <div class="form-group">
             <label for="telefono">Telefono</label>
-            <input type="text" class="form-control" id="telefono" name="telefono" value="{{ $sucursale->telefono }}" required>
+            <input type="text" class="form-control" id="telefono" name="telefono" value="{{ $sucursale->telefono }}" >
         </div>
 
         <div class="form-group">
