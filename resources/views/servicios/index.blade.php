@@ -55,9 +55,9 @@
                                     <i class="fas fa-edit"></i>
                                 </a>
                                 <a href="{{ route('fotos_servicio.index', $servicio->id_servicio) }}" class="btn btn-sm btn-default">
-                                    <i class="fas fa-camera"></i> 
+                                    <i class="fas fa-camera"></i>
                                 </a>
-                                <a href="{{ route('servicios.pdf', $servicio->id_servicio) }}" 
+                                <a href="{{ route('servicios.pdf', $servicio->id_servicio) }}"
                                     class="btn btn-sm btn-danger">
                                     <i class="fas fa-file-pdf"></i>
                                 </a>
@@ -75,7 +75,7 @@
                 @endforeach
             </tbody>
         </table>
-        
+
 
         <div class="card-footer">
             <nav aria-label="Page navigation">
