@@ -68,6 +68,8 @@ class TecnicoController extends Controller
                 ->with('toast_error', 'No se puede eliminar el técnico porque tiene servicios asociados');
         }
         $tecnico->delete();
-        return redirect()->route('tecnicos.index')->with('success', 'Técnico eliminado exitosamente');
+        // return redirect()->route('tecnicos.index')->with('success', 'Técnico eliminado exitosamente');
+        return redirect()->route('tecnicos.index')
+        ->with('toast_success', 'Técnico eliminado exitosamente');
     }
 }
