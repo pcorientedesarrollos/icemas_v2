@@ -62,6 +62,11 @@ class TecnicoController extends Controller
 
     public function destroy(Tecnico $tecnico)
     {
+        // Verificar si el técnico tiene servicios asociados
+        if ($tecnico->servicios()->exists()) {
+            return redirect()->route('tecnicos.index')
+                ->with('toast_error', 'No se puede eliminar el técnico porque tiene servicios asociados');
+        }
         $tecnico->delete();
         return redirect()->route('tecnicos.index')->with('success', 'Técnico eliminado exitosamente');
     }
