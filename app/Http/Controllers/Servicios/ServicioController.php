@@ -15,12 +15,41 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class ServicioController extends Controller
 {
-    public function index()
-    {
-        $servicios =  Servicio::orderBy('id_servicio', 'desc')->paginate(50);
+    // public function index()
+    // {
+    //     $servicios =  Servicio::orderBy('id_servicio', 'desc')->paginate(50);
 
-        return view('servicios.index', compact('servicios'));
+    //     return view('servicios.index', compact('servicios'));
+    // }
+
+    public function index(Request $request)
+{
+    $query = Servicio::query()
+        ->with(['equipo', 'tecnico', 'tipoServicio']);
+
+    if ($request->filled('folio')) {
+        $query->where('folio', 'like', '%' . $request->folio . '%');
     }
+
+    if ($request->filled('equipo')) {
+        $query->whereHas('equipo', function ($q) use ($request) {
+            $q->where('nombre', 'like', '%' . $request->equipo . '%');
+        });
+    }
+
+    if ($request->filled('tecnico')) {
+        $query->whereHas('tecnico', function ($q) use ($request) {
+            $q->where('nombre', 'like', '%' . $request->tecnico . '%');
+        });
+    }
+
+    if ($request->filled('estado')) {
+        $query->where('estado', $request->estado);
+    }
+
+    $servicios = $query->paginate(10);
+    return view('servicios.index', compact('servicios'));
+}
 
     public function create()
 {
@@ -158,7 +187,7 @@ class ServicioController extends Controller
         //return view('servicios.pdf', compact('servicio'));
     }
 
-    
+
 
 
 }

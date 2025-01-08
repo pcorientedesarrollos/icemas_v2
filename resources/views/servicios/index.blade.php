@@ -8,6 +8,55 @@
 @stop
 
 @section('content')
+ <!-- Formulario de búsqueda -->
+ <div class="card mb-4">
+    <div class="card-body">
+        <form action="{{ route('servicios.index') }}" method="GET">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="folio">Folio</label>
+                        <input type="text" name="folio" class="form-control" value="{{ request('folio') }}">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="equipo">Equipo</label>
+                        <input type="text" name="equipo" class="form-control" value="{{ request('equipo') }}">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="tecnico">Técnico</label>
+                        <input type="text" name="tecnico" class="form-control" value="{{ request('tecnico') }}">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="estado">Estado</label>
+                        <select name="estado" class="form-control">
+                            <option value="">Todos</option>
+                            <option value="Pendiente" {{ request('estado') == 'Pendiente' ? 'selected' : '' }}>Pendiente</option>
+                            <option value="En Proceso" {{ request('estado') == 'En Proceso' ? 'selected' : '' }}>En Proceso</option>
+                            <option value="Completado" {{ request('estado') == 'Completado' ? 'selected' : '' }}>Completado</option>
+                            <option value="Cancelado" {{ request('estado') == 'Cancelado' ? 'selected' : '' }}>Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-12">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Buscar
+                    </button>
+                    <a href="{{ route('servicios.index') }}" class="btn btn-secondary">
+                        <i class="fas fa-sync"></i> Limpiar
+                    </a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 <div class="card">
     <div class="card-header">
         <a href="{{ route('servicios.create') }}" class="btn btn-primary float-right">
