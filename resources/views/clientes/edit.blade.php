@@ -23,7 +23,7 @@
 
         <div class="form-group">
             <label for="telefono">Teléfono</label>
-            <input type="text" class="form-control" id="telefono" name="telefono" value="{{ $cliente->telefono }}" required>
+            <input type="text" class="form-control" id="telefono" name="telefono" value="{{ $cliente->telefono }}" >
         </div>
 
         <button type="submit" class="btn btn-primary">Actualizar</button>

@@ -18,7 +18,7 @@
         </div>
         <div class="form-group">
             <label for="telefono">Telefono</label>
-            <input type="text" name="telefono" id="telefono" class="form-control" required>
+            <input type="text" name="telefono" id="telefono" class="form-control">
         </div>
         <button type="submit" class="btn btn-primary" id="submitButton">Agregar</button>
         <a href="{{ route('clientes.index') }}" class="btn btn-secondary">Regresar</a>

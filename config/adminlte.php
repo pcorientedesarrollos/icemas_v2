@@ -316,46 +316,36 @@ return [
         ],
         [
             'text' => 'Equipos',
+            'url' => 'equipos',
             'icon' => 'fas fa-solid fa-dumpster-fire',
+        ],
+        [
+            'text' => 'Servicios',
+            'url' => 'servicios',
+            'icon' => 'fas fa-solid fa-truck',
+        ],
+        [
+            'text' => 'Catálogos',
+            'icon' => 'fas fa-solid fa-table-list',
             'submenu' => [
-                [
-                    'text' => 'Equipos',
-                    'url' => 'equipos',
-                ],
                 [
                     'text' => 'Tipos de Equipos',
                     'url' => 'tipos-equipo',
                 ],
-                /* [
-                    'text' => 'Por Sucursal',
-                    'url' => 'equipos-sucursales',
-                ], */
-
                 [
                     'text' => 'Marcas',
                     'url' => 'marcas',
-                ],
-
-            ],
-        ],
-        [
-            'text' => 'Servicios',
-            'icon' => 'fas fa-solid fa-truck',
-            'submenu' => [
-                [
-                    'text' => 'Servicios',
-                    'url' => 'servicios',
                 ],
                 [
                     'text' => 'Tipos de Servicios',
                     'url' => 'tipos-servicio',
                 ],
+                [
+                    'text' => 'Técnicos',
+                    'url' => 'tecnicos',
+                ],
+
             ],
-        ],
-        [
-            'text' => 'Técnicos',
-            'url' => 'tecnicos',
-            'icon' => 'fas fa-solid fa-wrench',
         ],
     ],
 

@@ -22,6 +22,30 @@
 @stop
 
 @section('js')
-    <script> console.log('Hi!'); </script>
-   
+{{-- Usamos mensages toast --}}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    // Posicionamos el mensaje toast
+    @if(Session::has('toast_success'))
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            icon: 'success',
+            title: '{{ Session::get("toast_success") }}'
+        });
+    @endif
+
+    @if(Session::has('toast_error'))
+        Swal.fire({
+            toast: true,
+            position: 'top-end',
+            showConfirmButton: false,
+            timer: 3000,
+            icon: 'error',
+            title: '{{ Session::get("toast_error") }}'
+        });
+    @endif
+</script>
 @stop

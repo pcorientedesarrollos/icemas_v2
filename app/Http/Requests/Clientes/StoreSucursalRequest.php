@@ -16,9 +16,9 @@ class StoreSucursalRequest extends FormRequest
         return [
             'id_cliente' => 'required|exists:clientes,id_cliente',
             'nombre' => 'required|string|max:255',
-            'direccion' => 'required|string|max:255',
-            'telefono' => 'required|string|max:15',
-            'contacto' => 'required|string|max:255',
+            'direccion' => 'nullable|string|max:255',
+            'telefono' => 'nullable|string|max:15',
+            'contacto' => 'nullable|string|max:255',
         ];
     }
 }

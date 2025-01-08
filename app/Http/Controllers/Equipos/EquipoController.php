@@ -85,8 +85,15 @@ class EquipoController extends Controller
     public function destroy($id)
     {
         $equipo = Equipo::findOrFail($id);
+        // Verificar si hay servicios asociados
+    if ($equipo->servicios()->exists()) {
+        return redirect()->route('equipos.index')
+            ->with('toast_error', 'No se puede eliminar el equipo porque tiene servicios asociados');
+    }
         $equipo->delete();
-        return redirect()->route('equipos.index')->with('success', 'Equipo eliminado con éxito.');
+        /* return redirect()->route('equipos.index')->with('success', 'Equipo eliminado con éxito.'); */
+        return redirect()->route('equipos.index')
+        ->with('toast_success', 'Equipo eliminado exitosamente');
     }
 
     public function servicios($id)

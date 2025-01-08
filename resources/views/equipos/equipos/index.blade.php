@@ -51,14 +51,14 @@
                             <i class="fa-solid fa-business-time"></i>
                         </a>
 
-                        <!-- <form action="{{ route('equipos.destroy', $equipo->id_equipo) }}" method="POST" style="display:inline;"
+                        <form action="{{ route('equipos.destroy', $equipo->id_equipo) }}" method="POST" style="display:inline;"
                             onsubmit="return confirm('¿Está seguro de que desea eliminar este equipo?');">
                             @csrf
                             @method('DELETE')
                             <button class="btn btn-sm btn-danger">
                                 <i class="fas fa-trash"></i>
                             </button>
-                        </form> -->
+                        </form>
                     </div>
                 </td>
             </tr>
