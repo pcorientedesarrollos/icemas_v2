@@ -12,12 +12,48 @@ use App\Models\Clientes\Sucursal;
 
 class EquipoController extends Controller
 {
-    public function index()
-    {
-        $equipos = Equipo::with('cliente','sucursal','tipoEquipo','marca')->orderBy('id_equipo', 'desc')->get();
-      //  dd($equipos);
-        return view('equipos.equipos.index', compact('equipos'));
+
+public function index(Request $request)
+{
+    $query = Equipo::query()
+        ->with(['marca', 'tipoEquipo', 'cliente', 'sucursal']);
+
+    if ($request->filled('nombre')) {
+        $query->where('nombre', 'like', '%' . $request->nombre . '%');
     }
+
+    if ($request->filled('marca')) {
+        $query->whereHas('marca', function ($q) use ($request) {
+            $q->where('nombre', 'like', '%' . $request->marca . '%');
+        });
+    }
+
+    if ($request->filled('tipo')) {
+        $query->whereHas('tipoEquipo', function ($q) use ($request) {
+            $q->where('nombre', 'like', '%' . $request->tipo . '%');
+        });
+    }
+
+    if ($request->filled('cliente')) {
+        $query->whereHas('cliente', function ($q) use ($request) {
+            $q->where('nombre', 'like', '%' . $request->cliente . '%');
+        });
+    }
+
+    if ($request->filled('estado')) {
+        $query->where('estado', $request->estado);
+    }
+
+    $equipos = $query->paginate(10);
+   // dd($equipos);
+    return view('equipos.equipos.index', compact('equipos'));
+}
+    // public function index()
+    // {
+    //     $equipos = Equipo::with('cliente','sucursal','tipoEquipo','marca')->orderBy('id_equipo', 'desc')->get();
+    //   //  dd($equipos);
+    //     return view('equipos.equipos.index', compact('equipos'));
+    // }
 
     public function create()
     {

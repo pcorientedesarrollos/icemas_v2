@@ -47,10 +47,10 @@
             <div class="row mt-3">
                 <div class="col-md-12">
                     <button type="submit" class="btn btn-primary">
-                        <i class="fas fa-search"></i> Buscar
+                        <i class="fas fa-search"></i>
                     </button>
                     <a href="{{ route('servicios.index') }}" class="btn btn-secondary">
-                        <i class="fas fa-sync"></i> Limpiar
+                        <i class="fas fa-sync"></i> 
                     </a>
                 </div>
             </div>
