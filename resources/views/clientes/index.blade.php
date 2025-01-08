@@ -13,6 +13,43 @@
     <div class="container">
         <h1>Clientes</h1>
         <a href="{{ route('clientes.create') }}" class="btn btn-primary">Agregar Cliente</a>
+
+    <!-- Formulario de búsqueda -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form action="{{ route('clientes.index') }}" method="GET">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" name="nombre" class="form-control" value="{{ request('nombre') }}">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="empresa">Empresa</label>
+                            <input type="text" name="empresa" class="form-control" value="{{ request('empresa') }}">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="text" name="telefono" class="form-control" value="{{ request('telefono') }}">
+                        </div>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary mr-2">
+                            <i class="fas fa-search"></i> 
+                        </button>
+                        <a href="{{ route('clientes.index') }}" class="btn btn-secondary">
+                            <i class="fas fa-sync"></i>
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
         <table class="table">
             <thead>
                 <tr>

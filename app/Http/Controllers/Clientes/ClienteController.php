@@ -12,11 +12,31 @@ class ClienteController extends Controller
 {
     //
 
-    public function index()
-    {
-        $clientes = Cliente::all();
-        return view('clientes.index', compact('clientes'));
+    // public function index()
+    // {
+    //     $clientes = Cliente::all();
+    //     return view('clientes.index', compact('clientes'));
+    // }
+
+    public function index(Request $request)
+{
+    $query = Cliente::query();
+
+    if ($request->filled('nombre')) {
+        $query->where('nombre', 'like', '%' . $request->nombre . '%');
     }
+
+    if ($request->filled('empresa')) {
+        $query->where('empresa', 'like', '%' . $request->empresa . '%');
+    }
+
+    if ($request->filled('telefono')) {
+        $query->where('telefono', 'like', '%' . $request->telefono . '%');
+    }
+
+    $clientes = $query->paginate(10);
+    return view('clientes.index', compact('clientes'));
+}
 
     public function create()
     {
