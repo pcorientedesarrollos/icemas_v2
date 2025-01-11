@@ -8,6 +8,7 @@
     <thead>
         <tr>
             <th>ID</th>
+            <th width='10%'>F. ALTA</th>
             <th>Cliente</th>
             <th>Sucursal</th>
             <th>Tipo</th>
@@ -23,6 +24,7 @@
         @foreach ($equipos as $equipo)
             <tr>
                 <td>{{ $loop->count - $loop->iteration + 1 }}</td>
+                <td>{{ date('Y-m-d', strtotime($equipo->created_at)) }}</td>
                 <td>{{ $equipo->cliente->nombre  }}</td>
                 <td>{{ $equipo->sucursal->nombre   }}</td>
                 <td>{{ $equipo->tipoEquipo->nombre }}</td>
