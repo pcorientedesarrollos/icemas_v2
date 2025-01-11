@@ -19,6 +19,7 @@
                     <th>ID</th>
                     <th>Nombre</th>
                     <th>Empresa</th>
+                    <th>Sucursales</th>
                     <th>Teléfono</th>
                     <th>Acciones</th>
                 </tr>
@@ -29,6 +30,7 @@
                         <td>{{ $cliente->id_cliente }}</td>
                         <td>{{ $cliente->nombre }}</td>
                         <td>{{ $cliente->empresa }}</td>
+                        <td>{{ $cliente->sucursal }}</td>
                         <td>{{ $cliente->telefono }}</td>
                         <td>
                             <div class="btn-group">

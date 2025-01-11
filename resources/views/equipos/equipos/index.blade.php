@@ -8,13 +8,13 @@
     <thead>
         <tr>
             <th>ID</th>
-            <th>Nombre</th>
-            <th>Marca</th>
-            <th>Tipo</th>
-            <th>Modelo</th>
-            <th>Descripción</th>
             <th>Cliente</th>
             <th>Sucursal</th>
+            <th>Tipo</th>
+            <th>Marca</th>
+            {{-- <th>Modelo</th> --}}
+            <th>Nombre</th>
+            <th>Descripción</th>
             <th>Estado</th>
             <th>Acciones</th>
         </tr>
@@ -22,14 +22,14 @@
     <tbody>
         @foreach ($equipos as $equipo)
             <tr>
-                <td>{{ $equipo->id_equipo }}</td>
-                <td><a href="{{ route('equipos.show', $equipo->id_equipo) }}">{{ $equipo->nombre }}</a></td>
-                <td>{{ $equipo->marca->nombre }}</td>
-                <td>{{ $equipo->tipoEquipo->nombre }}</td>
-                <td>{{ $equipo->modelo }}</td>
-                <td>{{ $equipo->descripcion }}</td>
+                <td>{{ $loop->count - $loop->iteration + 1 }}</td>
                 <td>{{ $equipo->cliente->nombre  }}</td>
                 <td>{{ $equipo->sucursal->nombre   }}</td>
+                <td>{{ $equipo->tipoEquipo->nombre }}</td>
+                <td>{{ $equipo->marca->nombre }}</td>
+                {{-- <td>{{ $equipo->modelo }}</td> --}}
+                <td><a href="{{ route('equipos.show', $equipo->id_equipo) }}">{{ $equipo->nombre }}</a></td>
+                <td>{{ $equipo->descripcion }}</td>
                 <td>
                     <span class="badge badge-{{ $equipo->estado ? 'success' : 'danger' }}">
                         {{ $equipo->estado ? 'Activo' : 'Inactivo' }}
