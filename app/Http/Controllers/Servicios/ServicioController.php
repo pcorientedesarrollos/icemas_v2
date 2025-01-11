@@ -24,6 +24,7 @@ class ServicioController extends Controller
 
     public function index(Request $request)
 {
+
     $query = Servicio::query()
         ->with(['equipo', 'tecnico', 'tipoServicio']);
 
@@ -47,7 +48,7 @@ class ServicioController extends Controller
         $query->where('estado', $request->estado);
     }
 
-    $servicios = $query->paginate(10);
+    $servicios = $query->orderBy('id_servicio','desc')->paginate(10);
     return view('servicios.index', compact('servicios'));
 }
 

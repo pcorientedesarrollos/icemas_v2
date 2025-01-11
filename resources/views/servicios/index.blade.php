@@ -69,12 +69,11 @@
                 <tr>
                     <th>ID</th>
                     <th>Folio</th>
-                    <th>Equipo</th>
-                    <th>Técnico</th>
+                    <th width='10%'>Fecha</th>
                     <th>Tipo Servicio</th>
-                    <th>Fecha</th>
-                    <th>Tipo</th>
+                    <th>Equipo</th>
                     <th>Reporte de Usuario</th>
+                    <th>Técnico</th>
                     <th>Estado</th>
                     <th>Acciones</th>
                 </tr>
@@ -82,14 +81,13 @@
             <tbody>
                 @foreach($servicios as $servicio)
                     <tr>
-                        <td>{{ $servicio->id_servicio }}</td>
+                        <td>{{ $loop->count - $loop->iteration + 1 }}</td>
                         <td>{{ $servicio->folio }}</td>
-                        <td>{{ $servicio->equipo->nombre ?? 'N/A' }}</td>
-                        <td>{{ $servicio->tecnico->nombre ?? 'N/A' }}</td>
-                        <td>{{ $servicio->tipoServicio->nombre ?? 'N/A' }}</td>
                         <td>{{ $servicio->fecha_servicio }}</td>
-                        <td>{{ $servicio->tipo }}</td>
+                        <td>{{ $servicio->tipoServicio->nombre ?? 'N/A' }}</td>
+                        <td>{{ $servicio->equipo->nombre ?? 'N/A' }}</td>
                         <td>{{ $servicio->descripcion }}</td>
+                        <td>{{ $servicio->tecnico->nombre ?? 'N/A' }}</td>
                         <td>
                             <span class="badge badge-{{ $servicio->estado == 'Completado' ? 'success' : 'danger' }}">
                                 {{ $servicio->estado }}
