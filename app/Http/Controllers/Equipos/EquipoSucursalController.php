@@ -12,7 +12,7 @@ class EquipoSucursalController extends Controller
 {
     public function index()
     {
-        $equiposSucursales = EquipoSucursal::with(['equipo', 'sucursal'])->get();
+        $equiposSucursales = EquipoSucursal::with(['equipo', 'sucursal'])->orderBy('id_equipo', 'desc')->get();
         return view('equipos.equipo-sucursal.index', compact('equiposSucursales'));
     }
 

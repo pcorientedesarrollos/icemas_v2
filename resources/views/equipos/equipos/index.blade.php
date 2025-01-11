@@ -24,7 +24,7 @@
         @foreach ($equipos as $equipo)
             <tr>
                 <td>{{ $loop->count - $loop->iteration + 1 }}</td>
-                <td>{{ date('Y-m-d', strtotime($equipo->created_at)) }}</td>
+                <td>{{ $equipo->created_at ? date('Y-m-d', strtotime($equipo->created_at)): "S/F" }}</td>
                 <td>{{ $equipo->cliente->nombre  }}</td>
                 <td>{{ $equipo->sucursal->nombre   }}</td>
                 <td>{{ $equipo->tipoEquipo->nombre }}</td>
