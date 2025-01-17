@@ -310,6 +310,11 @@ return [
             'icon' => 'fas fa-fw fa-tachometer-alt',
         ],
         [
+            'text' => 'Servicios',
+            'url' => 'servicios',
+            'icon' => 'fas fa-solid fa-truck',
+        ],
+        [
             'text' => 'Clientes',
             'url' => 'clientes',
             'icon' => 'fas fa-fw fa-user',
@@ -318,11 +323,6 @@ return [
             'text' => 'Equipos',
             'url' => 'equipos',
             'icon' => 'fas fa-solid fa-dumpster-fire',
-        ],
-        [
-            'text' => 'Servicios',
-            'url' => 'servicios',
-            'icon' => 'fas fa-solid fa-truck',
         ],
         [
             'text' => 'Catálogos',
