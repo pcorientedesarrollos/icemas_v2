@@ -12,6 +12,8 @@ use App\Models\Servicios\TipoServicio;
 use App\Models\Tecnicos\Tecnico;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 
 class ServicioController extends Controller
 {
@@ -45,7 +47,7 @@ class ServicioController extends Controller
         });
 }
 
-$servicios = $query->paginate(10);
+$servicios = $query->paginate(20);
 return view('servicios.index', compact('servicios'));
 }
 
@@ -179,8 +181,9 @@ return view('servicios.index', compact('servicios'));
     public function generatePDF($id)
     {
         $servicio = Servicio::findOrFail($id);
-      //  dd($servicio);
-        $pdf = PDF::loadView('servicios.pdf', compact('servicio'));
+            $firma = User::where('id', Auth::id())->first();
+      //  dd($firma);
+        $pdf = PDF::loadView('servicios.pdf', compact('servicio','firma'));
         return $pdf->download('servicio_' . $servicio->id_servicio . '.pdf');
         //return view('servicios.pdf', compact('servicio'));
     }

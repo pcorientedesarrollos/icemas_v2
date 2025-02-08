@@ -193,7 +193,7 @@
                         <div align="center">
                         <strong>Técnico Responsable:</strong>
                         <p>_________________________</p>
-                        <p><strong>{{ $servicio->tecnico->nombre }}</strong> </p>
+                        <p><strong>{{ $firma->id != 3 ? $firma->name : $servicio->tecnico->nombre }}</strong> </p>
                         </div>
                 </td>
                 </tr>
