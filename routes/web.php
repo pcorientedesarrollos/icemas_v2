@@ -11,6 +11,7 @@ use App\Http\Controllers\Equipos\TipoEquipoController;
 use App\Http\Controllers\Equipos\MarcaController;
 use App\Http\Controllers\Servicios\ServicioController;
 use App\Http\Controllers\Servicios\FotoServicioController;
+use App\Http\Controllers\UserController;
 
 Auth::routes();
 
@@ -112,5 +113,10 @@ Route::resource('tecnicos', TecnicoController::class)
 //Rutas para el modelo TipoServicio
 Route::resource('tipos-servicio', TipoServicioController::class)
 ->middleware('auth');
+
+//Rutas users
+Route::middleware(['auth'])->group(function () {
+    Route::resource('users', UserController::class);
+});
 
 

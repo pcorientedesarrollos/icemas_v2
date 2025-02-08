@@ -347,6 +347,17 @@ return [
 
             ],
         ],
+        [
+            'text' => 'Ajustes',
+            'icon' => 'fas fa-solid fa-wrench',
+            'submenu' => [
+                [
+                    'text' => 'Usuarios del Sistema',
+                    'url' => 'users',
+                ],
+
+            ],
+        ],
     ],
 
     /*
