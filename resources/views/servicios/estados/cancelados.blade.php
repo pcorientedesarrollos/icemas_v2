@@ -7,22 +7,30 @@
         <table class="table table-striped">
             <thead>
                 <tr>
+                    <th>ID</th>
                     <th>Folio</th>
-                    <th>Cliente</th>
-                    <th>Sucursal</th>
                     <th>Fecha</th>
-                    <th>Técnico</th>
+                    <th>Cliente</th>
+                    <th>Equipo</th>
+                    <th>No. Serie</th>
+                    <th>Estado</th>
                     <th>Acciones</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($servicios as $servicio)
                 <tr>
-                    <td>{{ $servicio->folio }}</td>
-                    <td>{{ $servicio->cliente->nombre }}</td>
-                    <td>{{ $servicio->sucursal->nombre }}</td>
-                    <td>{{ $servicio->fecha_servicio }}</td>
-                    <td>{{ $servicio->tecnico ? $servicio->tecnico->nombre : 'N/A' }}</td>
+                    <td>{{ $servicio->id_servicio }}</td>
+                        <td>{{ $servicio->folio }}</td>
+                        <td>{{ $servicio->fecha_servicio }}</td>
+                        <td>{{ $servicio->cliente->nombre ?? 'N/A' }}</td>
+                        <td>{{ $servicio->equipo->nombre ?? 'N/A' }}</td>
+                        <td>{{ $servicio->equipo->serie ?? 'N/A' }}</td>
+                        <td>
+                            <span class="badge badge-{{ $servicio->estado == 'Completado' ? 'success' : 'danger' }}">
+                                {{ $servicio->estado }}
+                            </span>
+                        </td>
                     <td>
                         <a href="{{ route('servicios.show', $servicio->id_servicio) }}" class="btn btn-sm btn-info">
                             <i class="fas fa-eye"></i>

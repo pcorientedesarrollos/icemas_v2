@@ -39,7 +39,7 @@
                     </div>
                     <div class="col-md-6 d-flex align-items-end">
                         <button type="submit" class="btn btn-primary mr-2">
-                            <i class="fas fa-search"></i> 
+                            <i class="fas fa-search"></i>
                         </button>
                         <a href="{{ route('servicios.index') }}" class="btn btn-secondary">
                             <i class="fas fa-sync"></i>
@@ -63,11 +63,11 @@
                     <th>ID</th>
                     <th>Folio</th>
                     <th>Fecha</th>
-                    <th>Tipo Servicio</th>
+                    <th>Cliente</th>
                     <th>Equipo</th>
-                    <th>Técnico</th>
-                    <th>Tipo</th>
-                    <th>Reporte de Usuario</th>
+                    <th>No. Serie</th>
+                    {{-- <th>Tipo</th>
+                    <th>Reporte de Usuario</th> --}}
                     <th>Estado</th>
                     <th>Acciones</th>
                 </tr>
@@ -78,11 +78,11 @@
                         <td>{{ $servicio->id_servicio }}</td>
                         <td>{{ $servicio->folio }}</td>
                         <td>{{ $servicio->fecha_servicio }}</td>
-                        <td>{{ $servicio->tipoServicio->nombre ?? 'N/A' }}</td>
+                        <td>{{ $servicio->cliente->nombre ?? 'N/A' }}</td>
                         <td>{{ $servicio->equipo->nombre ?? 'N/A' }}</td>
-                        <td>{{ $servicio->tecnico->nombre ?? 'N/A' }}</td>
-                        <td>{{ $servicio->tipo }}</td>
-                        <td>{{ $servicio->descripcion }}</td>
+                        <td>{{ $servicio->equipo->serie ?? 'N/A' }}</td>
+                        {{-- <td>{{ $servicio->tipo }}</td>
+                        <td>{{ $servicio->descripcion }}</td> --}}
                         <td>
                             <span class="badge badge-{{ $servicio->estado == 'Completado' ? 'success' : 'danger' }}">
                                 {{ $servicio->estado }}

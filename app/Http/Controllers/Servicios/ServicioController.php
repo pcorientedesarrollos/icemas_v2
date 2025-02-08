@@ -25,22 +25,24 @@ class ServicioController extends Controller
     public function index(Request $request)
 {
     $query = Servicio::query()
-    ->with(['equipo', 'tecnico']);
+    ->with(['equipo', 'cliente']);
 
-if ($request->filled('search')) {
-    $search = $request->search;
-    $query->where(function($q) use ($search) {
-        $q->where('folio', 'like', '%' . $search . '%')
-          ->orWhereHas('equipo', function($q) use ($search) {
-              $q->where('nombre', 'like', '%' . $search . '%');
-          })
-          ->orWhereHas('tecnico', function($q) use ($search) {
-              $q->where('nombre', 'like', '%' . $search . '%');
-          })
-          ->orWhere('estado', 'like', '%' . $search . '%')
-          ->orWhere('descripcion', 'like', '%' . $search . '%')
-          ->orWhere('detalle_trabajo', 'like', '%' . $search . '%');
-    });
+    if ($request->filled('search')) {
+        $search = $request->search;
+        $query->where(function($q) use ($search) {
+            $q->where('id_servicio', 'like', '%' . $search . '%')
+              ->orWhere('folio', 'like', '%' . $search . '%')
+              ->orWhere('fecha_servicio', 'like', '%' . $search . '%')
+              ->orWhere('estado', 'like', '%' . $search . '%')
+              ->orWhereHas('cliente', function($q) use ($search) {
+                  $q->where('nombre', 'like', '%' . $search . '%');
+              })
+              ->orWhereHas('equipo', function($q) use ($search) {
+                  $q->where('nombre', 'like', '%' . $search . '%')
+                    ->orWhere('modelo', 'like', '%' . $search . '%')
+                    ->orWhere('serie', 'like', '%' . $search . '%');
+              });
+        });
 }
 
 $servicios = $query->paginate(10);
