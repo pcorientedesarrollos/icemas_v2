@@ -202,6 +202,7 @@
             </table>
         </div>
     </div>
+    @if($servicio->fotos->count() > 0)
     <!-- Nueva página para fotos -->
     <div class="page-break"></div>
 
@@ -218,10 +219,12 @@
                     </div>
                 @endforeach
             @else
-                <p class="text-center">No hay fotos disponibles para este servicio.</p>
+                {{-- <p class="text-center">No hay fotos disponibles para este servicio.</p> --}}
             @endif
         </div>
     </div>
+    @endif
+
 </div>
 </body>
 </html>
