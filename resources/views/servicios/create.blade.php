@@ -12,8 +12,8 @@
             <div class="row">
                 <div class="col-md-8">
                 <div class="form-group">
-                        <label for="fecha_servicio">Folio:</label>
-                        <input type="number" name="folio" class="form-control @error('folio') is-invalid @enderror">
+                        <label for="folio">Folio:</label>
+                        <input type="text" name="folio" class="form-control @error('folio') is-invalid @enderror">
                         @error('folio')
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror

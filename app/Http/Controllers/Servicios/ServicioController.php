@@ -24,32 +24,27 @@ class ServicioController extends Controller
 
     public function index(Request $request)
 {
-
     $query = Servicio::query()
-        ->with(['equipo', 'tecnico', 'tipoServicio']);
+    ->with(['equipo', 'tecnico']);
 
-    if ($request->filled('folio')) {
-        $query->where('folio', 'like', '%' . $request->folio . '%');
-    }
+if ($request->filled('search')) {
+    $search = $request->search;
+    $query->where(function($q) use ($search) {
+        $q->where('folio', 'like', '%' . $search . '%')
+          ->orWhereHas('equipo', function($q) use ($search) {
+              $q->where('nombre', 'like', '%' . $search . '%');
+          })
+          ->orWhereHas('tecnico', function($q) use ($search) {
+              $q->where('nombre', 'like', '%' . $search . '%');
+          })
+          ->orWhere('estado', 'like', '%' . $search . '%')
+          ->orWhere('descripcion', 'like', '%' . $search . '%')
+          ->orWhere('detalle_trabajo', 'like', '%' . $search . '%');
+    });
+}
 
-    if ($request->filled('equipo')) {
-        $query->whereHas('equipo', function ($q) use ($request) {
-            $q->where('nombre', 'like', '%' . $request->equipo . '%');
-        });
-    }
-
-    if ($request->filled('tecnico')) {
-        $query->whereHas('tecnico', function ($q) use ($request) {
-            $q->where('nombre', 'like', '%' . $request->tecnico . '%');
-        });
-    }
-
-    if ($request->filled('estado')) {
-        $query->where('estado', $request->estado);
-    }
-
-    $servicios = $query->orderBy('id_servicio','desc')->paginate(10);
-    return view('servicios.index', compact('servicios'));
+$servicios = $query->paginate(10);
+return view('servicios.index', compact('servicios'));
 }
 
     public function create()
@@ -75,7 +70,7 @@ class ServicioController extends Controller
             'tipo' => 'required|string',
             'descripcion' => 'required|string',
             'detalle_trabajo' => 'nullable|string', */
-            'folio' => 'required|numeric',
+            'folio' => 'required|string',
             'estado' => 'required|string',
 
         ]);
