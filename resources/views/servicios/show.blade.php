@@ -109,10 +109,8 @@
                     <td width="50%">
                         <p><strong>Concluido:</strong></p>
                         <label class="checkbox">
-                            <!-- <input type="checkbox" {{ $servicio->concluido ? 'checked' : '' }}> Sí
-                            <input type="checkbox" {{ !$servicio->concluido ? 'checked' : '' }}> No -->
-                            <input type="checkbox"> Sí
-                            <input type="checkbox"> No
+                            <input type="checkbox" {{ $servicio->estado == "Completado" ? 'checked' : '' }}> Sí
+                            <input type="checkbox" {{ $servicio->estado != "Completado" ? 'checked' : '' }}> No
                         </label>
                         <p><strong>Fecha de Inicio:</strong> {{ $servicio->fecha_servicio }}</p>
                         <p><strong>Fecha de Finalización:</strong> {{ $servicio->fecha_finalizacion }}</p>
@@ -171,7 +169,7 @@
                 <tr>
                     <td><strong>Técnico Responsable:</strong>
                     <p>_________________________</p>
-                    <p><strong>Nombre:</strong> {{ $servicio->tecnico->nombre }}</p>
+                    <p><strong>{{ $firma->id != 3 ? $firma->name : $servicio->tecnico->nombre }}</strong> </p>
                 </td>
                 </tr>
             </table>

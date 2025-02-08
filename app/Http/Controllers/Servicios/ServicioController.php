@@ -87,7 +87,8 @@ return view('servicios.index', compact('servicios'));
     public function show($servicio)
     {
         $servicio = Servicio::where('id_servicio', $servicio)->first();
-        return view('servicios.show', compact('servicio'));
+        $firma = User::where('id', Auth::id())->first();
+        return view('servicios.show', compact('servicio','firma'));
     }
 
     public function edit($servicio)
