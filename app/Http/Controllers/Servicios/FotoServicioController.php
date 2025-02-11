@@ -28,7 +28,9 @@ class FotoServicioController extends Controller
             'imagen' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
-        $path = $request->file('imagen')->store('public/fotos_servicio');
+/*         $path = $request->file('imagen')->store('public/fotos_servicio'); */
+        $path = $request->file('imagen')->store('fotos_servicio', 'public');
+
 
         FotoServicio::create([
             'id_servicio' => $id,
