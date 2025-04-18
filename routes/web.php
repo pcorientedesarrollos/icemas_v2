@@ -101,6 +101,13 @@ Route::get('servicios/{servicio}/pdf', [ServicioController::class, 'generatePDF'
 ->name('servicios.pdf');
 Route::resource('servicios', ServicioController::class)
 ->middleware('auth');
+Route::get('/servicios/{id}/firma', [ServicioController::class, 'showSignaturePad'])
+    ->middleware('auth')
+    ->name('servicios.firma');
+Route::post('/servicios/{id}/save-signature', [ServicioController::class, 'saveSignature'])
+    ->middleware(['auth', 'web'])
+    ->name('servicios.saveSignature');
+
 
 //Rutas para el modelo EquipoSucursal
 Route::resource('equipos-sucursales', EquipoSucursalController::class)

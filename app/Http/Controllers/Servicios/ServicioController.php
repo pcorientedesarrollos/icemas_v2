@@ -14,6 +14,10 @@ use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+
 
 class ServicioController extends Controller
 {
@@ -188,6 +192,78 @@ return view('servicios.index', compact('servicios'));
         return $pdf->download('servicio_' . $servicio->id_servicio . '.pdf');
         //return view('servicios.pdf', compact('servicio'));
     }
+
+    public function showSignaturePad($id)
+{
+    $servicio = Servicio::findOrFail($id);
+    return view('servicios.firma', compact('servicio'));
+}
+
+public function saveSignature(Request $request, $id)
+{
+    try {
+        Log::info('Iniciando guardado de firma para servicio: ' . $id);
+        
+        $request->validate([
+            'signature' => 'required|string',
+        ]);
+
+        $servicio = Servicio::findOrFail($id);
+        
+        // Decodificar la imagen base64
+        $signature = $request->input('signature');
+        
+        // Verificar que la cadena base64 es válida
+        if (strpos($signature, 'data:image/png;base64,') === false) {
+            throw new \Exception('Formato de firma inválido');
+        }
+
+        // Limpiar la cadena base64
+        $signature = str_replace('data:image/png;base64,', '', $signature);
+        $signature = str_replace(' ', '+', $signature);
+        
+        // Decodificar la imagen
+        $signatureData = base64_decode($signature);
+        
+        if ($signatureData === false) {
+            throw new \Exception('Error al decodificar la firma');
+        }
+
+        // Crear nombre del archivo
+        $filename = 'firma_servicio_' . $id . '_' . time() . '.png';
+        
+        // Asegurar que el directorio existe
+        $path = storage_path('app/public/firmas');
+        if (!File::exists($path)) {
+            File::makeDirectory($path, 0775, true);
+        }
+
+        // Guardar el archivo
+        if (!File::put($path . '/' . $filename, $signatureData)) {
+            throw new \Exception('Error al guardar el archivo de firma');
+        }
+
+        // Actualizar el registro del servicio
+        $servicio->firma = $filename;
+        $servicio->save();
+
+        Log::info('Firma guardada exitosamente: ' . $filename);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Firma guardada correctamente',
+            'filename' => $filename
+        ]);
+
+    } catch (\Exception $e) {
+        Log::error('Error al guardar la firma: ' . $e->getMessage());
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error al guardar la firma: ' . $e->getMessage()
+        ], 500);
+    }
+}
 
 
 
