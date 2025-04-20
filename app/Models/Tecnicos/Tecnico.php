@@ -15,7 +15,8 @@ class Tecnico extends Model
         'telefono',
         'email',
         'especialidad',
-        'activo'
+        'activo',
+        'firma'
     ];
     public function servicios()
     {

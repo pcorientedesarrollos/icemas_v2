@@ -4,6 +4,10 @@ namespace App\Http\Controllers\Tecnicos;
 use App\Http\Controllers\Controller;
 use App\Models\Tecnicos\Tecnico;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+
 
 class TecnicoController extends Controller
 {
@@ -72,4 +76,76 @@ class TecnicoController extends Controller
         return redirect()->route('tecnicos.index')
         ->with('toast_success', 'Técnico eliminado exitosamente');
     }
+
+    public function showSignaturePad($id)
+{
+    $tecnico = Tecnico::findOrFail($id);
+    return view('tecnicos.firma', compact('tecnico'));
+}
+
+public function saveSignature(Request $request, $id)
+{
+    try {
+        Log::info('Iniciando guardado de firma para técnico: ' . $id);
+        
+        $request->validate([
+            'signature' => 'required|string',
+        ]);
+
+        $tecnico = Tecnico::findOrFail($id);
+        
+        // Decodificar la imagen base64
+        $signature = $request->input('signature');
+        
+        // Verificar que la cadena base64 es válida
+        if (strpos($signature, 'data:image/png;base64,') === false) {
+            throw new \Exception('Formato de firma inválido');
+        }
+
+        // Limpiar la cadena base64
+        $signature = str_replace('data:image/png;base64,', '', $signature);
+        $signature = str_replace(' ', '+', $signature);
+        
+        // Decodificar la imagen
+        $signatureData = base64_decode($signature);
+        
+        if ($signatureData === false) {
+            throw new \Exception('Error al decodificar la firma');
+        }
+
+        // Crear nombre del archivo
+        $filename = 'firma_tecnico_' . $id . '_' . time() . '.png';
+        
+        // Asegurar que el directorio existe
+        $path = storage_path('app/public/firmas_tecnicos');
+        if (!File::exists($path)) {
+            File::makeDirectory($path, 0775, true);
+        }
+
+        // Guardar el archivo
+        if (!File::put($path . '/' . $filename, $signatureData)) {
+            throw new \Exception('Error al guardar el archivo de firma');
+        }
+
+        // Actualizar el registro del técnico
+        $tecnico->firma = $filename;
+        $tecnico->save();
+
+        Log::info('Firma guardada exitosamente: ' . $filename);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Firma guardada correctamente',
+            'filename' => $filename
+        ]);
+
+    } catch (\Exception $e) {
+        Log::error('Error al guardar la firma: ' . $e->getMessage());
+        
+        return response()->json([
+            'success' => false,
+            'message' => 'Error al guardar la firma: ' . $e->getMessage()
+        ], 500);
+    }
+}
 }

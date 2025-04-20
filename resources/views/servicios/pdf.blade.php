@@ -99,6 +99,34 @@
                 page-break-before: always;
             }
         }
+        card table td {
+    vertical-align: middle;
+    padding: 10px;
+}
+
+..card table td {
+    vertical-align: top;
+}
+
+.card table td img {
+    display: block;
+    margin: 0 auto;
+    border-bottom: 1px solid #000;
+}
+
+/* Asegurar que las firmas tengan el mismo espacio vertical */
+.card table td div {
+    min-height: 120px;
+    position: relative;
+}
+
+/* Ajustes para impresión */
+@media print {
+    .card table td img {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
     </style>
     <div class="header">
             <img src="{{ public_path('storage/logos/membrete.png') }}" style="width: 100%; max-width: 700px;">
@@ -187,18 +215,39 @@
             </table>
         </div>
         <div class="card" align="center">
-            <table>
-                <tr>
-                    <td>
-                        <div align="center">
-                        <strong>Técnico Responsable:</strong>
-                        <p>_________________________</p>
-                        <p><strong>{{ $firma->id != 3 ? $firma->name : $servicio->tecnico->nombre }}</strong> </p>
-                        </div>
-                </td>
-                </tr>
-            </table>
-        </div>
+    <table>
+        <tr>
+            <td width="50%">
+            <div align="center">
+                    <strong>Técnico Responsable:</strong>
+                    <div style="height: 100px; display: flex; align-items: flex-end; justify-content: center;">
+                        @if($servicio->tecnico && $servicio->tecnico->firma)
+                            <img src="{{ public_path('storage/firmas_tecnicos/' . $servicio->tecnico->firma) }}" 
+                                style="max-width: 200px; height: 80px; object-fit: contain;">
+                        @else
+                            <p style="margin: 0; margin-top: 80px">_________________________</p>
+                        @endif
+                    </div>
+                    <p><strong>{{ $firma->id != 3 ? $firma->name : $servicio->tecnico->nombre }}</strong></p>
+                </div>
+            </td>
+            <td width="50%">
+            <div align="center">
+                    <strong>Firma del Cliente:</strong>
+                    <div style="height: 100px; display: flex; align-items: flex-end; justify-content: center;">
+                        @if($servicio->firma)
+                            <img src="{{ public_path('storage/firmas/' . $servicio->firma) }}" 
+                                style="max-width: 200px; height: 80px; object-fit: contain;">
+                        @else
+                            <p style="margin: 0;">_________________________</p>
+                        @endif
+                    </div>
+                    <p><strong>Cliente</strong></p>
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
     </div>
     @if($servicio->fotos->count() > 0)
     <!-- Nueva página para fotos -->

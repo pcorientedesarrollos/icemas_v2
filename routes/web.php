@@ -116,6 +116,14 @@ Route::resource('equipos-sucursales', EquipoSucursalController::class)
 //Rutas para el modelo Tecnicos
 Route::resource('tecnicos', TecnicoController::class)
 ->middleware('auth');
+Route::get('/tecnicos/{id}/firma', [TecnicoController::class, 'showSignaturePad'])
+    ->middleware('auth')
+    ->name('tecnicos.firma');
+
+Route::post('/tecnicos/{id}/save-signature', [TecnicoController::class, 'saveSignature'])
+    ->middleware(['auth', 'web'])
+    ->name('tecnicos.saveSignature');
+
 
 //Rutas para el modelo TipoServicio
 Route::resource('tipos-servicio', TipoServicioController::class)
