@@ -2,22 +2,20 @@
 
 namespace App\Http\Controllers\Servicios;
 
-use App\Models\Equipos\EquipoSucursal;
-use App\Models\Servicios\Servicio;
 use App\Http\Controllers\Controller;
 use App\Models\Clientes\Cliente;
 use App\Models\Clientes\Sucursal;
 use App\Models\Equipos\Equipo;
+use App\Models\Equipos\EquipoSucursal;
+use App\Models\Servicios\Servicio;
 use App\Models\Servicios\TipoServicio;
 use App\Models\Tecnicos\Tecnico;
-use Illuminate\Http\Request;
-use Barryvdh\DomPDF\Facade\Pdf;
 use App\Models\User;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
-
 
 class ServicioController extends Controller
 {
@@ -29,47 +27,50 @@ class ServicioController extends Controller
     // }
 
     public function index(Request $request)
-{
-    $query = Servicio::query()
-    ->with(['equipo', 'cliente']);
+    {
+        $query = Servicio::query()
+            ->with(['equipo', 'cliente']);
 
-    if ($request->filled('search')) {
-        $search = $request->search;
-        $query->where(function($q) use ($search) {
-            $q->where('id_servicio', 'like', '%' . $search . '%')
-              ->orWhere('folio', 'like', '%' . $search . '%')
-              ->orWhere('fecha_servicio', 'like', '%' . $search . '%')
-              ->orWhere('estado', 'like', '%' . $search . '%')
-              ->orWhereHas('cliente', function($q) use ($search) {
-                  $q->where('nombre', 'like', '%' . $search . '%');
-              })
-              ->orWhereHas('equipo', function($q) use ($search) {
-                  $q->where('nombre', 'like', '%' . $search . '%')
-                    ->orWhere('modelo', 'like', '%' . $search . '%')
-                    ->orWhere('serie', 'like', '%' . $search . '%');
-              });
-        });
-}
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('id_servicio', 'like', '%'.$search.'%')
+                    ->orWhere('folio', 'like', '%'.$search.'%')
+                    ->orWhere('fecha_servicio', 'like', '%'.$search.'%')
+                    ->orWhere('estado', 'like', '%'.$search.'%')
+                    ->orWhereHas('cliente', function ($q) use ($search) {
+                        $q->where('nombre', 'like', '%'.$search.'%');
+                    })
+                    ->orWhereHas('equipo', function ($q) use ($search) {
+                        $q->where('nombre', 'like', '%'.$search.'%')
+                            ->orWhere('modelo', 'like', '%'.$search.'%')
+                            ->orWhere('serie', 'like', '%'.$search.'%');
+                    });
+            });
+        }
 
-$servicios = $query->paginate(20);
-return view('servicios.index', compact('servicios'));
-}
+        $query->orderBy('fecha_servicio', 'desc');
+
+        $servicios = $query->paginate(50);
+
+        return view('servicios.index', compact('servicios'));
+    }
 
     public function create()
-{
-    $equipos_sucursal = EquipoSucursal::all();
-    $tecnicos = Tecnico::all();
-    $tipos_servicio = TipoServicio::all();
-    $clientes = Cliente::orderBy('nombre')->get();
+    {
+        $equipos_sucursal = EquipoSucursal::all();
+        $tecnicos = Tecnico::all();
+        $tipos_servicio = TipoServicio::all();
+        $clientes = Cliente::orderBy('nombre')->get();
 
-    return view('servicios.create', compact('equipos_sucursal', 'tecnicos', 'tipos_servicio','clientes'));
-}
+        return view('servicios.create', compact('equipos_sucursal', 'tecnicos', 'tipos_servicio', 'clientes'));
+    }
 
     public function store(Request $request)
     {
-        //dd($request->all());
+        // dd($request->all());
         $request->validate([
-           /*  'id_tecnico' => 'required',
+            /*  'id_tecnico' => 'required',
             'id_tipo_servicio' => 'required', */
             'id_cliente' => 'required',
             'id_sucursal' => 'required',
@@ -84,6 +85,7 @@ return view('servicios.index', compact('servicios'));
         ]);
 
         Servicio::create($request->all());
+
         return redirect()->route(route: 'servicios.index')->with('success', 'Servicio agregado correctamente');
 
     }
@@ -92,87 +94,109 @@ return view('servicios.index', compact('servicios'));
     {
         $servicio = Servicio::where('id_servicio', $servicio)->first();
         $firma = User::where('id', Auth::id())->first();
-        return view('servicios.show', compact('servicio','firma'));
+
+        return view('servicios.show', compact('servicio', 'firma'));
     }
 
     public function edit($servicio)
-{
-    $servicio = Servicio::where('id_servicio', $servicio)->first();
-    $tecnicos = Tecnico::all();
-    $tipos_servicio = TipoServicio::all();
-    $clientes = Cliente::orderBy('nombre')->get();
-    $sucursales = Sucursal::where('id_cliente', $servicio->id_cliente)->get();
-    $equipos = Equipo::where('id_sucursal', $servicio->id_sucursal)->get();
+    {
+        $servicio = Servicio::where('id_servicio', $servicio)->first();
+        $tecnicos = Tecnico::all();
+        $tipos_servicio = TipoServicio::all();
+        $clientes = Cliente::orderBy('nombre')->get();
+        $sucursales = Sucursal::where('id_cliente', $servicio->id_cliente)->get();
+        $equipos = Equipo::where('id_sucursal', $servicio->id_sucursal)->get();
 
-    return view('servicios.edit', compact('servicio',  'tecnicos', 'tipos_servicio', 'clientes', 'sucursales', 'equipos'));
-}
+        return view('servicios.edit', compact('servicio', 'tecnicos', 'tipos_servicio', 'clientes', 'sucursales', 'equipos'));
+    }
 
     public function update(Request $request, $servicio)
     {
-       // dd($servicio);
-       try {
-        $servicio = Servicio::where('id_servicio', $servicio)->firstOrFail();
+        // dd($servicio);
+        try {
+            $servicio = Servicio::where('id_servicio', $servicio)->firstOrFail();
 
-        $request->validate([
-            /* 'id_tecnico' => 'required',
-            'id_tipo_servicio' => 'required', */
-            'id_cliente' => 'required',
-            'id_sucursal' => 'required',
-            'id_equipo' => 'required',
-           /*  'fecha_servicio' => 'required|date',
-            'tipo' => 'required|string',
-            'descripcion' => 'required|string',
-            'detalle_trabajo' => 'nullable|string', */
-            'folio' => 'required|numeric',
-            'estado' => 'required|string',
-        ]);
+            $request->validate([
+                /* 'id_tecnico' => 'required',
+                'id_tipo_servicio' => 'required', */
+                'id_cliente' => 'required',
+                'id_sucursal' => 'required',
+                'id_equipo' => 'required',
+                /*  'fecha_servicio' => 'required|date',
+                'tipo' => 'required|string',
+                'descripcion' => 'required|string',
+                'detalle_trabajo' => 'nullable|string', */
+                'folio' => 'required|numeric',
+                'estado' => 'required|string',
+            ]);
 
+            $servicio->update($request->all());
 
-        $servicio->update($request->all());
+            return redirect()->route('servicios.index')
+                ->with('success', 'Servicio actualizado correctamente');
 
-        return redirect()->route('servicios.index')
-            ->with('success', 'Servicio actualizado correctamente');
-
-    } catch (\Exception $e) {
-        return redirect()->back()
-            ->withInput()
-            ->with('error', 'Error al actualizar el servicio: ' . $e->getMessage());
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Error al actualizar el servicio: '.$e->getMessage());
+        }
     }
-}
 
     public function destroy($id)
     {
-        //dd($id);
+        // dd($id);
         $servicio = Servicio::where('id_servicio', $id)->first();
         $servicio->delete();
-
 
         return response()->noContent();
     }
 
-        public function pendientes()
+    public function pendientes()
     {
-        $servicios = Servicio::where('estado', 'Pendiente')->get();
+        $servicios = Servicio::where('estado', 'Pendiente')->orderBy('id_servicio', 'desc')->get();
+
         return view('servicios.estados.pendientes', compact('servicios'));
     }
 
-    public function completados()
+    public function completados(Request $request)
     {
-        $servicios = Servicio::where('estado', 'Completado')->get();
+        $query = Servicio::where('estado', 'Completado')
+            ->with(['equipo', 'cliente']);
+    
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('folio', 'like', '%' . $search . '%')
+                  ->orWhereHas('cliente', function($q) use ($search) {
+                      $q->where('nombre', 'like', '%' . $search . '%');
+                  })
+                  ->orWhereHas('equipo', function($q) use ($search) {
+                      $q->where('nombre', 'like', '%' . $search . '%')
+                        ->orWhere('modelo', 'like', '%' . $search . '%')
+                        ->orWhere('serie', 'like', '%' . $search . '%');
+                  });
+            });
+        }
+    
+        $query->orderBy('fecha_servicio', 'desc');
+    
+        $servicios = $query->paginate(25);
         return view('servicios.estados.completados', compact('servicios'));
     }
 
     public function cancelados()
     {
-        $servicios = Servicio::where('estado', 'Cancelado')->get();
+        $servicios = Servicio::where('estado', 'Cancelado')->orderBy('id_servicio', 'desc')->get();
+
         return view('servicios.estados.cancelados', compact('servicios'));
     }
 
     public function enProceso()
     {
-        $servicios = Servicio::where('estado', 'En Proceso')->get();
+        $servicios = Servicio::where('estado', 'En Proceso')->orderBy('id_servicio', 'desc')->get();
+
         return view('servicios.estados.en-proceso', compact('servicios'));
-}
+    }
 
     public function createFromEquipo($id)
     {
@@ -181,91 +205,89 @@ return view('servicios.index', compact('servicios'));
         $tiposServicio = TipoServicio::all();
 
         return view('equipos.servicios.create', compact('equipo', 'tecnicos', 'tiposServicio'));
-}
+    }
 
     public function generatePDF($id)
     {
         $servicio = Servicio::findOrFail($id);
-            $firma = User::where('id', Auth::id())->first();
-      //  dd($firma);
-        $pdf = PDF::loadView('servicios.pdf', compact('servicio','firma'));
-        return $pdf->download('servicio_' . $servicio->id_servicio . '.pdf');
-        //return view('servicios.pdf', compact('servicio'));
+        $firma = User::where('id', Auth::id())->first();
+        //  dd($firma);
+        $pdf = PDF::loadView('servicios.pdf', compact('servicio', 'firma'));
+
+        return $pdf->download('servicio_'.$servicio->id_servicio.'.pdf');
+        // return view('servicios.pdf', compact('servicio'));
     }
 
     public function showSignaturePad($id)
-{
-    $servicio = Servicio::findOrFail($id);
-    return view('servicios.firma', compact('servicio'));
-}
-
-public function saveSignature(Request $request, $id)
-{
-    try {
-        Log::info('Iniciando guardado de firma para servicio: ' . $id);
-        
-        $request->validate([
-            'signature' => 'required|string',
-        ]);
-
+    {
         $servicio = Servicio::findOrFail($id);
-        
-        // Decodificar la imagen base64
-        $signature = $request->input('signature');
-        
-        // Verificar que la cadena base64 es válida
-        if (strpos($signature, 'data:image/png;base64,') === false) {
-            throw new \Exception('Formato de firma inválido');
-        }
 
-        // Limpiar la cadena base64
-        $signature = str_replace('data:image/png;base64,', '', $signature);
-        $signature = str_replace(' ', '+', $signature);
-        
-        // Decodificar la imagen
-        $signatureData = base64_decode($signature);
-        
-        if ($signatureData === false) {
-            throw new \Exception('Error al decodificar la firma');
-        }
-
-        // Crear nombre del archivo
-        $filename = 'firma_servicio_' . $id . '_' . time() . '.png';
-        
-        // Asegurar que el directorio existe
-        $path = storage_path('app/public/firmas');
-        if (!File::exists($path)) {
-            File::makeDirectory($path, 0775, true);
-        }
-
-        // Guardar el archivo
-        if (!File::put($path . '/' . $filename, $signatureData)) {
-            throw new \Exception('Error al guardar el archivo de firma');
-        }
-
-        // Actualizar el registro del servicio
-        $servicio->firma = $filename;
-        $servicio->save();
-
-        Log::info('Firma guardada exitosamente: ' . $filename);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Firma guardada correctamente',
-            'filename' => $filename
-        ]);
-
-    } catch (\Exception $e) {
-        Log::error('Error al guardar la firma: ' . $e->getMessage());
-        
-        return response()->json([
-            'success' => false,
-            'message' => 'Error al guardar la firma: ' . $e->getMessage()
-        ], 500);
+        return view('servicios.firma', compact('servicio'));
     }
-}
 
+    public function saveSignature(Request $request, $id)
+    {
+        try {
+            Log::info('Iniciando guardado de firma para servicio: '.$id);
 
+            $request->validate([
+                'signature' => 'required|string',
+            ]);
 
+            $servicio = Servicio::findOrFail($id);
 
+            // Decodificar la imagen base64
+            $signature = $request->input('signature');
+
+            // Verificar que la cadena base64 es válida
+            if (strpos($signature, 'data:image/png;base64,') === false) {
+                throw new \Exception('Formato de firma inválido');
+            }
+
+            // Limpiar la cadena base64
+            $signature = str_replace('data:image/png;base64,', '', $signature);
+            $signature = str_replace(' ', '+', $signature);
+
+            // Decodificar la imagen
+            $signatureData = base64_decode($signature);
+
+            if ($signatureData === false) {
+                throw new \Exception('Error al decodificar la firma');
+            }
+
+            // Crear nombre del archivo
+            $filename = 'firma_servicio_'.$id.'_'.time().'.png';
+
+            // Asegurar que el directorio existe
+            $path = storage_path('app/public/firmas');
+            if (! File::exists($path)) {
+                File::makeDirectory($path, 0775, true);
+            }
+
+            // Guardar el archivo
+            if (! File::put($path.'/'.$filename, $signatureData)) {
+                throw new \Exception('Error al guardar el archivo de firma');
+            }
+
+            // Actualizar el registro del servicio
+            $servicio->firma = $filename;
+            $servicio->save();
+
+            Log::info('Firma guardada exitosamente: '.$filename);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Firma guardada correctamente',
+                'filename' => $filename,
+            ]);
+
+        } catch (\Exception $e) {
+            Log::error('Error al guardar la firma: '.$e->getMessage());
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Error al guardar la firma: '.$e->getMessage(),
+            ], 500);
+        }
+    }
 }
