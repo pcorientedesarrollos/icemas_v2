@@ -52,12 +52,12 @@
                         </span>
                     </td>
                     <td>
-                        <a href="{{ route('servicios.show', $servicio->id_servicio) }}" class="btn btn-sm btn-info">
-                            <i class="fas fa-eye"></i>
-                        </a>
-                        <a href="{{ route('servicios.pdf', $servicio->id_servicio) }}" class="btn btn-sm btn-danger">
+                        <a href="{{ route('servicios.show', $servicio->id_servicio) }}" class="btn btn-sm btn-danger">
                             <i class="fas fa-file-pdf"></i>
                         </a>
+                       <!--  <a href="{{ route('servicios.pdf', $servicio->id_servicio) }}" class="btn btn-sm btn-danger">
+                            <i class="fas fa-file-pdf"></i>
+                        </a> -->
                     </td>
                 </tr>
                 @endforeach

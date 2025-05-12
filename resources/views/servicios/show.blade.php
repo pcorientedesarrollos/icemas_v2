@@ -193,12 +193,16 @@
             @endif
         </div>
     </div>
+    <div class="d-flex justify-content-center mt-4 mb-5">
+    <a href="{{ route('servicios.pdf', $servicio->id_servicio) }}" class="btn btn-danger btn-lg">
+        <i class="fas fa-file-pdf"></i> Generar PDF
+    </a>
+</div>
 </div>
 </body>
 </html>
 
 <style>
-    // ...existing code...
 
     .page-break {
         page-break-before: always;
@@ -223,6 +227,16 @@
         max-width: 100%;
         height: auto;
         border: 1px solid #ddd;
+    }
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: 18px;
+    }
+    
+    @media print {
+        .d-flex {
+            display: none !important;
+        }
     }
 </style>
 

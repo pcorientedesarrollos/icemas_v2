@@ -70,8 +70,8 @@
                         </td>
                         <td>
                             <div class="btn-group">
-                                <a href="{{ route('servicios.show', $servicio->id_servicio) }}" class="btn btn-sm btn-info">
-                                    <i class="fas fa-eye"></i>
+                                <a href="{{ route('servicios.show', $servicio->id_servicio) }}" class="btn btn-sm btn-danger">
+                                    <i class="fas fa-file-pdf"></i>
                                 </a>
                                 <a href="{{ route('servicios.edit', $servicio->id_servicio) }}" class="btn btn-sm btn-warning">
                                     <i class="fas fa-edit"></i>
@@ -79,10 +79,10 @@
                                 <a href="{{ route('fotos_servicio.index', $servicio->id_servicio) }}" class="btn btn-sm btn-default">
                                     <i class="fas fa-camera"></i>
                                 </a>
-                                <a href="{{ route('servicios.pdf', $servicio->id_servicio) }}"
+                               <!--  <a href="{{ route('servicios.pdf', $servicio->id_servicio) }}"
                                     class="btn btn-sm btn-danger">
                                     <i class="fas fa-file-pdf"></i>
-                                </a>
+                                </a> -->
                                 @if($servicio->firma)
                                     <a href="{{ asset('storage/firmas/' . $servicio->firma) }}" target="_blank" class="btn btn-sm btn-success">
                                         <i class="fas fa-check"></i> Ver Firma
