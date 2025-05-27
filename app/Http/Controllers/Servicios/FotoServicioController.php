@@ -25,7 +25,7 @@ class FotoServicioController extends Controller
     public function store(Request $request, $id)
     {
         $request->validate([
-            'imagen' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'imagen' => 'required|image|mimes:jpeg,png,jpg,gif',
         ]);
 
 /*         $path = $request->file('imagen')->store('public/fotos_servicio'); */
