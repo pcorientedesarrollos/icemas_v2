@@ -14,35 +14,20 @@
         <h1>Clientes</h1>
         <a href="{{ route('clientes.create') }}" class="btn btn-primary">Agregar Cliente</a>
 
-    <!-- Formulario de búsqueda -->
+    <!-- Formulario de búsqueda simplificado -->
     <div class="card mb-4">
         <div class="card-body">
             <form action="{{ route('clientes.index') }}" method="GET">
-                <div class="row">
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="nombre">Nombre</label>
-                            <input type="text" name="nombre" class="form-control" value="{{ request('nombre') }}">
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="empresa">Empresa</label>
-                            <input type="text" name="empresa" class="form-control" value="{{ request('empresa') }}">
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <div class="form-group">
-                            <label for="telefono">Teléfono</label>
-                            <input type="text" name="telefono" class="form-control" value="{{ request('telefono') }}">
-                        </div>
-                    </div>
-                    <div class="col-md-3 d-flex align-items-end">
-                        <button type="submit" class="btn btn-primary mr-2">
-                            <i class="fas fa-search"></i> 
+                <div class="input-group">
+                    <input type="text" name="search" class="form-control" 
+                           placeholder="Buscar por nombre, empresa o teléfono..." 
+                           value="{{ request('search') }}">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> Buscar
                         </button>
                         <a href="{{ route('clientes.index') }}" class="btn btn-secondary">
-                            <i class="fas fa-sync"></i>
+                            <i class="fas fa-sync"></i> Limpiar
                         </a>
                     </div>
                 </div>
