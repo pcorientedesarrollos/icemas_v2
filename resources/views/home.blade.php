@@ -44,7 +44,7 @@
                         </div> -->
 
                          <!-- Card Servicios En Proceso -->
-                         <div class="col-xl-3 col-md-6 mb-4">
+                         <div class="col-xl-4 col-md-6 mb-4">
                             <a href="{{ route('servicios.en-proceso') }}" class="text-decoration-none">
                             <div class="card border-left-info shadow h-100 py-2">
                                 <div class="card-body">
@@ -66,7 +66,7 @@
                         </div>
 
                         <!-- Card Servicios Completados -->
-                        <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="col-xl-4 col-md-6 mb-4">
                             <a href="{{ route('servicios.completados') }}" class="text-decoration-none">
                             <div class="card border-left-success shadow h-100 py-2">
                                 <div class="card-body">
@@ -88,7 +88,7 @@
                         </div>
 
                         <!-- Card Servicios Cancelados -->
-                        <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="col-xl-4 col-md-6 mb-4">
                             <a href="{{ route('servicios.cancelados') }}" class="text-decoration-none">
                             <div class="card border-left-danger shadow h-100 py-2">
                                 <div class="card-body">
