@@ -35,6 +35,9 @@
                         <a href="{{ route('servicios.show', $servicio->id_servicio) }}" class="btn btn-sm btn-info">
                             <i class="fas fa-eye"></i>
                         </a>
+                         <a href="{{ route('servicios.edit', $servicio->id_servicio) }}" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i>
+                                </a>
                     </td>
                 </tr>
                 @endforeach
