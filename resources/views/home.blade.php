@@ -22,7 +22,7 @@
                     </div>
                     <div class="row mb-4">
                         <!-- Card Servicios Pendientes -->
-                        <div class="col-xl-3 col-md-6 mb-4">
+                       <!--  <div class="col-xl-3 col-md-6 mb-4">
                             <a href="{{ route('servicios.pendientes') }}" class="text-decoration-none">
                             <div class="card border-left-warning shadow h-100 py-2">
                                 <div class="card-body">
@@ -41,7 +41,7 @@
                                 </div>
                             </div>
                             </a>
-                        </div>
+                        </div> -->
 
                          <!-- Card Servicios En Proceso -->
                          <div class="col-xl-3 col-md-6 mb-4">
@@ -147,11 +147,11 @@
                                                     $completados = $servicios->where('estado', 'Completado')->count();
                                                     $cancelados = $servicios->where('estado', 'Cancelado')->count();
                                                 @endphp
-                                                <tr>
+                                                <!-- <tr>
                                                     <td><span class="badge badge-warning">Pendientes</span></td>
                                                     <td>{{ $pendientes }}</td>
                                                     <td>{{ $total > 0 ? number_format(($pendientes / $total) * 100, 1) : 0 }}%</td>
-                                                </tr>
+                                                </tr> -->
                                                 <tr>
                                                     <td><span class="badge badge-info">En Proceso</span></td>
                                                     <td>{{ $enProceso }}</td>
@@ -190,30 +190,30 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    // Datos de servicios
-    const pendientes = {{ $servicios->where('estado', 'Pendiente')->count() }};
+    // Datos de servicios (sin pendientes)
     const enProceso = {{ $servicios->where('estado', 'En proceso')->count() }};
     const completados = {{ $servicios->where('estado', 'Completado')->count() }};
     const cancelados = {{ $servicios->where('estado', 'Cancelado')->count() }};
     
-    const total = pendientes + enProceso + completados + cancelados;
+    // Total sin incluir pendientes
+    const total = enProceso + completados + cancelados;
     
     // Configurar el gráfico
     const ctx = document.getElementById('serviciosChart').getContext('2d');
     const chart = new Chart(ctx, {
         type: 'doughnut',
         data: {
-            labels: ['Pendientes', 'En Proceso', 'Completados', 'Cancelados'],
+            // Se eliminó "Pendientes" de las etiquetas
+            labels: ['En Proceso', 'Completados', 'Cancelados'],
             datasets: [{
-                data: [pendientes, enProceso, completados, cancelados],
+                // Se eliminó pendientes de los datos
+                data: [enProceso, completados, cancelados],
                 backgroundColor: [
-                    '#f6c23e', // Amarillo - Pendientes
                     '#36b9cc', // Azul - En Proceso
                     '#1cc88a', // Verde - Completados
                     '#e74a3b'  // Rojo - Cancelados
                 ],
                 borderColor: [
-                    '#fff',
                     '#fff',
                     '#fff',
                     '#fff'
