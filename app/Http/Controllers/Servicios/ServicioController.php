@@ -27,34 +27,63 @@ class ServicioController extends Controller
     // }
 
     public function index(Request $request)
-    {
-        $query = Servicio::query()
-            ->with(['equipo', 'cliente']);
-
-        if ($request->filled('search')) {
-            $search = $request->search;
-            $query->where(function ($q) use ($search) {
-                $q->where('id_servicio', 'like', '%'.$search.'%')
-                    ->orWhere('folio', 'like', '%'.$search.'%')
-                    ->orWhere('fecha_servicio', 'like', '%'.$search.'%')
-                    ->orWhere('estado', 'like', '%'.$search.'%')
-                    ->orWhereHas('cliente', function ($q) use ($search) {
-                        $q->where('nombre', 'like', '%'.$search.'%');
-                    })
-                    ->orWhereHas('equipo', function ($q) use ($search) {
-                        $q->where('nombre', 'like', '%'.$search.'%')
-                            ->orWhere('modelo', 'like', '%'.$search.'%')
-                            ->orWhere('serie', 'like', '%'.$search.'%');
-                    });
-            });
-        }
-
-        $query->orderBy('fecha_servicio', 'desc');
-
-        $servicios = $query->paginate(50);
-
+{
+    // Si no hay filtros aplicados, devolvemos la vista sin resultados
+    if (!$request->hasAny(['id_servicio', 'fecha', 'cliente', 'equipo', 'serie', 'estado'])) {
+        $servicios = collect(); // Colección vacía
         return view('servicios.index', compact('servicios'));
     }
+    
+    $query = Servicio::query()->with(['equipo', 'cliente']);
+
+    // Filtro por ID o Folio
+    if ($request->filled('id_servicio')) {
+        $search = $request->id_servicio;
+        $query->where(function($q) use ($search) {
+            $q->where('id_servicio', 'like', '%' . $search . '%')
+              ->orWhere('folio', 'like', '%' . $search . '%');
+        });
+    }
+    
+    // Filtro por rango de fechas
+    if ($request->filled('fecha_inicio')) {
+        $query->whereDate('fecha_servicio', '>=', $request->fecha_inicio);
+    }
+    
+    if ($request->filled('fecha_fin')) {
+        $query->whereDate('fecha_servicio', '<=', $request->fecha_fin);
+    }
+    // Filtro por cliente
+    if ($request->filled('cliente')) {
+        $query->whereHas('cliente', function($q) use ($request) {
+            $q->where('nombre', 'like', '%' . $request->cliente . '%');
+        });
+    }
+    
+    // Filtro por equipo
+    if ($request->filled('equipo')) {
+        $query->whereHas('equipo', function($q) use ($request) {
+            $q->where('nombre', 'like', '%' . $request->equipo . '%');
+        });
+    }
+    
+    // Filtro por número de serie
+    if ($request->filled('serie')) {
+        $query->whereHas('equipo', function($q) use ($request) {
+            $q->where('serie', 'like', '%' . $request->serie . '%');
+        });
+    }
+    
+    // Filtro por estado
+    if ($request->filled('estado')) {
+        $query->where('estado', $request->estado);
+    }
+
+    $query->orderBy('fecha_servicio', 'desc');
+    $servicios = $query->paginate(25)->withQueryString();
+    
+    return view('servicios.index', compact('servicios'));
+}
 
     public function create()
     {
