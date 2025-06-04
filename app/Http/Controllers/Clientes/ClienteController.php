@@ -19,7 +19,13 @@ class ClienteController extends Controller
 
     public function index(Request $request)
     {
-        $query = Cliente::query();
+        // Si no hay búsqueda activa, devolver colección vacía
+    if (!$request->filled('search')) {
+        $clientes = collect(); // Colección vacía
+        return view('clientes.index', compact('clientes'));
+    }
+    
+    $query = Cliente::query();
     
     // Búsqueda unificada
     if ($request->filled('search')) {
@@ -27,12 +33,11 @@ class ClienteController extends Controller
         $query->where(function($q) use ($search) {
             $q->where('nombre', 'like', '%' . $search . '%')
               ->orWhere('empresa', 'like', '%' . $search . '%')
-              ->orWhere('telefono', 'like', '%' . $search . '%')
-              /* ->orWhere('sucursal', 'like', '%' . $search . '%') */;
+              ->orWhere('telefono', 'like', '%' . $search . '%');
         });
     }
     
-    $clientes = $query->orderBy('nombre')->paginate(25);
+    $clientes = $query->orderBy('nombre')->paginate(25)->withQueryString();
     
     return view('clientes.index', compact('clientes'));
 }
