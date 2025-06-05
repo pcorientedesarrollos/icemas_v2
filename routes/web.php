@@ -9,6 +9,7 @@ use App\Http\Controllers\Clientes\SucursalController;
 use App\Http\Controllers\Equipos\EquipoController;
 use App\Http\Controllers\Equipos\TipoEquipoController;
 use App\Http\Controllers\Equipos\MarcaController;
+use App\Http\Controllers\Reportes\ReporteController;
 use App\Http\Controllers\Servicios\ServicioController;
 use App\Http\Controllers\Servicios\FotoServicioController;
 use App\Http\Controllers\UserController;
@@ -132,6 +133,9 @@ Route::resource('tipos-servicio', TipoServicioController::class)
 //Rutas users
 Route::middleware(['auth'])->group(function () {
     Route::resource('users', UserController::class);
+
+Route::get('reportes/servicios-por-cliente', [ReporteController::class, 'serviciosPorCliente'])
+    ->name('reportes.servicios-por-cliente');
 });
 
 

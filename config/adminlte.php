@@ -358,6 +358,18 @@ return [
 
             ],
         ],
+        [
+            'text' => 'Reportes',
+            'icon' => 'fas fa-paperclip',
+            'submenu' => [
+                [
+                    'text' => 'Servicios por Cliente',
+            'url' => 'reportes/servicios-por-cliente',
+            'icon' => 'fas fa-file-alt'
+                ],
+
+            ],
+        ],
     ],
 
     /*
