@@ -107,14 +107,14 @@
                         @enderror
                     </div>
 
-                    <div class="form-group mb-3">
+                   {{--  <div class="form-group mb-3">
                         <label for="tipo">Reporte</label>
                         <input type="text" name="tipo" id="tipo" class="form-control @error('tipo') is-invalid @enderror"
                             value="{{ old('tipo', $servicio->tipo) }}">
                         @error('tipo')
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
-                    </div>
+                    </div> --}}
 
                     <div class="form-group mb-3">
                         <label for="descripcion">Reporte de Usuario</label>
@@ -134,13 +134,13 @@
                         @enderror
                     </div>
 
-                   
+
 
                     <div class="form-group mb-3">
                         <label for="estado">Estado</label>
                         <select name="estado" id="estado" class="form-control @error('estado') is-invalid @enderror">
-                            <option value="Pendiente" {{ old('estado', $servicio->estado) == 'Pendiente' ? 'selected' : '' }}>Pendiente</option>
-                            <option value="En Proceso" {{ old('estado', $servicio->estado) == 'En proceso' ? 'selected' : '' }}>En Proceso</option>
+{{--                             <option value="Pendiente" {{ old('estado', default: $servicio->estado) == 'Pendiente' ? 'selected' : '' }}>Pendiente</option>
+ --}}                            <option value="En Proceso" {{ old('estado', $servicio->estado) == 'En proceso' ? 'selected' : '' }}>En Proceso</option>
                             <option value="Completado" {{ old('estado', $servicio->estado) == 'Completado' ? 'selected' : '' }}>Completado</option>
                             <option value="Cancelado" {{ old('estado', $servicio->estado) == 'Cancelado' ? 'selected' : '' }}>Cancelado</option>
                         </select>

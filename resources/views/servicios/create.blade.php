@@ -79,13 +79,15 @@
                             @enderror
                     </div>
 
-                    <div class="form-group">
+                   {{--  <div class="form-group">
                         <label for="tipo">Reporte</label>
                         <input type="text" name="tipo" class="form-control @error('tipo') is-invalid @enderror">
                         @error('tipo')
                             <span class="invalid-feedback">{{ $message }}</span>
                         @enderror
-                    </div>
+                    </div> --}}
+                    <input type="hidden" name="tipo" value="null">
+
 
                     <div class="form-group">
                         <label for="descripcion">Descripción</label>
@@ -107,8 +109,8 @@
                     <div class="form-group">
                         <label for="estado">Estado</label>
                         <select name="estado" class="form-control @error('estado') is-invalid @enderror">
-                            <option value="Pendiente">Pendiente</option>
-                            <option value="En Proceso">En Proceso</option>
+{{--                             <option value="Pendiente">Pendiente</option>
+ --}}                            <option value="En Proceso">En Proceso</option>
                             <option value="Completado">Completado</option>
                             <option value="Cancelado">Cancelado</option>
                         </select>
