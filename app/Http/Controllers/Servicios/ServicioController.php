@@ -33,7 +33,7 @@ class ServicioController extends Controller
         $servicios = collect(); // Colección vacía
         return view('servicios.index', compact('servicios'));
     }
-    
+
     $query = Servicio::query()->with(['equipo', 'cliente']);
 
     // Filtro por ID o Folio
@@ -44,12 +44,12 @@ class ServicioController extends Controller
               ->orWhere('folio', 'like', '%' . $search . '%');
         });
     }
-    
+
     // Filtro por rango de fechas
     if ($request->filled('fecha_inicio')) {
         $query->whereDate('fecha_servicio', '>=', $request->fecha_inicio);
     }
-    
+
     if ($request->filled('fecha_fin')) {
         $query->whereDate('fecha_servicio', '<=', $request->fecha_fin);
     }
@@ -59,21 +59,21 @@ class ServicioController extends Controller
             $q->where('nombre', 'like', '%' . $request->cliente . '%');
         });
     }
-    
+
     // Filtro por equipo
     if ($request->filled('equipo')) {
         $query->whereHas('equipo', function($q) use ($request) {
             $q->where('nombre', 'like', '%' . $request->equipo . '%');
         });
     }
-    
+
     // Filtro por número de serie
     if ($request->filled('serie')) {
         $query->whereHas('equipo', function($q) use ($request) {
             $q->where('serie', 'like', '%' . $request->serie . '%');
         });
     }
-    
+
     // Filtro por estado
     if ($request->filled('estado')) {
         $query->where('estado', $request->estado);
@@ -81,7 +81,7 @@ class ServicioController extends Controller
 
     $query->orderBy('fecha_servicio', 'desc');
     $servicios = $query->paginate(25)->withQueryString();
-    
+
     return view('servicios.index', compact('servicios'));
 }
 
@@ -141,22 +141,22 @@ class ServicioController extends Controller
 
     public function update(Request $request, $servicio)
     {
-        // dd($servicio);
+         //dd($servicio);
         try {
             $servicio = Servicio::where('id_servicio', $servicio)->firstOrFail();
 
             $request->validate([
                 /* 'id_tecnico' => 'required',
                 'id_tipo_servicio' => 'required', */
-                'id_cliente' => 'required',
+                /* 'id_cliente' => 'required',
                 'id_sucursal' => 'required',
-                'id_equipo' => 'required',
+                'id_equipo' => 'required', */
                 /*  'fecha_servicio' => 'required|date',
                 'tipo' => 'required|string',
                 'descripcion' => 'required|string',
                 'detalle_trabajo' => 'nullable|string', */
-                'folio' => 'required|numeric',
-                'estado' => 'required|string',
+               /*  'folio' => 'required|numeric',
+                'estado' => 'required|string', */
             ]);
 
             $servicio->update($request->all());
@@ -191,7 +191,7 @@ class ServicioController extends Controller
     {
         $query = Servicio::where('estado', 'Completado')
             ->with(['equipo', 'cliente']);
-    
+
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
@@ -206,9 +206,9 @@ class ServicioController extends Controller
                   });
             });
         }
-    
+
         $query->orderBy('fecha_servicio', 'desc');
-    
+
         $servicios = $query->paginate(25);
         return view('servicios.estados.completados', compact('servicios'));
     }
