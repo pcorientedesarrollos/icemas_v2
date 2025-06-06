@@ -79,6 +79,12 @@ class ServicioController extends Controller
         $query->where('estado', $request->estado);
     }
 
+    // Filtro por detalle de trabajo
+    if ($request->filled('detalle_trabajo')) {
+        $search = $request->detalle_trabajo;
+        $query->where('detalle_trabajo', 'like', '%' . $search . '%');
+    }
+
     $query->orderBy('fecha_servicio', 'desc');
     $servicios = $query->paginate(25)->withQueryString();
 

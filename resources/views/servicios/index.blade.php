@@ -61,6 +61,14 @@
                 </div>
                 <div class="col-md-4">
                     <div class="form-group">
+                        <label for="detalle_trabajo">Detalle del trabajo</label>
+                        <input type="text" name="detalle_trabajo" class="form-control" 
+                            value="{{ request('detalle_trabajo') }}" 
+                            placeholder="Buscar en descripción del trabajo">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
                         <label for="estado">Estado</label>
                         <select name="estado" class="form-control">
                             <option value="">Todos</option>
@@ -97,7 +105,7 @@
     </div>
     <div class="card-body">
         @php
-            $hasFilters = request()->hasAny(['id_servicio', 'fecha', 'cliente', 'equipo', 'serie', 'estado']);
+            $hasFilters = request()->hasAny(['id_servicio', 'fecha_inicio', 'fecha_fin', 'cliente', 'equipo', 'serie', 'estado', 'detalle_trabajo']);
         @endphp
         
         @if(!$hasFilters)
@@ -121,6 +129,7 @@
                         <th>Equipo</th>
                         <th>No. Serie</th>
                         <th>Estado</th>
+                        <th>Detalle del trabajo</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
@@ -142,6 +151,16 @@
                                 }}">
                                     {{ $servicio->estado }}
                                 </span>
+                            </td>
+                            <td>
+                                @if($servicio->detalle_trabajo)
+                                    <span class="text-truncate d-inline-block" style="max-width: 150px;" 
+                                        data-toggle="tooltip" title="{{ $servicio->detalle_trabajo }}">
+                                        {{ Str::limit($servicio->detalle_trabajo, 30) }}
+                                    </span>
+                                @else
+                                    <span class="text-muted">Sin detalle</span>
+                                @endif
                             </td>
                             <td>
                                 <div class="btn-group">
@@ -271,6 +290,9 @@
 @section('js')
 <script>
     $(document).ready(function() {
+        // Inicializar tooltips para mostrar el texto completo al pasar el cursor
+        $('[data-toggle="tooltip"]').tooltip();
+        
         // Añadir clase activa al card si hay filtros aplicados
         const hasFilters = {{ $hasFilters ?? 'false' ? 'true' : 'false' }};
         if (hasFilters) {
