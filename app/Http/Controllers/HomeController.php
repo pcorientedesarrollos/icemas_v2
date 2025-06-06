@@ -24,7 +24,7 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $servicios = Servicio::all();
+        $servicios = Servicio::where('estado', '!=', 'Pendiente')->get();
 
         $pendientes = $servicios->where('estado', 'Pendiente')->count();
         $enProceso = $servicios->where('estado', 'En proceso')->count();
