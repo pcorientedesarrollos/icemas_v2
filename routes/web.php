@@ -55,6 +55,7 @@ Route::get('equipos/{equipo}/servicios/create', [ServicioController::class, 'cre
 ->name('equipos.servicios.create');
 Route::resource('equipos', EquipoController::class)
 ->middleware('auth');
+Route::get('/equipos/{equipo}/servicios/pdf', [App\Http\Controllers\Equipos\EquipoServicioController::class, 'generarPdf'])->name('equipos.servicios.pdf');
 
 // Rutas para el modelo TipoEquipo
 Route::get('tipos-equipo/check-nombre', [TipoEquipoController::class, 'checkNombre'])->name('tipos-equipo.checkNombre');
@@ -136,6 +137,8 @@ Route::middleware(['auth'])->group(function () {
 
 Route::get('reportes/servicios-por-cliente', [ReporteController::class, 'serviciosPorCliente'])
     ->name('reportes.servicios-por-cliente');
+
+
 });
 
 

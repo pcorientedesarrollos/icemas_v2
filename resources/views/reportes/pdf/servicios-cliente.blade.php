@@ -44,6 +44,8 @@
 </head>
 <body>
     <div class="header">
+            <img src="{{ public_path('storage/logos/membrete.png') }}" style="width: 100%; max-width: 700px;">
+
         <h2>Reporte de Servicios por Cliente</h2>
         <h3>Fecha: {{ date('d/m/Y') }}</h3>
     </div>
@@ -82,7 +84,7 @@
     </table>
 
     <div class="footer">
-        <p>Reporte generado el {{ date('d/m/Y H:i:s') }}</p>
+        <p>Reporte generado el {{ date('d/m/Y') }}</p>
     </div>
 </body>
 </html>

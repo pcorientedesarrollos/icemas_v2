@@ -2,8 +2,17 @@
 
 @section('main-content')
 
-<h1>Servicios del Equipo: {{ $equipo->nombre }}</h1>
-<a href="{{ route('equipos.index') }}" class="btn btn-secondary">Regresar</a>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Servicios del Equipo: {{ $equipo->nombre }}</h1>
+    <div>
+        <a href="{{ route('equipos.servicios.pdf', $equipo->id_equipo) }}" class="btn btn-danger" target="_blank">
+            <i class="fas fa-file-pdf"></i> Generar Reporte
+        </a>
+        <a href="{{ route('equipos.index') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Regresar
+        </a>
+    </div>
+</div>
 <table class="table table-striped">
     <thead>
         <tr>
