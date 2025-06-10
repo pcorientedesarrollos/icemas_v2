@@ -42,6 +42,12 @@
                     </div>
                     <div class="col-md-2">
                         <div class="form-group">
+                            <label for="serie">No. Serie</label>
+                            <input type="text" name="serie" class="form-control" value="{{ request('serie') }}">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
                             <label for="estado">Estado</label>
                             <select name="estado" class="form-control">
                                 <option value="">Todos</option>
@@ -55,7 +61,7 @@
                             <i class="fas fa-search"></i>
                         </button>
                         <a href="{{ route('equipos.index') }}" class="btn btn-secondary">
-                            <i class="fas fa-sync"></i> 
+                            <i class="fas fa-sync"></i>
                         </a>
                     </div>
                 </div>
@@ -70,6 +76,7 @@
                 <th>ID</th>
                 <th>Nombre</th>
                 <th>Marca</th>
+                <th>No. Serie</th>
                 <th>Tipo</th>
                 <th>Modelo</th>
                 <th>Descripción</th>
@@ -85,6 +92,7 @@
                 <td>{{ $equipo->id_equipo }}</td>
                 <td>{{ $equipo->nombre }}</td>
                 <td>{{ $equipo->marca->nombre }}</td>
+                <td>{{ $equipo->serie }}</td>
                 <td>{{ $equipo->tipoEquipo->nombre }}</td>
                 <td>{{ $equipo->modelo }}</td>
                 <td>{{ $equipo->descripcion }}</td>

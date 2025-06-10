@@ -28,6 +28,10 @@ public function index(Request $request)
         });
     }
 
+    if ($request->filled('serie')) {
+        $query->where('serie', 'like', '%' . $request->serie . '%');
+    }
+
     if ($request->filled('tipo')) {
         $query->whereHas('tipoEquipo', function ($q) use ($request) {
             $q->where('nombre', 'like', '%' . $request->tipo . '%');

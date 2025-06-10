@@ -3,7 +3,7 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Servicios del Equipo {{ $equipo->nombre }}</title>
+    <title>Equipo: {{ $equipo->nombre }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -46,11 +46,17 @@
             color: #666;
         }
         .info-equipo {
-            margin-bottom: 20px;
-            padding: 10px;
-            border: 1px solid #ddd;
-            background-color: #f9f9f9;
-        }
+        margin-bottom: 20px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        background-color: #f9f9f9;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .info-equipo p {
+        margin: 5px 0;
+    }
     </style>
 </head>
 <body>
@@ -58,14 +64,19 @@
             <img src="{{ public_path('storage/logos/membrete.png') }}" style="width: 100%; max-width: 700px;">
     </div>
 
-    <h1>Historial de Servicios - Equipo: {{ $equipo->nombre }}</h1>
+    <h1>Equipo: {{ $equipo->nombre }}</h1>
 
-    <div class="info-equipo">
+   <div class="info-equipo">
+    <div class="columna-izquierda">
         <p><strong>Modelo:</strong> {{ $equipo->modelo }}</p>
         <p><strong>No. Serie:</strong> {{ $equipo->serie }}</p>
+    </div>
+    <div class="columna-derecha">
         <p><strong>Cliente:</strong> {{ $equipo->cliente->nombre ?? 'N/A' }}</p>
         <p><strong>Total servicios:</strong> {{ $servicios->count() }}</p>
     </div>
+</div>
+
 
     <table>
         <thead>
