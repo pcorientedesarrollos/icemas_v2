@@ -47,12 +47,17 @@
         }
         .info-equipo {
         margin-bottom: 20px;
-        padding: 10px;
-        border: 1px solid #ddd;
+        width: 100%;
+    }
+    .info-equipo table {
+        width: 100%;
+        margin-bottom: 10px;
         background-color: #f9f9f9;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+    }
+    .info-equipo td {
+        width: 50%;
+        padding: 8px;
+        vertical-align: top;
     }
     .info-equipo p {
         margin: 5px 0;
@@ -64,18 +69,27 @@
             <img src="{{ public_path('storage/logos/membrete.png') }}" style="width: 100%; max-width: 700px;">
     </div>
 
-    <h1>Equipo: {{ $equipo->nombre }}</h1>
-
-   <div class="info-equipo">
-    <div class="columna-izquierda">
-        <p><strong>Modelo:</strong> {{ $equipo->modelo }}</p>
-        <p><strong>No. Serie:</strong> {{ $equipo->serie }}</p>
-    </div>
-    <div class="columna-derecha">
-        <p><strong>Cliente:</strong> {{ $equipo->cliente->nombre ?? 'N/A' }}</p>
-        <p><strong>Total servicios:</strong> {{ $servicios->count() }}</p>
-    </div>
-</div>
+        <div class="info-equipo">
+            <table>
+                <tr>
+                    <td>
+                        <p><strong>Modelo:</strong> {{ $equipo->modelo }}</p>
+                        <p><strong>No. Serie:</strong> {{ $equipo->serie }}</p>
+                        <p><strong>Marca:</strong> {{ $equipo->marca->nombre ?? 'N/A' }}</p>
+                    </td>
+                    <td>
+                        <p><strong>Cliente:</strong> {{ $equipo->cliente->nombre ?? 'N/A' }}</p>
+                        <p><strong>Sucursal:</strong> {{ $equipo->sucursal->nombre ?? 'N/A' }}</p>
+                        <p><strong>Total servicios:</strong> {{ $servicios->count() }}</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="text-align: right;">
+                        <p>Reporte generado el {{ date('d/m/Y') }}</p>
+                    </td>
+                </tr>
+            </table>
+        </div>
 
 
     <table>
@@ -103,9 +117,8 @@
         </tbody>
     </table>
 
-    <div class="footer">
+ {{--    <div class="footer">
         <p>Reporte generado el {{ date('d/m/Y') }}</p>
-        <p>ICEMAS Servicio Técnico Especializado</p>
-    </div>
+    </div> --}}
 </body>
 </html>
