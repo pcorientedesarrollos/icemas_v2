@@ -1,5 +1,46 @@
 @extends('layouts.app')
+@section('js')
+@parent
+<script>
+$(document).ready(function() {
+    // Configuración común para todos los autocomplete
+    const autocompleteConfig = {
+        minLength: 2,
+        delay: 300
+    };
 
+    // Autocompletado para nombre
+    $('input[name="nombre"]').autocomplete({
+        ...autocompleteConfig,
+        source: "{{ route('equipos.autocomplete.nombre') }}"
+    });
+
+    // Autocompletado para marca
+    $('input[name="marca"]').autocomplete({
+        ...autocompleteConfig,
+        source: "{{ route('equipos.autocomplete.marca') }}"
+    });
+
+    // Autocompletado para tipo
+    $('input[name="tipo"]').autocomplete({
+        ...autocompleteConfig,
+        source: "{{ route('equipos.autocomplete.tipo') }}"
+    });
+
+    // Autocompletado para cliente
+    $('input[name="cliente"]').autocomplete({
+        ...autocompleteConfig,
+        source: "{{ route('equipos.autocomplete.cliente') }}"
+    });
+
+    // Autocompletado para serie
+    $('input[name="serie"]').autocomplete({
+        ...autocompleteConfig,
+        source: "{{ route('equipos.autocomplete.serie') }}"
+    });
+});
+</script>
+@endsection
 @section('main-content')
 <div class="container">
     <h1>Equipos</h1>

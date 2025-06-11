@@ -56,6 +56,18 @@ Route::get('equipos/{equipo}/servicios/create', [ServicioController::class, 'cre
 Route::resource('equipos', EquipoController::class)
 ->middleware('auth');
 Route::get('/equipos/{equipo}/servicios/pdf', [App\Http\Controllers\Equipos\EquipoServicioController::class, 'generarPdf'])->name('equipos.servicios.pdf');
+Route::prefix('equipos')->group(function () {
+    Route::get('/autocomplete/nombre', [EquipoController::class, 'autocompleteNombre'])
+    ->name('equipos.autocomplete.nombre');
+    Route::get('/autocomplete/marca', [EquipoController::class, 'autocompleteMarca'])
+     ->name('equipos.autocomplete.marca');
+    Route::get('/autocomplete/tipo', [EquipoController::class, 'autocompleteTipo'])
+     ->name('equipos.autocomplete.tipo');
+    Route::get('/autocomplete/cliente', [EquipoController::class, 'autocompleteCliente'])
+     ->name('equipos.autocomplete.cliente');
+    Route::get('/autocomplete/serie', [EquipoController::class, 'autocompleteSerie'])
+     ->name('equipos.autocomplete.serie');
+});
 
 // Rutas para el modelo TipoEquipo
 Route::get('tipos-equipo/check-nombre', [TipoEquipoController::class, 'checkNombre'])->name('tipos-equipo.checkNombre');
