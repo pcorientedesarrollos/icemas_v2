@@ -139,5 +139,60 @@
             padding: 0.2rem 0.4rem !important;
         }
     }
+
+    /* Estilos para el autocompletado */
+    .ui-autocomplete {
+        background-color: white !important;
+        border: 1px solid #ddd !important;
+        max-height: 200px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        z-index: 1050 !important;
+    }
+
+    .ui-menu-item {
+        padding: 5px !important;
+    }
+
+    .ui-menu-item div {
+        padding: 5px;
+        border: none !important;
+        background: none !important;
+        color: #333 !important;
+    }
+
+    .ui-menu-item div:hover,
+    .ui-menu-item div.ui-state-active {
+        background-color: #007bff !important;
+        color: white !important;
+        border: none !important;
+        margin: 0 !important;
+    }
+
+    .ui-helper-hidden-accessible {
+        display: none;
+    }
 </style>
 @stop
+
+@section('js')
+@parent
+<script>
+$(document).ready(function() {
+    $('input[name="search"]').autocomplete({
+        source: "{{ route('clientes.autocomplete') }}",
+        minLength: 2,
+        delay: 300,
+        select: function(event, ui) {
+            event.preventDefault();
+            $(this).val(ui.item.value);
+            $('#filtrosForm').submit();
+        }
+    }).autocomplete("instance")._renderItem = function(ul, item) {
+        return $("<li>")
+            .append("<div>" + item.label + "</div>")
+            .appendTo(ul);
+    };
+});
+</script>
+@endsection

@@ -1,4 +1,53 @@
 @extends('layouts.app')
+@section('js')
+@parent
+<script>
+$(document).ready(function() {
+    // Configuración común para todos los autocomplete
+    const autocompleteConfig = {
+        minLength: 2,
+        delay: 300,
+        source: function(request, response) {
+            let url = $(this.element).data('url');
+            $.get(url, { term: request.term }, response);
+        }
+    };
+
+    // Autocompletado para ID/Folio
+    $('input[name="id_servicio"]').autocomplete({
+        ...autocompleteConfig,
+        source: "{{ route('servicios.autocomplete.id') }}"
+    });
+
+    // Autocompletado para cliente
+    $('input[name="cliente"]').autocomplete({
+        ...autocompleteConfig,
+        source: "{{ route('servicios.autocomplete.cliente') }}"
+    });
+
+    // Autocompletado para equipo
+    $('input[name="equipo"]').autocomplete({
+        ...autocompleteConfig,
+        source: "{{ route('servicios.autocomplete.equipo') }}"
+    });
+
+    // Autocompletado para serie
+    $('input[name="serie"]').autocomplete({
+        ...autocompleteConfig,
+        source: "{{ route('servicios.autocomplete.serie') }}"
+    });
+
+    // Autocompletado para detalle del trabajo
+    $('input[name="detalle_trabajo"]').autocomplete({
+        ...autocompleteConfig,
+        source: "{{ route('servicios.autocomplete.detalle') }}"
+    });
+
+    // Inicializar tooltips
+    $('[data-toggle="tooltip"]').tooltip();
+});
+</script>
+@endsection
 
 @section('main-content')
 @section('content_header')
@@ -31,12 +80,12 @@
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                 </div>
-                <input type="date" name="fecha_inicio" class="form-control" 
+                <input type="date" name="fecha_inicio" class="form-control"
                        value="{{ request('fecha_inicio') }}" placeholder="Fecha inicio">
                 <div class="input-group-prepend input-group-append">
                     <span class="input-group-text">hasta</span>
                 </div>
-                <input type="date" name="fecha_fin" class="form-control" 
+                <input type="date" name="fecha_fin" class="form-control"
                        value="{{ request('fecha_fin') }}" placeholder="Fecha fin">
             </div>
         </div>
@@ -62,8 +111,8 @@
                 <div class="col-md-4">
                     <div class="form-group">
                         <label for="detalle_trabajo">Detalle del trabajo</label>
-                        <input type="text" name="detalle_trabajo" class="form-control" 
-                            value="{{ request('detalle_trabajo') }}" 
+                        <input type="text" name="detalle_trabajo" class="form-control"
+                            value="{{ request('detalle_trabajo') }}"
                             placeholder="Buscar en descripción del trabajo">
                     </div>
                 </div>
@@ -107,7 +156,7 @@
         @php
             $hasFilters = request()->hasAny(['id_servicio', 'fecha_inicio', 'fecha_fin', 'cliente', 'equipo', 'serie', 'estado', 'detalle_trabajo']);
         @endphp
-        
+
         @if(!$hasFilters)
             <div class="alert alert-info text-center">
                 <i class="fas fa-info-circle fa-2x mb-3 d-block"></i>
@@ -154,7 +203,7 @@
                             </td>
                             <td>
                                 @if($servicio->detalle_trabajo)
-                                    <span class="text-truncate d-inline-block" style="max-width: 150px;" 
+                                    <span class="text-truncate d-inline-block" style="max-width: 150px;"
                                         data-toggle="tooltip" title="{{ $servicio->detalle_trabajo }}">
                                         {{ Str::limit($servicio->detalle_trabajo, 30) }}
                                     </span>
@@ -269,12 +318,12 @@
     .pagination .page-item:last-child .page-link {
         font-size: 0.85rem !important; /* Mismo tamaño de fuente que los números */
         /* Asegura que el padding sea uniforme para mantener la altura */
-        padding: 0.3rem 0.6rem !important; 
+        padding: 0.3rem 0.6rem !important;
     }
 
     /* Ocultar botones de "Primera página" (<<) y "Última página" (>>) en móviles */
     /* Esto es común para simplificar la navegación en pantallas pequeñas */
-    @media (max-width: 767px) { 
+    @media (max-width: 767px) {
         .pagination .page-item:first-child,
         .pagination .page-item:last-child {
             display: none; /* Oculta los botones de los extremos */
@@ -292,7 +341,7 @@
     $(document).ready(function() {
         // Inicializar tooltips para mostrar el texto completo al pasar el cursor
         $('[data-toggle="tooltip"]').tooltip();
-        
+
         // Añadir clase activa al card si hay filtros aplicados
         const hasFilters = {{ $hasFilters ?? 'false' ? 'true' : 'false' }};
         if (hasFilters) {

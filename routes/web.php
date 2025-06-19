@@ -27,6 +27,8 @@ Route::get('clientes/{cliente}/branch', action: [ClienteController::class, 'getS
 ->middleware('auth')
 ->name('clientes.branch');
 Route::get('/clientes/check-nombre', [ClienteController::class, 'checkNombre']);
+Route::get('/clientes/autocomplete', [ClienteController::class, 'autocomplete'])
+->name('clientes.autocomplete');
 Route::resource('clientes', ClienteController::class)
 ->middleware('auth');
 
@@ -121,6 +123,14 @@ Route::get('/servicios/{id}/firma', [ServicioController::class, 'showSignaturePa
 Route::post('/servicios/{id}/save-signature', [ServicioController::class, 'saveSignature'])
     ->middleware(['auth', 'web'])
     ->name('servicios.saveSignature');
+Route::prefix('servicios')->group(function () {
+    // autocompletar
+    Route::get('/autocomplete/id', [ServicioController::class, 'autocompleteId'])->name('servicios.autocomplete.id');
+    Route::get('/autocomplete/cliente', [ServicioController::class, 'autocompleteCliente'])->name('servicios.autocomplete.cliente');
+    Route::get('/autocomplete/equipo', [ServicioController::class, 'autocompleteEquipo'])->name('servicios.autocomplete.equipo');
+    Route::get('/autocomplete/serie', [ServicioController::class, 'autocompleteSerie'])->name('servicios.autocomplete.serie');
+    Route::get('/autocomplete/detalle', [ServicioController::class, 'autocompleteDetalle'])->name('servicios.autocomplete.detalle');
+});
 
 
 //Rutas para el modelo EquipoSucursal

@@ -325,4 +325,70 @@ class ServicioController extends Controller
             ], 500);
         }
     }
+
+    public function autocompleteId(Request $request)
+{
+    $term = $request->get('term');
+    $ids = Servicio::where('id_servicio', 'LIKE', '%' . $term . '%')
+        ->orWhere('folio', 'LIKE', '%' . $term . '%')
+        ->select('id_servicio', 'folio')
+        ->take(10)
+        ->get()
+        ->map(function($servicio) {
+            return $servicio->id_servicio . ' - ' . $servicio->folio;
+        });
+    return response()->json($ids);
+}
+
+public function autocompleteCliente(Request $request)
+{
+    $term = $request->get('term');
+    $clientes = Servicio::with('cliente')
+        ->whereHas('cliente', function($query) use ($term) {
+            $query->where('nombre', 'LIKE', '%' . $term . '%');
+        })
+        ->get()
+        ->pluck('cliente.nombre')
+        ->unique()
+        ->values();
+    return response()->json($clientes);
+}
+
+public function autocompleteEquipo(Request $request)
+{
+    $term = $request->get('term');
+    $equipos = Servicio::with('equipo')
+        ->whereHas('equipo', function($query) use ($term) {
+            $query->where('nombre', 'LIKE', '%' . $term . '%');
+        })
+        ->get()
+        ->pluck('equipo.nombre')
+        ->unique()
+        ->values();
+    return response()->json($equipos);
+}
+
+public function autocompleteSerie(Request $request)
+{
+    $term = $request->get('term');
+    $series = Servicio::with('equipo')
+        ->whereHas('equipo', function($query) use ($term) {
+            $query->where('serie', 'LIKE', '%' . $term . '%');
+        })
+        ->get()
+        ->pluck('equipo.serie')
+        ->unique()
+        ->values();
+    return response()->json($series);
+}
+
+public function autocompleteDetalle(Request $request)
+{
+    $term = $request->get('term');
+    $detalles = Servicio::where('detalle_trabajo', 'LIKE', '%' . $term . '%')
+        ->pluck('detalle_trabajo')
+        ->unique()
+        ->values();
+    return response()->json($detalles);
+}
 }

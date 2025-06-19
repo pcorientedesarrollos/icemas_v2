@@ -24,24 +24,21 @@ class ClienteController extends Controller
         $clientes = collect(); // Colección vacía
         return view('clientes.index', compact('clientes'));
     }
-    
-    $query = Cliente::query();
-    
-    // Búsqueda unificada
+
+     $query = Cliente::query();
+
     if ($request->filled('search')) {
-        $search = $request->search;
-        $query->where(function($q) use ($search) {
-            $q->where('nombre', 'like', '%' . $search . '%')
-              ->orWhere('empresa', 'like', '%' . $search . '%')
-              ->orWhere('telefono', 'like', '%' . $search . '%');
+        $searchTerm = $request->search;
+        $query->where(function($q) use ($searchTerm) {
+            $q->where('nombre', 'LIKE', '%' . $searchTerm . '%')
+              ->orWhere('empresa', 'LIKE', '%' . $searchTerm . '%')
+              ->orWhere('telefono', 'LIKE', '%' . $searchTerm . '%');
         });
     }
-    
-    $clientes = $query->orderBy('nombre')->paginate(25)->withQueryString();
-    
+
+    $clientes = $query->paginate(10);
     return view('clientes.index', compact('clientes'));
 }
-
     public function create()
     {
         return view('clientes.create');
@@ -101,4 +98,24 @@ class ClienteController extends Controller
 
         return response()->json(['exists' => $exists]);
     }
+
+    public function autocomplete(Request $request)
+{
+    $term = $request->get('term');
+
+    $results = Cliente::where('nombre', 'LIKE', '%' . $term . '%')
+        ->orWhere('empresa', 'LIKE', '%' . $term . '%')
+        ->orWhere('telefono', 'LIKE', '%' . $term . '%')
+        ->select('nombre', 'empresa', 'telefono')
+        ->take(10)
+        ->get()
+        ->map(function($cliente) {
+            return [
+                'value' => $cliente->nombre,
+                'label' => "{$cliente->nombre} - {$cliente->empresa} ({$cliente->telefono})"
+            ];
+        });
+
+    return response()->json($results);
+}
 }
