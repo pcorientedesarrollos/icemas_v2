@@ -2,12 +2,22 @@
 @section('main-content')
     <div class="container">
         <div class="row mb-3">
-            <div class="col-12">
+            <div class="col-md-6">
                 <h1>Editar Servicio</h1>
             </div>
-        </div>
-
-        <form action="{{ route('servicios.update', $servicio->id_servicio) }}" method="POST">
+            <div class="col-md-6 text-right">
+                <div class="card bg-light">
+                    <div class="card-body py-1 px-3">
+                        <small class="text-muted">
+                            <strong>Modificó:</strong> {{ $servicio->lastModifiedBy->name ?? 'Sin Registro' }}<br>
+                            <strong>Última edición:</strong> {{ $servicio->updated_at ? $servicio->updated_at->format('d/m/Y') : 'Sin Registro' }}
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>       
+        
+            <form action="{{ route('servicios.update', $servicio->id_servicio) }}" method="POST">
             @csrf
             @method('PUT')
             <div class="row">

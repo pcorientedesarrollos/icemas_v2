@@ -46,4 +46,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function servicios()
+{
+    return $this->hasMany(Servicio::class, 'lastUser_id');
+}
 }

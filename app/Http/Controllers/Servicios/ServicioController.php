@@ -119,10 +119,21 @@ class ServicioController extends Controller
 
         ]);
 
-        Servicio::create($request->all());
+ /*        Servicio::create($request->all());
 
         return redirect()->route(route: 'servicios.index')->with('success', 'Servicio agregado correctamente');
+ */
 
+        // Crear un array con todos los datos del request
+    $data = $request->all();
+    
+    // Agregar el ID del usuario autenticado al campo lastUser
+    $data['lastUser_id'] = Auth::id();
+    
+    // Crear el servicio con todos los datos
+    Servicio::create($data);
+    
+    return redirect()->route('servicios.index')->with('success', 'Servicio agregado correctamente');
     }
 
     public function show($servicio)
@@ -135,7 +146,7 @@ class ServicioController extends Controller
 
     public function edit($servicio)
     {
-        $servicio = Servicio::where('id_servicio', $servicio)->first();
+    $servicio = Servicio::where('id_servicio', $servicio)->with('lastModifiedBy')->first();
         $tecnicos = Tecnico::all();
         $tipos_servicio = TipoServicio::all();
         $clientes = Cliente::orderBy('nombre')->get();
@@ -148,33 +159,30 @@ class ServicioController extends Controller
     public function update(Request $request, $servicio)
     {
          //dd($servicio);
-        try {
-            $servicio = Servicio::where('id_servicio', $servicio)->firstOrFail();
+         try {
+        $servicio = Servicio::where('id_servicio', $servicio)->firstOrFail();
 
-            $request->validate([
-                /* 'id_tecnico' => 'required',
-                'id_tipo_servicio' => 'required', */
-                /* 'id_cliente' => 'required',
-                'id_sucursal' => 'required',
-                'id_equipo' => 'required', */
-                /*  'fecha_servicio' => 'required|date',
-                'tipo' => 'required|string',
-                'descripcion' => 'required|string',
-                'detalle_trabajo' => 'nullable|string', */
-               /*  'folio' => 'required|numeric',
-                'estado' => 'required|string', */
-            ]);
+        $request->validate([
+            // Tus validaciones
+        ]);
 
-            $servicio->update($request->all());
+        // Crear un array con todos los datos del request
+        $data = $request->all();
+        
+        // Agregar el ID del usuario autenticado al campo lastUser
+        $data['lastUser_id'] = Auth::id();
+        
+        // Actualizar el servicio
+        $servicio->update($data);
 
-            return redirect()->route('servicios.index')
-                ->with('success', 'Servicio actualizado correctamente');
+        return redirect()->route('servicios.index')
+            ->with('success', 'Servicio actualizado correctamente');
 
-        } catch (\Exception $e) {
-            return redirect()->back()
-                ->withInput()
-                ->with('error', 'Error al actualizar el servicio: '.$e->getMessage());
-        }
+    } catch (\Exception $e) {
+        return redirect()->back()
+            ->withInput()
+            ->with('error', 'Error al actualizar el servicio: '.$e->getMessage());
+    }
     }
 
     public function destroy($id)

@@ -9,6 +9,7 @@ use App\Models\Servicios\TipoServicio;
 use App\Models\Clientes\Sucursal;
 use App\Models\Equipos\Equipo;
 use App\Models\Servicios\FotoServicio;
+use App\Models\User;
 
 class Servicio extends Model
 {
@@ -29,6 +30,8 @@ class Servicio extends Model
         'detalle_trabajo',
         'folio',
         'estado',
+        'firma',
+        'lastUser_id',
 
     ];
 
@@ -62,5 +65,11 @@ class Servicio extends Model
         return $this->hasMany(FotoServicio::class, 'id_servicio');
     }
 
-    public $timestamps = false;
+        public function lastModifiedBy()
+
+    {
+        return $this->belongsTo(User::class, 'lastUser_id');
+    }
+
+   // public $timestamps = false;
 }
