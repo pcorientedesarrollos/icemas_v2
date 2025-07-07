@@ -23,6 +23,33 @@ class FotoServicioController extends Controller
     }
 
     public function store(Request $request, $id)
+{
+    try {
+        $request->validate([
+            'imagen' => 'required|image|mimes:jpeg,png,jpg,gif',
+        ]);
+
+        $path = $request->file('imagen')->store('fotos_servicio', 'public');
+
+        $foto = FotoServicio::create([
+            'id_servicio' => $id,
+            'imagen' => $path,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Foto subida exitosamente',
+            'redirect' => route('fotos_servicio.index', $id)
+        ]);
+
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Error al subir la foto: ' . $e->getMessage()
+        ], 500);
+    }
+}
+    public function storeHold(Request $request, $id)
     {
         $request->validate([
             'imagen' => 'required|image|mimes:jpeg,png,jpg,gif',

@@ -142,4 +142,53 @@ public function index(Request $request)
         $servicios = $equipo->servicios;
         return view('equipos.servicios.index', compact('equipo', 'servicios'));
     }
+
+    public function autocompleteNombre(Request $request)
+{
+    $term = $request->get('term');
+    $nombres = Equipo::where('nombre', 'LIKE', '%' . $term . '%')
+        ->pluck('nombre')
+        ->unique()
+        ->values()
+        ->toArray();
+    return response()->json($nombres);
+}
+
+public function autocompleteMarca(Request $request)
+{
+    $term = $request->get('term');
+    $marcas = Marca::where('nombre', 'LIKE', '%' . $term . '%')
+        ->pluck('nombre')
+        ->toArray();
+    return response()->json($marcas);
+}
+
+public function autocompleteTipo(Request $request)
+{
+    $term = $request->get('term');
+    $tipos = TipoEquipo::where('nombre', 'LIKE', '%' . $term . '%')
+        ->pluck('nombre')
+        ->toArray();
+    return response()->json($tipos);
+}
+
+public function autocompleteCliente(Request $request)
+{
+    $term = $request->get('term');
+    $clientes = Cliente::where('nombre', 'LIKE', '%' . $term . '%')
+        ->pluck('nombre')
+        ->toArray();
+    return response()->json($clientes);
+}
+
+public function autocompleteSerie(Request $request)
+{
+    $term = $request->get('term');
+    $series = Equipo::where('serie', 'LIKE', '%' . $term . '%')
+        ->pluck('serie')
+        ->unique()
+        ->values()
+        ->toArray();
+    return response()->json($series);
+}
 }
