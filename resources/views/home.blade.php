@@ -218,5 +218,62 @@ document.addEventListener('DOMContentLoaded', function() {
     filtroTipo.dispatchEvent(new Event('change'));
 });
 </script>
-{{-- Aquí va tu script de Chart.js si lo tienes --}}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Datos de servicios (sin pendientes)
+    const enProceso = {{ $servicios->where('estado', 'En proceso')->count() }};
+    const completados = {{ $servicios->where('estado', 'Completado')->count() }};
+    const cancelados = {{ $servicios->where('estado', 'Cancelado')->count() }};
+    
+    // Total sin incluir pendientes
+    const total = enProceso + completados + cancelados;
+    
+    // Configurar el gráfico
+    const ctx = document.getElementById('serviciosChart').getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            // Se eliminó "Pendientes" de las etiquetas
+            labels: ['En Proceso', 'Completados', 'Cancelados'],
+            datasets: [{
+                // Se eliminó pendientes de los datos
+                data: [enProceso, completados, cancelados],
+                backgroundColor: [
+                    '#36b9cc', // Azul - En Proceso
+                    '#1cc88a', // Verde - Completados
+                    '#e74a3b'  // Rojo - Cancelados
+                ],
+                borderColor: [
+                    '#fff',
+                    '#fff',
+                    '#fff'
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const label = context.label || '';
+                            const value = context.raw || 0;
+                            const percentage = total > 0 ? Math.round((value / total) * 100) + '%' : '0%';
+                            return `${label}: ${value} (${percentage})`;
+                        }
+                    }
+                }
+            },
+            cutout: '65%'
+        }
+    });
+});
+</script>
 @endpush

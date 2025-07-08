@@ -3,10 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Servicios\Servicio;
-use Illuminate\Http\Request; // Asegúrate de importar Request
-use Carbon\Carbon;
-
-
+use Carbon\Carbon; // Asegúrate de importar Request
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
@@ -37,30 +35,36 @@ class HomeController extends Controller
         return view('home', compact('servicios', 'pendientes', 'enProceso', 'completados', 'cancelados'));
     } */
 
-     public function index(Request $request)
+    public function index(Request $request)
     {
         // Determinar el periodo a consultar
-       $filtro = $request->input('filtro', 'mes_actual');
-    $mes = $request->input('mes', now()->month);
-    $anio = $request->input('anio', now()->year);
+        $filtro = $request->input('filtro', 'mes_actual');
+        $mes = $request->input('mes', now()->month);
+        $anio = $request->input('anio', now()->year);
 
-    $query = Servicio::query();
-    $periodoTexto = '';
+        $query = Servicio::query();
+        $periodoTexto = '';
 
-    switch ($filtro) {
-        case 'mes_actual':
-            $query->whereMonth('fecha_servicio', now()->month)
-                  ->whereYear('fecha_servicio', now()->year);
-            $periodoTexto = 'Mes Actual (' . now()->translatedFormat('F Y') . ')';
-            break;
-        case 'mes_especifico':
-            $query->whereMonth('fecha_servicio', $mes)
-                  ->whereYear('fecha_servicio', $anio);
-            $periodoTexto = Carbon::create()->month($mes)->year($anio)->translatedFormat('F Y');
-            break;
-        case 'todos':
-            $periodoTexto = 'Histórico Completo';
-            break;
+        switch ($filtro) {
+            case 'mes_actual':
+                $query->whereMonth('fecha_servicio', now()->month)
+                    ->whereYear('fecha_servicio', now()->year);
+                $periodoTexto = 'Mes Actual ('.now()->translatedFormat('F Y').')';
+                break;
+            case 'mes_especifico':
+                $query->whereMonth('fecha_servicio', $mes)
+                    ->whereYear('fecha_servicio', $anio);
+                $periodoTexto = Carbon::create($anio, $mes, 1)->translatedFormat('F Y');
+                break;
+            case 'todos':
+                $periodoTexto = 'Histórico Completo';
+                break;
+            default:
+                // Por defecto, mostrar el mes actual
+                $query->whereMonth('fecha_servicio', now()->month)
+                    ->whereYear('fecha_servicio', now()->year);
+                $periodoTexto = 'Mes Actual ('.now()->translatedFormat('F Y').')';
+                break;
         }
 
         $servicios = $query->get();
