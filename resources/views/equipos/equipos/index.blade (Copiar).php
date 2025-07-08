@@ -95,7 +95,7 @@
                             <i class="fas fa-edit"></i>
                         </a>
                         <a href="{{ route('equipos.servicios', $equipo->id_equipo) }}" class="btn btn-sm btn-success">
-                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <i class="fas fa-tool"></i>
                         </a>
                         <a href="{{ route('equipos.servicios.create', $equipo->id_equipo) }}" class="btn btn-sm btn-secondary">
                             <i class="fa-solid fa-business-time"></i>
