@@ -1,4 +1,3 @@
-
 <!-- // resources/views/home.blade.php
  -->@extends('layouts.app')
 
@@ -16,33 +15,48 @@
                     </div>
                 @endif
 
-                <div class="container">
-                    <div class="card-header">
-                        <h3 class="card-title">SERVICIOS</h3>
-                    </div>
-                    <div class="row mb-4">
-                        <!-- Card Servicios Pendientes -->
-                       <!--  <div class="col-xl-3 col-md-6 mb-4">
-                            <a href="{{ route('servicios.pendientes') }}" class="text-decoration-none">
-                            <div class="card border-left-warning shadow h-100 py-2">
-                                <div class="card-body">
-                                    <div class="row no-gutters align-items-center">
-                                        <div class="col mr-2">
-                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
-                                                Pendientes</div>
-                                            <div class="h5 mb-0 font-weight-bold text-gray-800">
-                                                {{ $servicios->where('estado', 'Pendiente')->count() }}
-                                            </div>
-                                        </div>
-                                        <div class="col-auto">
-                                            <i class="fas fa-clock fa-2x text-gray-300"></i>
-                                        </div>
-                                    </div>
+                 <div class="container">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h3 class="card-title">ESTADÍSTICAS DE SERVICIOS</h3>
+                        
+                        <!-- Formulario de Filtros -->
+                        <form id="filtroForm" action="{{ route('home') }}" method="GET" class="form-inline">
+                            <div class="form-group mr-2">
+                                <select name="filtro" id="filtroTipo" class="form-control form-control-sm">
+                                    <option value="mes_actual" {{ $filtro == 'mes_actual' ? 'selected' : '' }}>Mes Actual</option>
+                                    <option value="mes_especifico" {{ $filtro == 'mes_especifico' ? 'selected' : '' }}>Elegir Mes/Año</option>
+                                    <option value="todos" {{ $filtro == 'todos' ? 'selected' : '' }}>Ver Todos</option>
+                                </select>
+                            </div>
+                            <div id="selectoresFecha" class="form-row align-items-center" style="{{ $filtro != 'mes_especifico' ? 'display: none;' : '' }}">
+                                <div class="col-auto">
+                                    <select name="mes" class="form-control form-control-sm">
+                                        @for ($i = 1; $i <= 12; $i++)
+                                            <option value="{{ $i }}" {{ $mes == $i ? 'selected' : '' }}>
+                                                {{ \Carbon\Carbon::create()->month($i)->translatedFormat('F') }}
+                                            </option>
+                                        @endfor
+                                    </select>
+                                </div>
+                                <div class="col-auto">
+                                     <select name="anio" class="form-control form-control-sm">
+                                        @for ($i = now()->year; $i >= now()->year - 5; $i--)
+                                            <option value="{{ $i }}" {{ $anio == $i ? 'selected' : '' }}>{{ $i }}</option>
+                                        @endfor
+                                    </select>
                                 </div>
                             </div>
-                            </a>
-                        </div> -->
+                             <button type="submit" class="btn btn-sm btn-primary ml-2">
+                                <i class="fas fa-search"></i> Aplicar
+                            </button>
+                        </form>
+                    </div>
 
+                    <div class="alert alert-info mt-3 py-2">
+                        <i class="fas fa-info-circle"></i> Mostrando datos para el periodo: <strong>{{ $periodoTexto }}</strong>
+                    </div>
+
+                    <div class="row mb-4">
                          <!-- Card Servicios En Proceso -->
                          <div class="col-xl-4 col-md-6 mb-4">
                             <a href="{{ route('servicios.en-proceso') }}" class="text-decoration-none">
@@ -178,71 +192,31 @@
                                 </div>
                             </div>
                         </div>
-</div>
-
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+@endsection
 
 @push('js')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    // Datos de servicios (sin pendientes)
-    const enProceso = {{ $servicios->where('estado', 'En proceso')->count() }};
-    const completados = {{ $servicios->where('estado', 'Completado')->count() }};
-    const cancelados = {{ $servicios->where('estado', 'Cancelado')->count() }};
-    
-    // Total sin incluir pendientes
-    const total = enProceso + completados + cancelados;
-    
-    // Configurar el gráfico
-    const ctx = document.getElementById('serviciosChart').getContext('2d');
-    const chart = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-            // Se eliminó "Pendientes" de las etiquetas
-            labels: ['En Proceso', 'Completados', 'Cancelados'],
-            datasets: [{
-                // Se eliminó pendientes de los datos
-                data: [enProceso, completados, cancelados],
-                backgroundColor: [
-                    '#36b9cc', // Azul - En Proceso
-                    '#1cc88a', // Verde - Completados
-                    '#e74a3b'  // Rojo - Cancelados
-                ],
-                borderColor: [
-                    '#fff',
-                    '#fff',
-                    '#fff'
-                ],
-                borderWidth: 2
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'bottom'
-                },
-                tooltip: {
-                    callbacks: {
-                        label: function(context) {
-                            const label = context.label || '';
-                            const value = context.raw || 0;
-                            const percentage = total > 0 ? Math.round((value / total) * 100) + '%' : '0%';
-                            return `${label}: ${value} (${percentage})`;
-                        }
-                    }
-                }
-            },
-            cutout: '65%'
+document.addEventListener('DOMContentLoaded', function() {
+    const filtroTipo = document.getElementById('filtroTipo');
+    const selectoresFecha = document.getElementById('selectoresFecha');
+
+    filtroTipo.addEventListener('change', function() {
+        if (this.value === 'mes_especifico') {
+            selectoresFecha.style.display = 'flex';
+        } else {
+            selectoresFecha.style.display = 'none';
         }
     });
+
+    // Disparar el evento al cargar la página para establecer el estado inicial correcto
+    filtroTipo.dispatchEvent(new Event('change'));
 });
 </script>
+{{-- Aquí va tu script de Chart.js si lo tienes --}}
 @endpush
-@endsection
