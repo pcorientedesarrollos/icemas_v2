@@ -168,8 +168,9 @@ $(document).ready(function() {
                 <p class="mb-0">No se encontraron resultados con los filtros aplicados</p>
             </div>
         @else
-            <table id="equiposTable" class="table table-striped">
-                <thead>
+            <div class="table-responsive">
+                <table id="equiposTable" class="table table-striped">
+                    <thead>
                     <tr>
                         <th>ID</th>
                         <th>Folio</th>
@@ -237,6 +238,7 @@ $(document).ready(function() {
                     @endforeach
                 </tbody>
             </table>
+            </div>
 
             @if($servicios->hasPages())
             <div class="d-flex justify-content-center mt-3">
@@ -271,6 +273,60 @@ $(document).ready(function() {
 
 @section('css')
 <style>
+    /* Asegurar que la tabla no se salga del contenedor */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Ajustar el ancho máximo de las columnas */
+    #equiposTable {
+        table-layout: fixed;
+        width: 100%;
+    }
+    
+    #equiposTable th,
+    #equiposTable td {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        word-wrap: break-word;
+    }
+    
+    /* Anchos específicos para las columnas */
+    #equiposTable th:nth-child(1),
+    #equiposTable td:nth-child(1) { width: 80px; } /* ID */
+    #equiposTable th:nth-child(2),
+    #equiposTable td:nth-child(2) { width: 100px; } /* Folio */
+    #equiposTable th:nth-child(3),
+    #equiposTable td:nth-child(3) { width: 110px; } /* Fecha */
+    #equiposTable th:nth-child(4),
+    #equiposTable td:nth-child(4) { width: 150px; } /* Cliente */
+    #equiposTable th:nth-child(5),
+    #equiposTable td:nth-child(5) { width: 120px; } /* Equipo */
+    #equiposTable th:nth-child(6),
+    #equiposTable td:nth-child(6) { width: 100px; } /* No. Serie */
+    #equiposTable th:nth-child(7),
+    #equiposTable td:nth-child(7) { width: 100px; } /* Estado */
+    #equiposTable th:nth-child(8),
+    #equiposTable td:nth-child(8) { width: 200px; } /* Detalle del trabajo */
+    #equiposTable th:nth-child(9),
+    #equiposTable td:nth-child(9) { width: 200px; } /* Acciones */
+    
+    /* Permitir que el detalle del trabajo se vea en múltiples líneas si es necesario */
+    #equiposTable td:nth-child(8) {
+        white-space: normal;
+        word-wrap: break-word;
+        max-width: 200px;
+    }
+    
+    /* Ajustar botones en la columna de acciones */
+    #equiposTable .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+    
     /* Contenedor general de la paginación */
     .pagination {
         margin-bottom: 0;
