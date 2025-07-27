@@ -16,6 +16,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
+use App\Models\Equipos\Marca;
+use App\Models\Equipos\TipoEquipo;
 
 class ServicioController extends Controller
 {
@@ -27,69 +29,70 @@ class ServicioController extends Controller
     // }
 
     public function index(Request $request)
-{
-    // Si no hay filtros aplicados, devolvemos la vista sin resultados
-    if (!$request->hasAny(['id_servicio', 'fecha', 'cliente', 'equipo', 'serie', 'estado'])) {
-        $servicios = collect(); // Colección vacía
+    {
+        // Si no hay filtros aplicados, devolvemos la vista sin resultados
+        if (! $request->hasAny(['id_servicio', 'fecha', 'cliente', 'equipo', 'serie', 'estado'])) {
+            $servicios = collect(); // Colección vacía
+
+            return view('servicios.index', compact('servicios'));
+        }
+
+        $query = Servicio::query()->with(['equipo', 'cliente']);
+
+        // Filtro por ID o Folio
+        if ($request->filled('id_servicio')) {
+            $search = $request->id_servicio;
+            $query->where(function ($q) use ($search) {
+                $q->where('id_servicio', 'like', '%'.$search.'%')
+                    ->orWhere('folio', 'like', '%'.$search.'%');
+            });
+        }
+
+        // Filtro por rango de fechas
+        if ($request->filled('fecha_inicio')) {
+            $query->whereDate('fecha_servicio', '>=', $request->fecha_inicio);
+        }
+
+        if ($request->filled('fecha_fin')) {
+            $query->whereDate('fecha_servicio', '<=', $request->fecha_fin);
+        }
+        // Filtro por cliente
+        if ($request->filled('cliente')) {
+            $query->whereHas('cliente', function ($q) use ($request) {
+                $q->where('nombre', 'like', '%'.$request->cliente.'%');
+            });
+        }
+
+        // Filtro por equipo
+        if ($request->filled('equipo')) {
+            $query->whereHas('equipo', function ($q) use ($request) {
+                $q->where('nombre', 'like', '%'.$request->equipo.'%');
+            });
+        }
+
+        // Filtro por número de serie
+        if ($request->filled('serie')) {
+            $query->whereHas('equipo', function ($q) use ($request) {
+                $q->where('serie', 'like', '%'.$request->serie.'%');
+            });
+        }
+
+        // Filtro por estado
+        if ($request->filled('estado')) {
+            $query->where('estado', $request->estado);
+        }
+
+        // Filtro por detalle de trabajo
+        if ($request->filled('detalle_trabajo')) {
+            $search = $request->detalle_trabajo;
+            $query->where('detalle_trabajo', 'like', '%'.$search.'%');
+        }
+
+        $query->orderBy('fecha_servicio', 'desc');
+        $servicios = $query->paginate(25)->withQueryString();
+
         return view('servicios.index', compact('servicios'));
     }
-
-    $query = Servicio::query()->with(['equipo', 'cliente']);
-
-    // Filtro por ID o Folio
-    if ($request->filled('id_servicio')) {
-        $search = $request->id_servicio;
-        $query->where(function($q) use ($search) {
-            $q->where('id_servicio', 'like', '%' . $search . '%')
-              ->orWhere('folio', 'like', '%' . $search . '%');
-        });
-    }
-
-    // Filtro por rango de fechas
-    if ($request->filled('fecha_inicio')) {
-        $query->whereDate('fecha_servicio', '>=', $request->fecha_inicio);
-    }
-
-    if ($request->filled('fecha_fin')) {
-        $query->whereDate('fecha_servicio', '<=', $request->fecha_fin);
-    }
-    // Filtro por cliente
-    if ($request->filled('cliente')) {
-        $query->whereHas('cliente', function($q) use ($request) {
-            $q->where('nombre', 'like', '%' . $request->cliente . '%');
-        });
-    }
-
-    // Filtro por equipo
-    if ($request->filled('equipo')) {
-        $query->whereHas('equipo', function($q) use ($request) {
-            $q->where('nombre', 'like', '%' . $request->equipo . '%');
-        });
-    }
-
-    // Filtro por número de serie
-    if ($request->filled('serie')) {
-        $query->whereHas('equipo', function($q) use ($request) {
-            $q->where('serie', 'like', '%' . $request->serie . '%');
-        });
-    }
-
-    // Filtro por estado
-    if ($request->filled('estado')) {
-        $query->where('estado', $request->estado);
-    }
-
-    // Filtro por detalle de trabajo
-    if ($request->filled('detalle_trabajo')) {
-        $search = $request->detalle_trabajo;
-        $query->where('detalle_trabajo', 'like', '%' . $search . '%');
-    }
-
-    $query->orderBy('fecha_servicio', 'desc');
-    $servicios = $query->paginate(25)->withQueryString();
-
-    return view('servicios.index', compact('servicios'));
-}
 
     public function create()
     {
@@ -97,8 +100,9 @@ class ServicioController extends Controller
         $tecnicos = Tecnico::all();
         $tipos_servicio = TipoServicio::all();
         $clientes = Cliente::orderBy('nombre')->get();
-
-        return view('servicios.create', compact('equipos_sucursal', 'tecnicos', 'tipos_servicio', 'clientes'));
+         $marcas = Marca::all();
+        $tipos_equipo = TipoEquipo::all();
+        return view('servicios.create', compact('equipos_sucursal', 'tecnicos', 'tipos_servicio', 'clientes', 'marcas', 'tipos_equipo'));
     }
 
     public function store(Request $request)
@@ -119,21 +123,21 @@ class ServicioController extends Controller
 
         ]);
 
- /*        Servicio::create($request->all());
+        /*        Servicio::create($request->all());
 
-        return redirect()->route(route: 'servicios.index')->with('success', 'Servicio agregado correctamente');
- */
+               return redirect()->route(route: 'servicios.index')->with('success', 'Servicio agregado correctamente');
+        */
 
         // Crear un array con todos los datos del request
-    $data = $request->all();
-    
-    // Agregar el ID del usuario autenticado al campo lastUser
-    $data['lastUser_id'] = Auth::id();
-    
-    // Crear el servicio con todos los datos
-    Servicio::create($data);
-    
-    return redirect()->route('servicios.index')->with('success', 'Servicio agregado correctamente');
+        $data = $request->all();
+
+        // Agregar el ID del usuario autenticado al campo lastUser
+        $data['lastUser_id'] = Auth::id();
+
+        // Crear el servicio con todos los datos
+        Servicio::create($data);
+
+        return redirect()->route('servicios.index')->with('success', 'Servicio agregado correctamente');
     }
 
     public function show($servicio)
@@ -146,7 +150,7 @@ class ServicioController extends Controller
 
     public function edit($servicio)
     {
-    $servicio = Servicio::where('id_servicio', $servicio)->with('lastModifiedBy')->first();
+        $servicio = Servicio::where('id_servicio', $servicio)->with('lastModifiedBy')->first();
         $tecnicos = Tecnico::all();
         $tipos_servicio = TipoServicio::all();
         $clientes = Cliente::orderBy('nombre')->get();
@@ -158,31 +162,31 @@ class ServicioController extends Controller
 
     public function update(Request $request, $servicio)
     {
-         //dd($servicio);
-         try {
-        $servicio = Servicio::where('id_servicio', $servicio)->firstOrFail();
+        //dd($servicio);
+        try {
+            $servicio = Servicio::where('id_servicio', $servicio)->firstOrFail();
 
-        $request->validate([
-            // Tus validaciones
-        ]);
+            $request->validate([
+                // Tus validaciones
+            ]);
 
-        // Crear un array con todos los datos del request
-        $data = $request->all();
-        
-        // Agregar el ID del usuario autenticado al campo lastUser
-        $data['lastUser_id'] = Auth::id();
-        
-        // Actualizar el servicio
-        $servicio->update($data);
+            // Crear un array con todos los datos del request
+            $data = $request->all();
 
-        return redirect()->route('servicios.index')
-            ->with('success', 'Servicio actualizado correctamente');
+            // Agregar el ID del usuario autenticado al campo lastUser
+            $data['lastUser_id'] = Auth::id();
 
-    } catch (\Exception $e) {
-        return redirect()->back()
-            ->withInput()
-            ->with('error', 'Error al actualizar el servicio: '.$e->getMessage());
-    }
+            // Actualizar el servicio
+            $servicio->update($data);
+
+            return redirect()->route('servicios.index')
+                ->with('success', 'Servicio actualizado correctamente');
+
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->withInput()
+                ->with('error', 'Error al actualizar el servicio: '.$e->getMessage());
+        }
     }
 
     public function destroy($id)
@@ -208,22 +212,23 @@ class ServicioController extends Controller
 
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where(function($q) use ($search) {
-                $q->where('folio', 'like', '%' . $search . '%')
-                  ->orWhereHas('cliente', function($q) use ($search) {
-                      $q->where('nombre', 'like', '%' . $search . '%');
-                  })
-                  ->orWhereHas('equipo', function($q) use ($search) {
-                      $q->where('nombre', 'like', '%' . $search . '%')
-                        ->orWhere('modelo', 'like', '%' . $search . '%')
-                        ->orWhere('serie', 'like', '%' . $search . '%');
-                  });
+            $query->where(function ($q) use ($search) {
+                $q->where('folio', 'like', '%'.$search.'%')
+                    ->orWhereHas('cliente', function ($q) use ($search) {
+                        $q->where('nombre', 'like', '%'.$search.'%');
+                    })
+                    ->orWhereHas('equipo', function ($q) use ($search) {
+                        $q->where('nombre', 'like', '%'.$search.'%')
+                            ->orWhere('modelo', 'like', '%'.$search.'%')
+                            ->orWhere('serie', 'like', '%'.$search.'%');
+                    });
             });
         }
 
         $query->orderBy('fecha_servicio', 'desc');
 
         $servicios = $query->paginate(25);
+
         return view('servicios.estados.completados', compact('servicios'));
     }
 
@@ -335,68 +340,73 @@ class ServicioController extends Controller
     }
 
     public function autocompleteId(Request $request)
-{
-    $term = $request->get('term');
-    $ids = Servicio::where('id_servicio', 'LIKE', '%' . $term . '%')
-        ->orWhere('folio', 'LIKE', '%' . $term . '%')
-        ->select('id_servicio', 'folio')
-        ->take(10)
-        ->get()
-        ->map(function($servicio) {
-            return $servicio->id_servicio . ' - ' . $servicio->folio;
-        });
-    return response()->json($ids);
-}
+    {
+        $term = $request->get('term');
+        $ids = Servicio::where('id_servicio', 'LIKE', '%'.$term.'%')
+            ->orWhere('folio', 'LIKE', '%'.$term.'%')
+            ->select('id_servicio', 'folio')
+            ->take(10)
+            ->get()
+            ->map(function ($servicio) {
+                return $servicio->id_servicio.' - '.$servicio->folio;
+            });
 
-public function autocompleteCliente(Request $request)
-{
-    $term = $request->get('term');
-    $clientes = Servicio::with('cliente')
-        ->whereHas('cliente', function($query) use ($term) {
-            $query->where('nombre', 'LIKE', '%' . $term . '%');
-        })
-        ->get()
-        ->pluck('cliente.nombre')
-        ->unique()
-        ->values();
-    return response()->json($clientes);
-}
+        return response()->json($ids);
+    }
 
-public function autocompleteEquipo(Request $request)
-{
-    $term = $request->get('term');
-    $equipos = Servicio::with('equipo')
-        ->whereHas('equipo', function($query) use ($term) {
-            $query->where('nombre', 'LIKE', '%' . $term . '%');
-        })
-        ->get()
-        ->pluck('equipo.nombre')
-        ->unique()
-        ->values();
-    return response()->json($equipos);
-}
+    public function autocompleteCliente(Request $request)
+    {
+        $term = $request->get('term');
+        $clientes = Servicio::with('cliente')
+            ->whereHas('cliente', function ($query) use ($term) {
+                $query->where('nombre', 'LIKE', '%'.$term.'%');
+            })
+            ->get()
+            ->pluck('cliente.nombre')
+            ->unique()
+            ->values();
 
-public function autocompleteSerie(Request $request)
-{
-    $term = $request->get('term');
-    $series = Servicio::with('equipo')
-        ->whereHas('equipo', function($query) use ($term) {
-            $query->where('serie', 'LIKE', '%' . $term . '%');
-        })
-        ->get()
-        ->pluck('equipo.serie')
-        ->unique()
-        ->values();
-    return response()->json($series);
-}
+        return response()->json($clientes);
+    }
 
-public function autocompleteDetalle(Request $request)
-{
-    $term = $request->get('term');
-    $detalles = Servicio::where('detalle_trabajo', 'LIKE', '%' . $term . '%')
-        ->pluck('detalle_trabajo')
-        ->unique()
-        ->values();
-    return response()->json($detalles);
-}
+    public function autocompleteEquipo(Request $request)
+    {
+        $term = $request->get('term');
+        $equipos = Servicio::with('equipo')
+            ->whereHas('equipo', function ($query) use ($term) {
+                $query->where('nombre', 'LIKE', '%'.$term.'%');
+            })
+            ->get()
+            ->pluck('equipo.nombre')
+            ->unique()
+            ->values();
+
+        return response()->json($equipos);
+    }
+
+    public function autocompleteSerie(Request $request)
+    {
+        $term = $request->get('term');
+        $series = Servicio::with('equipo')
+            ->whereHas('equipo', function ($query) use ($term) {
+                $query->where('serie', 'LIKE', '%'.$term.'%');
+            })
+            ->get()
+            ->pluck('equipo.serie')
+            ->unique()
+            ->values();
+
+        return response()->json($series);
+    }
+
+    public function autocompleteDetalle(Request $request)
+    {
+        $term = $request->get('term');
+        $detalles = Servicio::where('detalle_trabajo', 'LIKE', '%'.$term.'%')
+            ->pluck('detalle_trabajo')
+            ->unique()
+            ->values();
+
+        return response()->json($detalles);
+    }
 }

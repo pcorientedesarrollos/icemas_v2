@@ -77,4 +77,22 @@ public function store(StoreSucursalRequest $request)
             $servicios = $sucursal->servicios;
             return view('sucursales.servicios', compact('sucursal', 'servicios'));
         }
+
+        public function porCliente($idCliente)
+{
+    // Verificar que el cliente existe
+    $cliente = Cliente::find($idCliente);
+    
+    if (!$cliente) {
+        return response()->json([]);
+    }
+    
+    // Usar la relación del modelo Cliente para obtener sus sucursales
+    $sucursales = $cliente->sucursales()
+                         ->select('id_sucursal', 'nombre')
+                         ->orderBy('nombre')
+                         ->get();
+    
+    return response()->json($sucursales);
+}
 }

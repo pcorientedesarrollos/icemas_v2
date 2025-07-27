@@ -2,20 +2,18 @@
 
 namespace App\Models\Servicios;
 
-use Illuminate\Database\Eloquent\Model;
 use App\Models\Clientes\Cliente;
-use App\Models\Tecnicos\Tecnico;
-use App\Models\Servicios\TipoServicio;
 use App\Models\Clientes\Sucursal;
 use App\Models\Equipos\Equipo;
-use App\Models\Servicios\FotoServicio;
+use App\Models\Tecnicos\Tecnico;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
 
 class Servicio extends Model
 {
     protected $table = 'servicios';
-    protected $primaryKey = 'id_servicio';
 
+    protected $primaryKey = 'id_servicio';
 
     protected $fillable = [
         'id_servicio',
@@ -65,11 +63,10 @@ class Servicio extends Model
         return $this->hasMany(FotoServicio::class, 'id_servicio');
     }
 
-        public function lastModifiedBy()
-
+    public function lastModifiedBy()
     {
         return $this->belongsTo(User::class, 'lastUser_id');
     }
 
-   // public $timestamps = false;
+    // public $timestamps = false;
 }

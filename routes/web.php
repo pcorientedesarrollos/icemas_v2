@@ -45,6 +45,9 @@ Route::get('sucursales/{sucursal}/servicios', [SucursalController::class, 'servi
 Route::get('sucursales/{sucursal}/equipos', [SucursalController::class, 'getEquipos'])
 ->middleware('auth')
 ->name('sucursales.equipos');
+Route::get('sucursales/por-cliente/{id}', [SucursalController::class, 'porCliente'])
+->middleware('auth')
+->name('sucursales.por-cliente');
 Route::resource('sucursales', SucursalController::class)
 ->middleware('auth');
 
@@ -69,6 +72,9 @@ Route::prefix('equipos')->group(function () {
      ->name('equipos.autocomplete.cliente');
     Route::get('/autocomplete/serie', [EquipoController::class, 'autocompleteSerie'])
      ->name('equipos.autocomplete.serie');
+    Route::get('/equipos/por-sucursal/{id}', [App\Http\Controllers\Equipos\EquipoController::class, 'porSucursal'])->name('equipos.por-sucursal');
+    Route::post('/equipos/store-ajax', [App\Http\Controllers\Equipos\EquipoController::class, 'storeAjax'])->name('equipos.store-ajax');
+
 });
 
 // Rutas para el modelo TipoEquipo
