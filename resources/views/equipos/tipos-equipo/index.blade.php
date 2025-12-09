@@ -1,48 +1,84 @@
-@extends('layouts.app')
+@extends('layouts.modern')
 
- @section('main-content')
+@section('content')
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {{-- Header --}}
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Tipos de Equipo</h1>
+                <p class="mt-1 text-sm text-gray-600">Gestiona los tipos de equipo disponibles</p>
+            </div>
+            <a href="{{ route('tipos-equipo.create') }}"
+                class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-150 shadow-sm hover:shadow-md">
+                <i class="fas fa-plus mr-2"></i>
+                Nuevo Tipo de Equipo
+            </a>
+        </div>
 
-
-<h1>Tipos de Equipo</h1>
-<a href="{{ route('tipos-equipo.create') }}" class="btn btn-primary">Crear Tipo de Equipo</a>
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Descripción</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach ($tiposEquipo as $tipo)
-            <tr>
-                <td>{{ $tipo->id_tipo }}</td>
-                <td><a href="{{ route('tipos-equipo.show', $tipo->id_tipo) }}">{{ $tipo->nombre }}</a></td>
-                <td>{{ $tipo->descripcion }}</td>
-                <td>
-
-                    <div class="btn-group">
-{{--                         <a href="{{ route('tipos-equipo.show', $tipo->id_tipo) }}" class="btn btn-sm btn-info">
-                            <i class="fas fa-eye"></i>
-                        </a>
- --}}                        <a href="{{ route('tipos-equipo.edit', $tipo->id_tipo) }}" class="btn btn-sm btn-warning">
-                            <i class="fas fa-edit"></i>
-                        </a>
-                        <form action="{{ route('tipos-equipo.destroy', $tipo->id_tipo) }}" method="POST" style="display:inline;"
-                            onsubmit="return confirm('¿Está seguro de que desea eliminar este equipo?');">
-                            @csrf
-                            @method('DELETE')
-                            <button class="btn btn-sm btn-danger">
-                                <i class="fas fa-trash"></i>
-                            </button>
-                        </form>
-                    </div>
-                </td>
-            </tr>
-        @endforeach
-    </tbody>
-</table>
-
-
- @endsection
+        {{-- Table Card --}}
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col"
+                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID
+                            </th>
+                            <th scope="col"
+                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Nombre</th>
+                            <th scope="col"
+                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Descripción</th>
+                            <th scope="col"
+                                class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        @forelse($tiposEquipo as $tipo)
+                            <tr class="hover:bg-gray-50 transition-colors duration-150">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                    {{ $tipo->id_tipo }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    <div class="text-sm font-medium text-gray-900">{{ $tipo->nombre }}</div>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">
+                                    {{ $tipo->descripcion }}
+                                </td>
+                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <div class="flex justify-end items-center space-x-2">
+                                        <a href="{{ route('tipos-equipo.edit', $tipo->id_tipo) }}"
+                                            class="inline-flex items-center px-3 py-1.5 bg-yellow-500 hover:bg-yellow-600 text-white text-xs font-medium rounded transition-colors duration-150"
+                                            title="Editar">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <form action="{{ route('tipos-equipo.destroy', $tipo->id_tipo) }}" method="POST"
+                                            class="inline-block"
+                                            onsubmit="return confirm('¿Está seguro de eliminar este tipo de equipo?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                class="inline-flex items-center px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded transition-colors duration-150"
+                                                title="Eliminar">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4" class="px-6 py-12 text-center text-gray-500">
+                                    <i class="fas fa-inbox text-4xl mb-3 text-gray-300"></i>
+                                    <p class="text-sm">No hay tipos de equipo registrados</p>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+@endsection

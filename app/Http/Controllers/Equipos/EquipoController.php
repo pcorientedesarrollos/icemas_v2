@@ -17,40 +17,30 @@ class EquipoController extends Controller
         $query = Equipo::query()
             ->with(['marca', 'tipoEquipo', 'cliente', 'sucursal']);
 
-        if ($request->filled('nombre')) {
-            $query->where('nombre', 'like', '%'.$request->nombre.'%');
+        // Si no hay búsqueda, devolver paginación vacía
+        if (!$request->filled('search')) {
+            $equipos = $query->whereRaw('1 = 0')->paginate(10);
+            return view('equipos.index', compact('equipos'));
         }
 
-        if ($request->filled('marca')) {
-            $query->whereHas('marca', function ($q) use ($request) {
-                $q->where('nombre', 'like', '%'.$request->marca.'%');
-            });
-        }
-
-        if ($request->filled('serie')) {
-            $query->where('serie', 'like', '%'.$request->serie.'%');
-        }
-
-        if ($request->filled('tipo')) {
-            $query->whereHas('tipoEquipo', function ($q) use ($request) {
-                $q->where('nombre', 'like', '%'.$request->tipo.'%');
-            });
-        }
-
-        if ($request->filled('cliente')) {
-            $query->whereHas('cliente', function ($q) use ($request) {
-                $q->where('nombre', 'like', '%'.$request->cliente.'%');
-            });
-        }
-
-        if ($request->filled('estado')) {
-            $query->where('estado', $request->estado);
-        }
+        // Búsqueda general
+        $searchTerm = $request->search;
+        $query->where(function($q) use ($searchTerm) {
+            $q->where('nombre', 'like', '%'.$searchTerm.'%')
+              ->orWhere('serie', 'like', '%'.$searchTerm.'%')
+              ->orWhereHas('marca', function ($q) use ($searchTerm) {
+                  $q->where('nombre', 'like', '%'.$searchTerm.'%');
+              })
+              ->orWhereHas('tipoEquipo', function ($q) use ($searchTerm) {
+                  $q->where('nombre', 'like', '%'.$searchTerm.'%');
+              })
+              ->orWhereHas('cliente', function ($q) use ($searchTerm) {
+                  $q->where('nombre', 'like', '%'.$searchTerm.'%');
+              });
+        });
 
         $equipos = $query->paginate(10);
-
-        // dd($equipos);
-        return view('equipos.equipos.index', compact('equipos'));
+        return view('equipos.index', compact('equipos'));
     }
     // public function index()
     // {

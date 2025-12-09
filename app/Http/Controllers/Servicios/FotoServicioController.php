@@ -69,10 +69,37 @@ class FotoServicioController extends Controller
 
     public function destroy($id)
     {
-        $foto = FotoServicio::findOrFail($id);
-        Storage::delete($foto->imagen);
-        $foto->delete();
+        try {
+            $foto = FotoServicio::findOrFail($id);
 
-        return redirect()->back()->with('success', 'Foto eliminada exitosamente.');
+            // Eliminar archivo del storage
+            if (Storage::disk('public')->exists($foto->imagen)) {
+                Storage::disk('public')->delete($foto->imagen);
+            }
+
+            // Eliminar registro de la base de datos
+            $foto->delete();
+
+            // Si es petición AJAX, devolver JSON
+            if (request()->ajax() || request()->wantsJson()) {
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Foto eliminada exitosamente'
+                ]);
+            }
+
+            // Si es petición normal, redirect
+            return redirect()->back()->with('success', 'Foto eliminada exitosamente.');
+
+        } catch (\Exception $e) {
+            if (request()->ajax() || request()->wantsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Error al eliminar la foto: ' . $e->getMessage()
+                ], 500);
+            }
+
+            return redirect()->back()->with('error', 'Error al eliminar la foto.');
+        }
     }
 }

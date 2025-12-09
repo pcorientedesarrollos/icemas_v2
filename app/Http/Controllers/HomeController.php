@@ -69,6 +69,7 @@ class HomeController extends Controller
 
         $servicios = $query->get();
 
-        return view('home', compact('servicios', 'filtro', 'mes', 'anio', 'periodoTexto'));
+        // Usar vista moderna por defecto (migración completa a Tailwind)
+        return view('home-modern', compact('servicios', 'filtro', 'mes', 'anio', 'periodoTexto'));
     }
 }

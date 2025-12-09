@@ -1,6 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.modern')
 
- @section('main-content')
+@section('content')
 
- 
- @endsection
+
+@endsection

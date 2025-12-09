@@ -21,71 +21,61 @@ use App\Models\Equipos\TipoEquipo;
 
 class ServicioController extends Controller
 {
-    // public function index()
-    // {
-    //     $servicios =  Servicio::orderBy('id_servicio', 'desc')->paginate(50);
-
-    //     return view('servicios.index', compact('servicios'));
-    // }
 
     public function index(Request $request)
     {
-        // Si no hay filtros aplicados, devolvemos la vista sin resultados
-        if (! $request->hasAny(['id_servicio', 'fecha', 'cliente', 'equipo', 'serie', 'estado'])) {
-            $servicios = collect(); // Colección vacía
-
-            return view('servicios.index', compact('servicios'));
+        // Si no hay parámetros en la URL, redirigir con valores por defecto
+        if (!$request->hasAny(['busqueda', 'anio', 'mes', 'estado'])) {
+            return redirect()->route('servicios.index', [
+                'anio' => now()->year,
+                'mes' => now()->month
+            ]);
         }
 
-        $query = Servicio::query()->with(['equipo', 'cliente']);
+        $query = Servicio::query()->with(['equipo', 'cliente', 'sucursal']);
 
-        // Filtro por ID o Folio
-        if ($request->filled('id_servicio')) {
-            $search = $request->id_servicio;
+        // Establecer valores por defecto para año y mes si no hay filtros
+        $anio = $request->input('anio', now()->year);
+        $mes = $request->input('mes', now()->month);
+
+        // Si hay filtros aplicados
+        $hasFilters = $request->hasAny(['busqueda', 'anio', 'mes', 'estado']);
+
+        // Filtro de búsqueda unificada (Cliente, Folio, Equipo, No. Serie, Detalle)
+        if ($request->filled('busqueda')) {
+            $search = $request->busqueda;
             $query->where(function ($q) use ($search) {
-                $q->where('id_servicio', 'like', '%'.$search.'%')
-                    ->orWhere('folio', 'like', '%'.$search.'%');
+                // Buscar en folio e ID
+                $q->where('folio', 'like', '%'.$search.'%')
+                  ->orWhere('id_servicio', 'like', '%'.$search.'%')
+                  // Buscar en cliente
+                  ->orWhereHas('cliente', function ($subQ) use ($search) {
+                      $subQ->where('nombre', 'like', '%'.$search.'%');
+                  })
+                  // Buscar en equipo
+                  ->orWhereHas('equipo', function ($subQ) use ($search) {
+                      $subQ->where('nombre', 'like', '%'.$search.'%')
+                           ->orWhere('serie', 'like', '%'.$search.'%');
+                  })
+                  // Buscar en detalle de trabajo
+                  ->orWhere('detalle_trabajo', 'like', '%'.$search.'%')
+                  ->orWhere('descripcion', 'like', '%'.$search.'%');
             });
         }
 
-        // Filtro por rango de fechas
-        if ($request->filled('fecha_inicio')) {
-            $query->whereDate('fecha_servicio', '>=', $request->fecha_inicio);
+        // Filtro por año (aplicar por defecto el año actual)
+        if ($anio) {
+            $query->whereYear('fecha_servicio', $anio);
         }
 
-        if ($request->filled('fecha_fin')) {
-            $query->whereDate('fecha_servicio', '<=', $request->fecha_fin);
-        }
-        // Filtro por cliente
-        if ($request->filled('cliente')) {
-            $query->whereHas('cliente', function ($q) use ($request) {
-                $q->where('nombre', 'like', '%'.$request->cliente.'%');
-            });
-        }
-
-        // Filtro por equipo
-        if ($request->filled('equipo')) {
-            $query->whereHas('equipo', function ($q) use ($request) {
-                $q->where('nombre', 'like', '%'.$request->equipo.'%');
-            });
-        }
-
-        // Filtro por número de serie
-        if ($request->filled('serie')) {
-            $query->whereHas('equipo', function ($q) use ($request) {
-                $q->where('serie', 'like', '%'.$request->serie.'%');
-            });
+        // Filtro por mes (aplicar por defecto el mes actual)
+        if ($mes) {
+            $query->whereMonth('fecha_servicio', $mes);
         }
 
         // Filtro por estado
         if ($request->filled('estado')) {
             $query->where('estado', $request->estado);
-        }
-
-        // Filtro por detalle de trabajo
-        if ($request->filled('detalle_trabajo')) {
-            $search = $request->detalle_trabajo;
-            $query->where('detalle_trabajo', 'like', '%'.$search.'%');
         }
 
         $query->orderBy('fecha_servicio', 'desc');
@@ -107,26 +97,15 @@ class ServicioController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
         $request->validate([
-            /*  'id_tecnico' => 'required',
-            'id_tipo_servicio' => 'required', */
             'id_cliente' => 'required',
             'id_sucursal' => 'required',
             'id_equipo' => 'required',
-            /* 'fecha_servicio' => 'required|date',
-            'tipo' => 'required|string',
             'descripcion' => 'required|string',
-            'detalle_trabajo' => 'nullable|string', */
+            'detalle_trabajo' => 'nullable|string',
             'folio' => 'required|string',
             'estado' => 'required|string',
-
         ]);
-
-        /*        Servicio::create($request->all());
-
-               return redirect()->route(route: 'servicios.index')->with('success', 'Servicio agregado correctamente');
-        */
 
         // Crear un array con todos los datos del request
         $data = $request->all();
@@ -142,7 +121,7 @@ class ServicioController extends Controller
 
     public function show($servicio)
     {
-        $servicio = Servicio::where('id_servicio', $servicio)->first();
+        $servicio = Servicio::where('id_servicio', $servicio)->with(['equipo.marca', 'cliente', 'sucursal', 'tecnico', 'tipoServicio', 'fotos'])->first();
         $firma = User::where('id', Auth::id())->first();
 
         return view('servicios.show', compact('servicio', 'firma'));
@@ -162,12 +141,17 @@ class ServicioController extends Controller
 
     public function update(Request $request, $servicio)
     {
-        //dd($servicio);
         try {
             $servicio = Servicio::where('id_servicio', $servicio)->firstOrFail();
 
             $request->validate([
-                // Tus validaciones
+                'id_cliente' => 'required',
+                'id_sucursal' => 'required',
+                'id_equipo' => 'required',
+                'descripcion' => 'required|string',
+                'detalle_trabajo' => 'nullable|string',
+                'folio' => 'required|string',
+                'estado' => 'required|string',
             ]);
 
             // Crear un array con todos los datos del request
@@ -191,7 +175,6 @@ class ServicioController extends Controller
 
     public function destroy($id)
     {
-        // dd($id);
         $servicio = Servicio::where('id_servicio', $id)->first();
         $servicio->delete();
 
@@ -259,11 +242,14 @@ class ServicioController extends Controller
     {
         $servicio = Servicio::findOrFail($id);
         $firma = User::where('id', Auth::id())->first();
-        //  dd($firma);
         $pdf = PDF::loadView('servicios.pdf', compact('servicio', 'firma'));
 
-        return $pdf->download('servicio_'.$servicio->id_servicio.'.pdf');
-        // return view('servicios.pdf', compact('servicio'));
+        // Si se solicita descarga, descargar; si no, mostrar en navegador
+        if (request()->has('download')) {
+            return $pdf->download('servicio_'.$servicio->folio.'.pdf');
+        }
+
+        return $pdf->stream('servicio_'.$servicio->folio.'.pdf');
     }
 
     public function showSignaturePad($id)

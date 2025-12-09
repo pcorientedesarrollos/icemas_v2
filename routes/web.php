@@ -16,9 +16,9 @@ use App\Http\Controllers\UserController;
 
 Auth::routes();
 
-Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
-Auth::routes();
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])
+    ->middleware('auth')
+    ->name('home');
 
 /* Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
  */
@@ -163,10 +163,14 @@ Route::resource('tipos-servicio', TipoServicioController::class)
 Route::middleware(['auth'])->group(function () {
     Route::resource('users', UserController::class);
 
-Route::get('reportes/servicios-por-cliente', [ReporteController::class, 'serviciosPorCliente'])
-    ->name('reportes.servicios-por-cliente');
-
-
+    // Rutas de reportes
+    Route::get('reportes', [ReporteController::class, 'index'])
+        ->name('reportes.index');
+    Route::get('reportes/servicios-por-cliente', [ReporteController::class, 'serviciosPorCliente'])
+        ->name('reportes.servicios-por-cliente');
 });
 
 
+
+// Rutas de demostración
+require __DIR__.'/demo.php';

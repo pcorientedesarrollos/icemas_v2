@@ -13,6 +13,8 @@
 
 @section('css')
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- Tailwind CSS --}}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- jQuery UI CSS compatible con AdminLTE --}}
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
     {{-- SweetAlert2 Theme --}}

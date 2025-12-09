@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export PATH=\"/c/Users/HP/scoop/shims:$PATH\")",
+      "Bash(php artisan db:table:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

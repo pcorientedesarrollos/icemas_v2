@@ -71,10 +71,10 @@
             @foreach($servicios as $servicio)
                 <tr>
                     <td>{{ \Carbon\Carbon::parse($servicio->fecha_servicio)->format('d/m/Y') }}</td>
-                    <td>{{ $servicio->sucursal->nombre }}</td>
-                    <td>{{ $servicio->equipo->nombre }}</td>
-                    <td>{{ $servicio->tipoServicio->nombre }}</td>
-                    <td>{{ $servicio->tecnico->nombre }}</td>
+                    <td>{{ $servicio->sucursal->nombre ?? 'N/A' }}</td>
+                    <td>{{ $servicio->equipo->nombre ?? 'N/A' }}</td>
+                    <td>{{ $servicio->tipoServicio->nombre ?? 'N/A' }}</td>
+                    <td>{{ $servicio->tecnico->nombre ?? 'N/A' }}</td>
                     <td class="{{ $servicio->estado == 'Completado' ? 'completado' : 'pendiente' }}">
                         {{ $servicio->estado }}
                     </td>

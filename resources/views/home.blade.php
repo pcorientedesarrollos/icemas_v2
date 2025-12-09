@@ -1,5 +1,5 @@
 <!-- // resources/views/home.blade.php
- -->@extends('layouts.app')
+ -->@extends('layouts.modern')
 
  @section('main-content')
 <div class="row">

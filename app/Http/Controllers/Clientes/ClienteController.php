@@ -19,26 +19,24 @@ class ClienteController extends Controller
 
     public function index(Request $request)
     {
-        // Si no hay búsqueda activa, devolver colección vacía
-    if (!$request->filled('search')) {
-        $clientes = collect(); // Colección vacía
-        return view('clientes.index', compact('clientes'));
-    }
+        $query = Cliente::query();
 
-     $query = Cliente::query();
+        // Si no hay búsqueda activa, devolver paginación vacía
+        if (!$request->filled('search')) {
+            $clientes = $query->whereRaw('1 = 0')->paginate(10);
+            return view('clientes.index', compact('clientes'));
+        }
 
-    if ($request->filled('search')) {
         $searchTerm = $request->search;
         $query->where(function($q) use ($searchTerm) {
             $q->where('nombre', 'LIKE', '%' . $searchTerm . '%')
               ->orWhere('empresa', 'LIKE', '%' . $searchTerm . '%')
               ->orWhere('telefono', 'LIKE', '%' . $searchTerm . '%');
         });
-    }
 
-    $clientes = $query->paginate(10);
-    return view('clientes.index', compact('clientes'));
-}
+        $clientes = $query->paginate(10);
+        return view('clientes.index', compact('clientes'));
+    }
     public function create()
     {
         return view('clientes.create');

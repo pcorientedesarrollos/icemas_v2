@@ -2,277 +2,408 @@
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Detalles del Servicio</title>
+    <title>Orden de Servicio - {{ $servicio->folio }}</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            font-size: 10px;
-            margin: 0;
-            padding: 5px;
+            font-size: 11px;
+            color: #333;
+            padding: 15px;
+            line-height: 1.4;
         }
-        .container {
+
+        .page {
             width: 100%;
-            margin-top: 0;
+            max-width: 800px;
+            margin: 0 auto;
         }
-        .header {
+
+        /* Header con Logo */
+        .header-logo {
             text-align: center;
             margin-bottom: 20px;
-            margin-top: 0px;
-            padding-top: 0:
+            padding: 0;
+            border: none;
+            background-color: transparent;
         }
-        .row::after {
-            content: "";
-            clear: both;
-            display: table;
+
+        .header-logo img {
+            max-width: 500px;
+            height: auto;
         }
-        .col-50 {
-            width: 48%;
-            float: left;
-            margin-right: 2%;
-        }
-        .col {
-            width: 100%;
-            float: left;
-        }
-        .card {
-            border: 1px solid #ddd;
-            padding: 10px;
-            margin-bottom: 15px;
-            page-break-inside: avoid;
-        }
-        .badge {
-            padding: 5px 10px;
-            border-radius: 3px;
-            font-size: 12px;
-        }
-        .badge-success {
-            background-color: #28a745;
-            color: white;
-        }
-        .badge-danger {
-            background-color: #dc3545;
-            color: white;
-        }
-        .footer {
+
+        /* Título principal */
+        .main-title {
             text-align: center;
-            margin-top: 20px;
-            page-break-inside: avoid;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
-        table {
+
+        /* Contenedor de dos columnas */
+        .two-columns {
+            display: table;
             width: 100%;
-            border-collapse: collapse;
+            margin-bottom: 12px;
         }
-        td {
+
+        .column-left {
+            display: table-cell;
+            width: 48%;
+            padding-right: 2%;
+        }
+
+        .column-right {
+            display: table-cell;
+            width: 48%;
+            padding-left: 2%;
+        }
+
+        /* Tarjetas con bordes redondeados */
+        .card {
+            border: none;
+            padding: 15px 0;
+            margin-bottom: 0;
+            background-color: transparent;
+        }
+
+        .card-title {
+            font-weight: bold;
+            font-size: 12px;
+            margin-bottom: 12px;
+            color: #1f2937;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        .card-content {
+            font-size: 11px;
+            line-height: 1.8;
+            color: #374151;
+        }
+
+        .info-row {
+            margin-bottom: 8px;
+            display: table;
+            width: 100%;
+        }
+
+        .info-label {
+            font-weight: 600;
+            display: table-cell;
+            width: 140px;
+            color: #4b5563;
+        }
+
+        .info-value {
+            display: table-cell;
+            color: #1f2937;
+        }
+
+        /* Sección de firmas */
+        .signatures {
+            display: table;
+            width: 100%;
+            margin-top: 60px;
+            margin-bottom: 20px;
+        }
+
+        .signature-box {
+            display: table-cell;
+            width: 48%;
+            text-align: center;
+            vertical-align: bottom;
+        }
+
+        .signature-box:first-child {
+            padding-right: 2%;
+        }
+
+        .signature-box:last-child {
+            padding-left: 2%;
+        }
+
+        .signature-line {
+            border-top: 2px solid #1f2937;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            min-height: 70px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-top: 10px;
+        }
+
+        .signature-image {
+            max-width: 180px;
+            max-height: 60px;
+        }
+
+        .signature-label {
+            font-weight: 600;
+            font-size: 11px;
+            margin-top: 8px;
+            color: #1f2937;
+        }
+
+        .signature-name {
+            font-size: 10px;
+            font-weight: normal;
+            margin-top: 4px;
+            color: #6b7280;
+        }
+
+        /* Página de fotos */
+        .page-break {
+            page-break-before: always;
+        }
+
+        .photos-section {
+            padding-top: 20px;
+        }
+
+        .photos-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .photo-grid {
+            width: 100%;
+        }
+
+        .photo-row {
+            display: table;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .photo-cell {
+            display: table-cell;
+            width: 48%;
+            text-align: center;
             padding: 5px;
-            vertical-align: top;
         }
 
-    .page-break {
-        page-break-before: always;
-    }
-
-    .photos-section {
-        padding: 20px;
-    }
-
-    .photo-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-        padding: 20px;
-    }
-
-    .photo-item {
-        text-align: center;
-    }
-
-    .photo-item img {
-        max-width: 100%;
-        height: auto;
-        border: 1px solid #ddd;
-    }
-        p {
-            margin: 5px 0;
+        .photo-cell:first-child {
+            padding-right: 10px;
         }
-        @media print {
-            .page-break {
-                page-break-before: always;
-            }
+
+        .photo-cell:last-child {
+            padding-left: 10px;
         }
-        card table td {
-    vertical-align: middle;
-    padding: 10px;
-}
 
-..card table td {
-    vertical-align: top;
-}
+        .photo-item {
+            border: 1px solid #d1d5db;
+            padding: 5px;
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
 
-.card table td img {
-    display: block;
-    margin: 0 auto;
-    border-bottom: 1px solid #000;
-}
+        .photo-item img {
+            max-width: 100%;
+            height: auto;
+            max-height: 300px;
+        }
 
-/* Asegurar que las firmas tengan el mismo espacio vertical */
-.card table td div {
-    min-height: 120px;
-    position: relative;
-}
-
-/* Ajustes para impresión */
-@media print {
-    .card table td img {
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-    }
-}
+        .no-photos {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 40px;
+        }
     </style>
-    <div class="header">
-            <img src="{{ public_path('storage/logos/membrete.png') }}" style="width: 100%; max-width: 700px;">
-            <h3>Orden de Servicio</h3>
-        </div>
 </head>
 <body>
-    <div class="container">
-
-
-        <div class="card">
-            <table>
-                <tr>
-                    <td width="50%"><strong>Folio:</strong> {{ $servicio->folio }}</td>
-                    <td width="50%"><strong>Tipo de Servicio:</strong> {{ $servicio->tipoServicio ? $servicio->tipoServicio->nombre : 'N/A' }}</td>
-                </tr>
-            </table>
+    <div class="page">
+        {{-- Header con Logo --}}
+        <div style="text-align: center; margin-bottom: 15px; padding: 15px 0; border-bottom: 3px solid #1e40af;">
+            <h2 style="color: #1e40af; font-size: 20px; margin: 0; font-weight: bold; letter-spacing: 1px;">ICEMAS EQUIPOS S.A. DE C.V.</h2>
         </div>
 
-        <div class="card">
-            <table>
-                <tr>
-                    <td width="50%">
-                        <p><strong>Cliente:</strong> {{ $servicio->cliente->nombre }}</p>
-                        <p><strong>Sucursal:</strong> {{ $servicio->sucursal->nombre }}</p>
-                        <p><strong>Domicilio:</strong> {{ $servicio->sucursal->direccion }}</p>
-                        <p><strong>Reporte:</strong> </p>
-                        <p><strong>Puesto:</strong> </p>
-                    </td>
-                    <td width="50%">
-                        <p><strong>Concluido:</strong></p>
-                        <label class="checkbox">
-                            <input type="checkbox" {{ $servicio->estado == "Completado" ? 'checked' : '' }}> Sí
-                            <input type="checkbox" {{ $servicio->estado != "Completado" ? 'checked' : '' }}> No
-                        </label>
-                        <p><strong>Fecha de Inicio:</strong> {{ $servicio->fecha_servicio }}</p>
-                        <p><strong>Fecha de Finalización:</strong> {{ $servicio->fecha_finalizacion }}</p>
-                    </td>
-                </tr>
-            </table>
-        </div>
+        {{-- Título principal --}}
+        <h1 class="main-title">Orden de Servicio</h1>
 
-        <div class="card">
-            <table>
-                <tr>
-                    <td><strong>Falla Reportada:</strong> {{ $servicio->tipo }}</td>
-                </tr>
-            </table>
-        </div>
-        <div class="card">
-            <table>
-                <tr>
-                    <td><strong>Equipo:</strong> {{ $servicio->equipo->nombre }}</td>
-                </tr>
-                    <td><strong>Marca:</strong> {{ $servicio->equipo->marca->nombre }}</td>
-                </tr>
-                <tr>
-                    <td><strong>Modelo:</strong> {{ $servicio->equipo ? $servicio->equipo->modelo : "No asignado" }}</td>
-                </tr>
-                <tr>
-                    <td><strong>Serie:</strong> {{ $servicio->equipo ? $servicio->equipo->serie : "S/N" }}</td>
-                </tr>
-            </table>
-        </div>
-
-        <!-- <div class="card">
-
-            <p><strong>Estado:</strong>
-                <span class="badge badge-{{ $servicio->estado == 'Completado' ? 'success' : 'danger' }}">
-                    {{ $servicio->estado }}
-                </span>
-            </p>
-        </div> -->
-        <div class="card">
-            <table>
-                <tr>
-                    <td><strong>Trabajo Realizado:</strong> {{ $servicio->descripcion }}</td>
-                </tr>
-            </table>
-        </div>
-        <div class="card">
-            <table>
-                <tr>
-                    <td><strong>Observaciones:</strong>  {{ $servicio->detalle_trabajo }}</td>
-                </tr>
-            </table>
-        </div>
-        <div class="card" align="center">
-    <table>
-        <tr>
-            <td width="50%">
-            <div align="center">
-                    <strong>Técnico Responsable:</strong>
-                    <div style="height: 100px; display: flex; align-items: flex-end; justify-content: center;">
-                        @if($servicio->tecnico && $servicio->tecnico->firma)
-                            <img src="{{ public_path('storage/firmas_tecnicos/' . $servicio->tecnico->firma) }}" 
-                                style="max-width: 200px; height: 80px; object-fit: contain;">
-                        @else
-                            <p style="margin: 0; margin-top: 80px">_________________________</p>
-                        @endif
+        {{-- Sección de Información del Cliente y Folio --}}
+        <div class="two-columns">
+            <div class="column-left">
+                <div class="card">
+                    <div class="card-title">Información del Cliente</div>
+                    <div class="card-content">
+                        <div class="info-row">
+                            <span class="info-label">Cliente</span>
+                            <span class="info-value">{{ $servicio->cliente->nombre ?? 'N/A' }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Sucursal</span>
+                            <span class="info-value">{{ $servicio->sucursal->nombre ?? 'N/A' }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Domicilio</span>
+                            <span class="info-value">{{ $servicio->sucursal->direccion ?? 'N/A' }}</span>
+                        </div>
                     </div>
-                    <p><strong>{{ $firma->id != 3 ? $firma->name : $servicio->tecnico->nombre }}</strong></p>
                 </div>
-            </td>
-            <td width="50%">
-            <div align="center">
-                    <strong>Firma del Cliente:</strong>
-                    <div style="height: 100px; display: flex; align-items: flex-end; justify-content: center;">
-                        @if($servicio->firma)
-                            <img src="{{ public_path('storage/firmas/' . $servicio->firma) }}" 
-                                style="max-width: 200px; height: 80px; object-fit: contain;">
-                        @else
-                            <p style="margin: 0;">_________________________</p>
-                        @endif
+            </div>
+            <div class="column-right">
+                <div class="card">
+                    <div class="card-title">Datos del Servicio</div>
+                    <div class="card-content">
+                        <div class="info-row">
+                            <span class="info-label">Folio</span>
+                            <span class="info-value">{{ $servicio->folio }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Fecha</span>
+                            <span class="info-value">{{ \Carbon\Carbon::parse($servicio->fecha_servicio)->format('d/m/Y') }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Estado</span>
+                            <span class="info-value">{{ $servicio->estado }}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Tipo</span>
+                            <span class="info-value">{{ $servicio->tipoServicio->nombre ?? 'N/A' }}</span>
+                        </div>
                     </div>
-                    <p><strong>Cliente</strong></p>
                 </div>
-            </td>
-        </tr>
-    </table>
-</div>
+            </div>
+        </div>
+
+        {{-- Información del Equipo --}}
+        <div class="card">
+            <div class="card-title">Información del Equipo</div>
+            <div class="card-content">
+                <div class="info-row">
+                    <span class="info-label">Equipo</span>
+                    <span class="info-value">{{ $servicio->equipo->nombre ?? 'N/A' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Marca</span>
+                    <span class="info-value">{{ $servicio->equipo->marca->nombre ?? 'N/A' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Modelo</span>
+                    <span class="info-value">{{ $servicio->equipo->modelo ?? 'N/A' }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">No. Serie</span>
+                    <span class="info-value">{{ $servicio->equipo->serie ?? 'S/N' }}</span>
+                </div>
+            </div>
+        </div>
+
+        {{-- Trabajo Realizado --}}
+        <div class="card">
+            <div class="card-title">Trabajo Realizado</div>
+            <div class="card-content">
+                {{ $servicio->descripcion ?? 'No especificado' }}
+            </div>
+        </div>
+
+        {{-- Observaciones --}}
+        <div class="card">
+            <div class="card-title">Observaciones</div>
+            <div class="card-content">
+                {{ $servicio->detalle_trabajo ?? 'Sin observaciones' }}
+            </div>
+        </div>
+
+        {{-- Sección de Firmas --}}
+        <div class="signatures">
+            <div class="signature-box">
+                <div >
+                    @if($servicio->tecnico && $servicio->tecnico->firma)
+                        @php
+                            $firmaPath = storage_path('app/public/firmas/' . $servicio->tecnico->firma);
+                        @endphp
+                        @if(file_exists($firmaPath))
+                            <img src="{{ $firmaPath }}"
+                                 alt="Firma Técnico"
+                                 class="signature-image">
+                        @endif
+                    @endif
+                </div>
+                <div class="signature-label">Técnico Responsable</div>
+                <div class="signature-name">{{ $firma->id != 3 ? $firma->name : ($servicio->tecnico->nombre ?? 'N/A') }}</div>
+            </div>
+            <div class="signature-box">
+                <div >
+                    @if($servicio->firma)
+                        @php
+                            $firmaClientePath = storage_path('app/public/firmas/' . $servicio->firma);
+                        @endphp
+                        @if(file_exists($firmaClientePath))
+                            <img src="{{ $firmaClientePath }}"
+                                 alt="Firma Cliente"
+                                 class="signature-image">
+                        @endif
+                    @endif
+                </div>
+                <div class="signature-label">Firma del Cliente</div>
+                <div class="signature-name">{{ $servicio->cliente->nombre ?? '' }}</div>
+            </div>
+        </div>
     </div>
-    @if($servicio->fotos->count() > 0)
-    <!-- Nueva página para fotos -->
-    <div class="page-break"></div>
 
-    <div class="photos-section">
-        <h3 class="text-center">SOPORTE FOTOGRÁFICO</h3>
+    {{-- Página de Soporte Fotográfico --}}
+    @if($servicio->fotos && $servicio->fotos->count() > 0)
+        <div class="page-break"></div>
+        <div class="page photos-section">
+            <h2 class="photos-title">Soporte Fotográfico</h2>
+            <div class="photo-grid">
+                @php
+                    $fotos = $servicio->fotos->chunk(2);
+                @endphp
+                @foreach($fotos as $fotoRow)
+                    <div class="photo-row">
+                        @foreach($fotoRow as $foto)
+                            <div class="photo-cell">
+                                <div class="photo-item">
+                                    @php
+                                        // Las fotos están guardadas en public/ directamente
+                                        $imagenPath = $foto->imagen;
 
-        <div class="photo-grid">
-            @if($servicio->fotos->count() > 0)
-                @foreach($servicio->fotos as $foto)
-                    <div class="photo-item">
-                        <img src="{{ public_path('storage/'.str_replace('public/', '', $foto->imagen)) }}" width="400" alt="Foto">
-
-
+                                        // Intentar diferentes rutas posibles
+                                        if (str_starts_with($imagenPath, 'public/')) {
+                                            $fotoPath = public_path(str_replace('public/', '', $imagenPath));
+                                        } elseif (str_starts_with($imagenPath, 'fotos_servicio/')) {
+                                            $fotoPath = public_path($imagenPath);
+                                        } else {
+                                            $fotoPath = public_path($imagenPath);
+                                        }
+                                    @endphp
+                                    @if(file_exists($fotoPath))
+                                        <img src="{{ $fotoPath }}"
+                                             alt="Evidencia fotográfica"
+                                             style="max-width: 100%; height: auto;">
+                                    @else
+                                        <div style="padding: 20px; text-align: center; color: #999;">
+                                            Imagen no disponible
+                                        </div>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                        @if($fotoRow->count() == 1)
+                            <div class="photo-cell"></div>
+                        @endif
                     </div>
                 @endforeach
-            @else
-                {{-- <p class="text-center">No hay fotos disponibles para este servicio.</p> --}}
-            @endif
+            </div>
         </div>
-    </div>
     @endif
-
-</div>
 </body>
 </html>
-

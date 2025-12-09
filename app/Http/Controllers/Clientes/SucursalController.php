@@ -22,12 +22,18 @@ class SucursalController extends Controller
 
 public function store(StoreSucursalRequest $request)
 {
-
-    //dd($request->validated());
     $sucursal = new Sucursal($request->validated());
     $sucursal->save();
     $id = $request->id_cliente;
 
+    // Si es una petición AJAX, devolver JSON
+    if ($request->ajax()) {
+        return response()->json([
+            'success' => true,
+            'message' => 'Sucursal creada satisfactoriamente.',
+            'sucursal' => $sucursal
+        ]);
+    }
 
     return redirect()->route('clientes.show', $id)->with('success', 'Sucursal creada satifactoriamente.');
 }
@@ -54,8 +60,17 @@ public function store(StoreSucursalRequest $request)
 
     public function update(StoreSucursalRequest $request, Sucursal $sucursale)
     {
-       // dd($request->validated());
         $sucursale->update($request->validated());
+
+        // Si es una petición AJAX, devolver JSON
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Sucursal actualizada satisfactoriamente.',
+                'sucursal' => $sucursale
+            ]);
+        }
+
         return redirect()->route('clientes.show', $sucursale->id_cliente)->with('success', 'Sucursal updated successfully.');
     }
 

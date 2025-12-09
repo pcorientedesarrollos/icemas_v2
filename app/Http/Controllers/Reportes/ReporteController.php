@@ -11,6 +11,14 @@ use PDF;
 
 class ReporteController extends Controller
 {
+    /**
+     * Muestra el índice de reportes disponibles
+     */
+    public function index()
+    {
+        return view('reportes.index');
+    }
+
     public function serviciosPorCliente(Request $request)
     {
         $clientes = Cliente::orderBy('nombre')->get();
